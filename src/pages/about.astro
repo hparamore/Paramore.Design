@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { STREAMING } from '../lib/theme';
 ---
 
 <Base
@@ -52,6 +53,7 @@ import Base from '../layouts/Base.astro';
         </div>
         <div class="about-intro__photo">
           <!-- Replace with: <img src="/assets/images/headshot.jpg" alt="Hunter Paramore"> -->
+          {STREAMING && <img src="/assets/images/headshot.jpg" alt="Hunter Paramore" />}
         </div>
       </div>
     </div>

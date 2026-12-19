@@ -3,6 +3,10 @@ import { getCollection } from 'astro:content';
 import ProjectCard from '../components/ProjectCard.astro';
 import HeroFlow from '../components/HeroFlow.astro';
 import Base from '../layouts/Base.astro';
+import { STREAMING } from '../lib/theme';
+
+// Streaming theme: the homepage is the streaming browse page.
+if (STREAMING) return Astro.redirect('/streaming');
 
 // Usual order, except the small-business client work sits as its own row right after
 // Mutual Design System (Hunter, 2026-11-24: lower down than leading the grid, as it did

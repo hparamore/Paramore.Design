@@ -872,6 +872,10 @@ body.stream {
 .concept-dock a.here { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
 
 @media (max-width: 820px) {
+  /* Phones scroll rows by swipe, so the arrow pair only steals width from the
+     shelf title (it pushed the longer persona titles onto two lines). */
+  .row__nav { display: none; }
+  .row__title { font-size: var(--text-lg); }
   .nf-tabs { display: none; }
   .nf-tile { flex: 0 0 240px; height: 150px; }
   .nf-tile:hover { flex-basis: 280px; }

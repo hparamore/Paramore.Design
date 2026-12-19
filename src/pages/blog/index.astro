@@ -1,5 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import StreamRow from '../../components/streaming/StreamRow.astro';
+import { STREAMING } from '../../lib/theme';
+import { journalPosts } from '../../lib/streaming-content';
+const latest = journalPosts[0];
 ---
 
 <Base
@@ -7,6 +11,27 @@ import Base from '../../layouts/Base.astro';
   description={"Thoughts on design, development, and building products — by Hunter Paramore."}
   footerMargin
 >
+{STREAMING ? (
+  <>
+    <section class="stage-hero stage-hero--page" aria-label="Latest article">
+      <img class="stage-hero__img stage-hero__img--poster" src={latest.image} alt="" />
+      <div class="stage-hero__fade"></div>
+      <div class="stage-hero__body">
+        <div class="nf-series-badge"><span>P</span> New in the Journal · {latest.date}</div>
+        <h1 class="stage-hero__title stage-hero__title--long">{latest.title}</h1>
+        <p class="stage-hero__line">{latest.subtitle}</p>
+        <div class="stage-hero__btns">
+          <a class="btn btn--primary" href={latest.href}>▶ Read Article</a>
+          <a class="btn btn--secondary" href="#rows">All Posts</a>
+        </div>
+      </div>
+    </section>
+    <main class="rows" id="rows">
+      <StreamRow id="journal" title="Thoughts & Writing" variant="poster" items={journalPosts} />
+    </main>
+  </>
+) : (
+  <>
 <!-- Page Header -->
   <section class="section" style="padding-top: calc(var(--space-4xl) + 80px); padding-bottom: var(--space-2xl);">
     <div class="container container--narrow">
@@ -71,6 +96,9 @@ import Base from '../../layouts/Base.astro';
       </div>
     </div>
   </section>
+
+    </>
+)}
 
   <!-- Footer -->
 </Base>

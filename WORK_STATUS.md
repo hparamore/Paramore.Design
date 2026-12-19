@@ -1,3 +1,62 @@
+## 2026-12-18 (round 2) — Streaming theme across the whole site + mobile title fix
+
+**Hunter's feedback after viewing on his phone:** liked it; one shelf title wrapped to two lines on
+mobile on one of the personas; asked for the aesthetic on the sub pages, blog, etc.
+
+**Mobile title fix.** On phones the hidden-until-hover arrow pair still took 72px beside each shelf
+title, and the long persona titles (e.g. "Custom AI & Software That Pays for Itself", 335px at 24px)
+didn't fit. Under 820px the arrows are now gone (rows swipe) and titles drop to `--text-lg`.
+Verified at 375px: no title wraps on any of the four personas.
+
+**How the theme now works: a build-time switch, not a fork.**
+- `src/lib/theme.ts` exports `STREAMING`, true only when `PUBLIC_SITE_THEME=streaming`.
+- `npm run dev` / `npm run build` = classic theme (unchanged). `npm run dev:streaming` /
+  `npm run build:streaming` = streaming theme everywhere. So even if this branch were merged, the
+  live site would stay classic until the deploy build opts in.
+- Verified: the classic build of this branch matches the `main` build page for page. The only
+  differences are the new `/streaming` page, the headshot file, and some invisible HTML comments
+  that now render in `/work` and `/blog/` source.
+
+**New (streaming-only) components** — the same tile/row/nav from the approved home, extracted so sub
+pages share them:
+- `src/components/streaming/StreamNav.astro` — top bar on every page: Home (`/streaming`), Work,
+  Journal, About, For Business tabs + Résumé/Contact pills. On phones the tabs become a swipeable
+  second line. The home page's old persona tabs were dropped: they duplicated the "Who's watching?"
+  pills, and one nav across all pages matters more.
+- `src/components/streaming/StreamRow.astro` — a shelf of `.nf-tile` links, rendered at build time
+  (no JS needed). `poster` variant for 4:5 journal covers.
+- `src/lib/streaming-content.ts` — projects straight from the `projects` collection (new YAMLs show
+  up automatically) + a hand-kept list of journal posts (keep it in step with `blog/index.astro`).
+
+**Per page in the streaming theme**
+- `/` redirects to `/streaming`.
+- `/work`: Hex Quest billboard + four shelves (Paramore Originals, Client & Founder Work, Games &
+  Game UI, Personal Builds & Tools), grouped by each project's `label`.
+- `/blog/`: latest-post billboard (cover blurred, because its own typography fought the title) +
+  poster shelf.
+- Every project page (CaseLayout ones and the bespoke Mutual / Tree Service / Hex Quest / Game UI /
+  UVU / Super.com pages): the project's card art becomes a faded cinematic backdrop behind the hero
+  (Base.astro sets `--stream-backdrop` from the collection image), bigger Bebas title, "P" badge
+  label, pill back-link, borderless gallery with white hover ring, and a "More to Watch" shelf.
+- Journal posts: bigger title, "More From the Journal" + "Browse the Work" shelves at the end.
+- `/about`: the real headshot (theme-only) and soft surface cards for skills.
+- All of that styling is `public/streaming/site.css`, scoped under `body.stream-site`. The orange
+  dot-grid canvas is hidden in this theme (flat black lets the artwork lead). Inline links in body
+  copy keep the accent orange.
+
+**Edited shared files (all changes are no-ops unless STREAMING):** `src/layouts/Base.astro`,
+`src/pages/index.astro`, `work.astro`, `blog/index.astro`, `about.astro`, `package.json` (scripts).
+
+**Not themed:** `lehichiropractic/*` (standalone client mock) and the passthrough HTML pages
+(`resume.html`, `mutual-design-system.html`, etc.), which CLAUDE.md says must stay byte-identical.
+
+**Preview:** `npm run dev:streaming -- --host --port 4330`, then the Mac or a phone on the same Wi-Fi.
+
+**Open questions**
+- Should the dot grid come back in some form?
+- Rows repeat flagship projects (Hex Quest/Mutual appear in two shelves), which is Netflix-like;
+  say if it reads as padding.
+
 ## 2026-12-18 — Streaming (Netflix-style) theme, preview build on `theme/streaming`
 
 **What this is.** Antigravity (Google's agent IDE) spent 2026-12-16 designing a streaming-platform

@@ -1,0 +1,40 @@
+---
+/**
+ * Streaming theme top bar: logo, page tabs, Résumé + Contact pills.
+ * Replaces Base.astro's .nav when the streaming theme is on. Same links as the
+ * classic nav so both themes have one information architecture.
+ */
+interface Props { active?: string }
+const trim = (p: string) => (p.length > 1 ? p.replace(/\/$/, '') : p);
+const current = trim(Astro.props.active ?? Astro.url.pathname);
+
+const tabs = [
+  { href: '/streaming', label: 'Home', match: (p: string) => p === '/streaming' || p === '/' },
+  { href: '/work', label: 'Work', match: (p: string) => p === '/work' || p.startsWith('/projects') },
+  { href: '/blog/', label: 'Journal', match: (p: string) => p.startsWith('/blog') },
+  { href: '/about', label: 'About', match: (p: string) => p === '/about' },
+  { href: '/build', label: 'For Business', match: (p: string) => p === '/build' },
+];
+---
+<header class="nf-nav nf-nav--site" id="nfNav">
+  <a href="/streaming" class="nf-logo">Paramore<span class="dot">.</span>Design</a>
+  <nav class="nf-tabs nf-tabs--site" aria-label="Main navigation">
+    {tabs.map((t) => (
+      <a href={t.href} class:list={['nf-tab', { active: t.match(current) }]}
+         aria-current={t.match(current) ? 'page' : undefined}>{t.label}</a>
+    ))}
+  </nav>
+  <div class="nf-right">
+    <a class="nf-icon-link" href="/resume">Résumé</a>
+    <a class="nf-icon-link" href="mailto:hparamore@gmail.com">Contact</a>
+  </div>
+</header>
+<script is:inline>
+  (() => {
+    const nav = document.getElementById('nfNav');
+    if (!nav) return;
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>

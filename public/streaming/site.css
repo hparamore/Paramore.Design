@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Paramore.Design — Streaming theme, site-wide layer
+   Loaded by Base.astro only when PUBLIC_SITE_THEME=streaming, after
+   /css/styles.css, the page's own CSS and /streaming/streaming.css.
+   It restyles the existing classic markup (project heroes, case galleries,
+   journal posts, About) into the streaming look, so the pages themselves
+   barely change. Everything is scoped under body.stream-site.
+   ========================================================================== */
+
+/* The dot-grid canvas is the classic theme's signature. The streaming theme is
+   flat black with artwork doing the work, so it steps aside here. */
+body.stream-site > canvas { display: none; }
+
+/* ---------- Top bar on every page ---------- */
+.stream-site .nf-tabs--site .nf-tab { text-decoration: none; }
+
+@media (max-width: 820px) {
+  /* Phones: logo + pills on top, page tabs as a swipeable second line. */
+  .nf-nav--site {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 10px;
+  }
+  .nf-nav--site .nf-tabs--site {
+    display: flex;
+    order: 3;
+    width: 100%;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .nf-nav--site .nf-tabs--site::-webkit-scrollbar { display: none; }
+  .nf-nav--site .nf-tab { white-space: nowrap; font-size: var(--text-sm); }
+  .nf-nav--site .nf-icon-link { padding: 6px 11px; font-size: var(--text-xs); }
+}
+
+/* ---------- Page billboards (Work, Journal) ---------- */
+.stage-hero--page {
+  height: clamp(460px, 72vh, 700px);
+}
+/* Journal covers carry their own big typography, which fights the billboard
+   title, so the cover becomes soft, dimmed atmosphere instead. */
+.stage-hero__img--poster {
+  object-position: center 30%;
+  filter: blur(14px) brightness(0.55) saturate(1.2);
+  transform: scale(1.1);
+}
+.stage-hero__title--long {
+  font-size: clamp(40px, 5vw, var(--text-5xl));
+  line-height: 0.98;
+}
+.stage-hero__line strong { color: var(--color-text-primary); font-weight: 600; }
+.stream-site main.rows { padding-top: var(--space-md); }
+
+/* ---------- Rows on sub pages ---------- */
+.rows--more {
+  margin-top: var(--space-4xl);
+  padding-bottom: var(--space-3xl);
+}
+.stream-site .nf-tile { display: block; color: var(--color-text-primary); }
+.stream-site .nf-tile__title { font-family: var(--font-display); }
+
+/* Poster rows (journal covers are 4:5). The tile grows taller-not-wider, so it
+   scales instead of widening like the landscape tiles. */
+.row--poster .nf-tile { flex: 0 0 236px; height: 295px; }
+.row--poster .nf-tile:hover,
+.row--poster .nf-tile:focus-visible { flex-basis: 236px; transform: scale(1.04); }
+.row--poster .nf-tile__title {
+  font-size: var(--text-lg);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 820px) {
+  .row--poster .nf-tile { flex-basis: 190px; height: 238px; }
+  .row--poster .nf-tile:hover { flex-basis: 190px; }
+}
+
+/* ---------- Project / case-study detail pages ---------- */
+/* Card art becomes a faded cinematic backdrop behind the hero (Base.astro sets
+   --stream-backdrop from the project's collection image). */
+.has-backdrop .project-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(460px, 70vh, 680px);
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: var(--space-3xl);
+}
+.has-backdrop .project-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--stream-backdrop) center 24% / cover no-repeat;
+  opacity: 0.55;
+}
+.has-backdrop .project-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.1) 30%, rgba(10, 10, 10, 0.75) 72%, var(--color-bg) 100%),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.4) 50%, transparent 85%);
+}
+.has-backdrop .project-hero > .container { width: 100%; }
+
+/* Bigger billboard title on every project page, backdrop or not. */
+.stream-site .project-hero__title {
+  font-size: clamp(56px, 7.4vw, var(--text-6xl));
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+}
+.stream-site .project-hero__label {
+  /* Block-level flex so it sits on its own line under the back pill. */
+  display: flex !important;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--space-sm);
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.16em;
+}
+.stream-site .project-hero__label::before {
+  content: "P";
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+/* Back link reads as a quiet pill, like the top-bar pills. */
+.stream-site .project-hero .btn--ghost,
+.stream-site .blog-post__header .btn--ghost {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.stream-site .project-hero .btn--ghost:hover,
+.stream-site .blog-post__header .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-text-primary);
+}
+
+/* Borderless artwork, Netflix-style white focus ring on hover. */
+.stream-site .case-cover {
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+.stream-site .case-gallery { border-top: 0; }
+.stream-site .case-grid__item {
+  border: 0;
+  border-radius: var(--radius-lg);
+  transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) ease;
+}
+.stream-site .case-grid__item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(255, 255, 255, 0.88);
+}
+
+/* ---------- Journal posts ---------- */
+.stream-site .blog-post__header {
+  border-bottom: 0;
+  padding-top: calc(var(--space-4xl) + 96px);
+}
+.stream-site .blog-post__header .display-lg {
+  font-size: clamp(44px, 6vw, var(--text-5xl));
+}
+.stream-site .blog-post__body figure img { border-radius: var(--radius-lg); }
+
+/* ---------- About ---------- */
+.stream-site .about-intro__photo {
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+}
+.stream-site .about-intro__photo img { object-position: center 30%; }
+.stream-site .skill-group {
+  background: linear-gradient(135deg, var(--color-surface-elevated) 0%, var(--color-surface) 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+}
+
+/* ---------- Shared quieting ---------- */
+.stream-site .divider { border-top-color: var(--color-border-subtle); }
+.stream-site .footer { border-top-color: var(--color-border-subtle); }
+
+/* Classic pages hard-code a nav-height top offset; the streaming bar is taller
+   on phones (two lines), so give the first section a little more room there. */
+@media (max-width: 820px) {
+  .stream-site .project-hero,
+  .stream-site .blog-post__header { padding-top: calc(var(--space-4xl) + 110px); }
+  .stream-site .stage-hero--page { height: clamp(520px, 82vh, 700px); }
+}
+
+/* streaming.css makes every link inherit its color (right for tiles and the
+   top bar). Inline links in running copy keep the site's orange. */
+.stream-site p a:not(.btn),
+.stream-site li a:not(.btn) { color: var(--color-accent); }
+.stream-site p a:not(.btn):hover,
+.stream-site li a:not(.btn):hover { color: var(--color-accent-hover); }
+
+/* The preview dock is a review tool; on phones keep it to the toggle so it
+   doesn't sit on top of the persona pills. */
+@media (max-width: 820px) {
+  .concept-dock span.here { display: none; }
+}

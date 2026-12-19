@@ -9,9 +9,11 @@
  * site's /css/styles.css first, so colors, type, spacing, radii and the
  * .btn--primary / .btn--secondary buttons all come from the real design system.
  *
- * Not linked from anywhere and marked noindex. Content comes from
+ * Not linked from the classic site and marked noindex. In the streaming theme
+ * (npm run dev:streaming) it is the homepage and the whole site shares its nav. Content comes from
  * /streaming/catalog-data.js (real projects + clearly marked idea slates).
  */
+import StreamNav from '../components/streaming/StreamNav.astro';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -21,28 +23,14 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Paramore.Design · Streaming theme (preview)</title>
   <link rel="stylesheet" href="/css/styles.css?v=9">
-  <link rel="stylesheet" href="/streaming/streaming.css?v=1">
+  <link rel="stylesheet" href="/streaming/streaming.css?v=2">
+  <link rel="stylesheet" href="/streaming/site.css?v=1">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 </head>
-<body class="stream">
+<body class="stream stream-site">
 
-  <!-- TOP-ALIGNED NETFLIX TV 2025 NAV -->
-  <header class="nf-nav" id="nfNav">
-    <a href="/streaming" class="nf-logo">Paramore<span class="dot">.</span>Design</a>
-
-    <nav class="nf-tabs" aria-label="Catalog views">
-      <button class="nf-tab active" data-tab="all">Home</button>
-      <button class="nf-tab" data-tab="employer">Hiring</button>
-      <button class="nf-tab" data-tab="client">Business &amp; AI</button>
-      <button class="nf-tab" data-tab="fun">Maker Lab</button>
-      <button class="nf-tab" id="aboutNavBtn">About</button>
-    </nav>
-
-    <div class="nf-right">
-      <a class="nf-icon-link" href="/resume" target="_blank" rel="noopener">Résumé</a>
-      <a class="nf-icon-link" href="mailto:hparamore@gmail.com">Contact</a>
-    </div>
-  </header>
+  <!-- Same top bar as every page in the streaming theme -->
+  <StreamNav active="/streaming" />
 
   <!-- FULL-BLEED CINEMA HERO -->
   <section class="stage-hero" aria-label="Featured">
@@ -144,9 +132,6 @@
           el.heroSec.target = "_self";
         }
 
-        document.querySelectorAll(".nf-tab").forEach(t => {
-          t.classList.toggle("active", t.dataset.tab === state.profileId);
-        });
       }
 
       function renderWho() {
@@ -423,23 +408,7 @@
         renderRows();
       }
 
-      document.querySelectorAll(".nf-tab[data-tab]").forEach(t => {
-        t.addEventListener("click", () => {
-          state.profileId = t.dataset.tab;
-          renderAll();
-        });
-      });
-
-      document.getElementById("aboutNavBtn").addEventListener("click", () => {
-        const sec = document.getElementById("aboutSection");
-        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-
       document.getElementById("openAboutInline").addEventListener("click", openAboutModal);
-
-      window.addEventListener("scroll", () => {
-        el.nav.classList.toggle("scrolled", window.scrollY > 40);
-      }, { passive: true });
 
       el.modalX.addEventListener("click", closeModal);
       el.modalBg.addEventListener("click", (e) => { if (e.target === el.modalBg) closeModal(); });
