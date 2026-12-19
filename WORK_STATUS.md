@@ -47,7 +47,7 @@ npm run dev                                # then open http://localhost:4321/str
 
 **Open questions / next steps**
 - Hunter's review of the preview, then a list of changes.
-- No headshot exists in `public/assets/`; the About band shows an "HP" placeholder slot.
+- Headshot added (same day): `~/Desktop/HunterAvatar.png` resized to 800px JPEG at `public/assets/images/headshot.jpg`, the path `about.astro`'s placeholder comment already names, so the live About page can use it later too.
 - The 8 idea slates (GolfSheds, Utah Valley Bride, Ark Dating, etc.) are Antigravity's content
   suggestions, not real pages. Decide which to write and which to drop before anything ships.
 - Decide whether this becomes the homepage, an alternate route, or stays a concept.
