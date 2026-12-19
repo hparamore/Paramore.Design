@@ -217,3 +217,380 @@ body.stream-site > canvas { display: none; }
 @media (max-width: 820px) {
   .concept-dock span.here { display: none; }
 }
+
+/* ==========================================================================
+   Round 3 (2026-12-18): one type system for the whole streaming theme.
+   Bebas stays for title art only: billboard and page titles, tile titles,
+   the logo. Everything that labels a section reads like a streaming app's
+   row headings: Space Grotesk, sentence case, white. Orange is kept for
+   actions and signals (buttons, the P badge, the active tab, progress,
+   inline links), so it means "you can do something here".
+   !important is used because each classic page sets its own heading font
+   in a page-scoped style; this layer only loads in the streaming build.
+   ========================================================================== */
+.stream-site :is(h2, h3, h4, .h2, .section-title, .skill-group__title,
+  .hq-made__name, .hq-loop__mode, .hq-turn__title, .hq-mixer__title [data-song-title],
+  .ts-caption__title, .ts-problem__name, .sc-ev__name, .home-help__title,
+  .project-card__title, .blog-card__title, .game-section__title):not(.nf-tile__title, .modal-title, .stage-hero__title, .creator-copy__quote, .title-hero__name) {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.15 !important;
+}
+/* Section headings: one size for "this is a new section". */
+.stream-site :is(h2, .h2, .section-title.section-title, .game-section__title):not(.modal-title, .stage-hero__title, .creator-copy__quote, .row__title, .blog-card__title) {
+  font-size: clamp(26px, 2.8vw, 38px) !important;
+}
+.stream-site :is(h3, .skill-group__title):not(.nf-tile__title) { font-size: clamp(19px, 1.6vw, 22px) !important; }
+.stream-site h4 { font-size: 17px !important; }
+/* Row headings, like a streaming app's shelves. Title art (tile titles,
+   billboard titles, the modal title) keeps the display face. */
+.stream-site :is(.row__title) {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+  font-size: clamp(19px, 1.6vw, 22px) !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Labels and kickers: quiet, white, never orange. */
+.stream-site :is(.label, .section-label, .project-hero__label span, .skill-group__title,
+  .blog-card__more, .hq-turn__step, .hq-turn__source, .ts-section-head .label) {
+  color: var(--text-3, rgba(255,255,255,0.56)) !important;
+}
+/* Orange words inside headings and pull quotes go back to the heading color. */
+.stream-site :is(h1, h2, h3, h4, p, blockquote, .section-title) :is(.accent, .accent-text) {
+  color: inherit !important;
+}
+.stream-site .accent-text { color: inherit; }
+
+/* Big numbers: confident white sans, like a ratings bar, not orange posters. */
+.stream-site :is(.stat__value, .hq-stat__value, .ts-stat__value, .home-stat__value, .sc-pillar__num) {
+  font-family: var(--font-body) !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  letter-spacing: -0.03em !important;
+  text-transform: none !important;
+}
+/* Pull quotes read as quotes, not posters. */
+.stream-site :is(.ts-quote__text, .sc-callout__quote, .home-callout__quote) {
+  font-family: var(--font-body) !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.35 !important;
+}
+/* Ghost buttons (Next Project etc.) were orange Bebas text links. */
+.stream-site .btn--ghost {
+  font-family: var(--font-body) !important;
+  text-transform: none !important;
+  color: #fff !important;
+}
+.stream-site .btn--ghost:hover { color: var(--color-accent) !important; }
+/* Readable measure and rhythm for long-form sections on sub pages. */
+.stream-site :is(.section-sub, .section p) { line-height: 1.65; }
+.stream-site .section-sub { color: rgba(255,255,255,0.72); max-width: 62ch; }
+
+/* Leftover display-face details on individual pages (found by a page sweep). */
+.stream-site :is(.trust__logo, .embed__play-label, .game-card--empty, .lightbox__close,
+  .ts-frame, .uvu-download__name, .uvu-row__num, .creator-copy__quote, .uvu-idea__quote) {
+  font-family: var(--font-body) !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+}
+.stream-site .creator-copy__quote { font-weight: 600 !important; line-height: 1.2 !important; }
+.stream-site .uvu-idea__quote { font-weight: 500 !important; line-height: 1.35 !important; }
+/* Leftover orange text: kickers and numbers go quiet, headings go white. */
+.stream-site :is(.creator-copy__kicker, .sc-pillar__tag, .uvu-row__num, .uvu-floor__label,
+  .uvu-taxpro__label, .uvu-script__ask, span.accent) {
+  color: var(--text-3, rgba(255,255,255,0.56)) !important;
+}
+.stream-site :is(.solution__card h3, .sc-toolkit__col h4, .home-toolkit__row h4, .uvu-links__title, .industry-card h3) {
+  color: #fff !important;
+}
+
+/* ==========================================================================
+   Title pages (Mutual, Hex Quest): src/components/streaming/titles/*
+   The detail page of a show: billboard, tabs, ratings bar, episodes,
+   extras, details.
+   ========================================================================== */
+.title-hero {
+  position: relative;
+  min-height: min(88vh, 860px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.title-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  z-index: -2;
+}
+.title-hero__fade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.88) 38%, rgba(10,10,10,0.15) 74%),
+    linear-gradient(0deg, var(--color-bg) 0%, rgba(10,10,10,0) 38%);
+}
+.title-hero__body {
+  padding: calc(var(--nf-nav-h, 72px) + 48px) var(--gutter) 56px;
+  max-width: 720px;
+}
+.title-back {
+  display: flex;
+  width: max-content;
+  margin-bottom: 28px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s var(--ease-out);
+}
+.title-back:hover { background: rgba(255,255,255,0.2); }
+.title-hero__name {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: clamp(64px, 10vw, 148px) !important;
+  line-height: 0.9 !important;
+  letter-spacing: 0 !important;
+  margin: 0 0 16px;
+  text-transform: uppercase;
+}
+.title-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.72);
+}
+.title-meta span + span::before {
+  content: '';
+  display: inline-block;
+  width: 3px; height: 3px;
+  margin-right: 14px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+.title-meta__match { color: #46d369; font-weight: 700; }
+.title-meta__match + span::before { display: none !important; }
+.title-hero__synopsis {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.55;
+  color: rgba(255,255,255,0.9);
+  margin: 0 0 26px;
+  max-width: 58ch;
+}
+.title-credits {
+  margin: 22px 0 0;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.72);
+}
+.title-credits span { color: var(--text-3, rgba(255,255,255,0.56)); margin-right: 4px; }
+
+/* In-page tabs, like Episodes / Trailers & More / More Like This. */
+.title-tabs {
+  position: sticky;
+  top: var(--nf-nav-h, 72px);
+  z-index: 20;
+  display: flex;
+  gap: 28px;
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(12px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.title-tabs a {
+  flex: 0 0 auto;
+  padding: 16px 0 14px;
+  border-bottom: 3px solid transparent;
+  color: rgba(255,255,255,0.72) !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.title-tabs a:hover, .title-tabs a:focus-visible { color: #fff !important; border-bottom-color: var(--color-accent); }
+
+/* Ratings bar: four quiet facts in a row. */
+.title-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 36px var(--gutter);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.title-stats div { display: flex; flex-direction: column; gap: 4px; }
+.title-stats b { font-size: clamp(28px, 3vw, 40px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+.title-stats span { font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,0.64); max-width: 22ch; }
+
+.title-section {
+  padding: 56px var(--gutter) 24px;
+  scroll-margin-top: calc(var(--nf-nav-h, 72px) + 56px);
+}
+.title-section__head { margin: 0 0 10px; }
+.title-section__sub {
+  margin: 0 0 28px;
+  max-width: 64ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.72);
+}
+.title-section__sub--after { margin: 28px 0 0; }
+.title-row-head { margin: 48px 0 16px; }
+
+/* Episodes list. */
+.episodes { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,0.1); }
+.episode {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 300px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.episode__n {
+  font-size: 26px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding-top: 2px;
+}
+.episode__thumb {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255,255,255,0.05);
+}
+.episode__thumb > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Phone-shaped gameplay: show the whole board, not a crop. */
+.episodes--play .episode { grid-template-columns: 44px minmax(0, 170px) minmax(0, 1fr); }
+.episode__thumb--tall { aspect-ratio: auto; background: none; }
+.episode__thumb--square { aspect-ratio: auto; background: none; max-width: 220px; }
+.episode__thumb .hq-loop__frame { border: 0; border-radius: var(--radius-md); }
+.episode__top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.episode__title { margin: 0; }
+.episode__meta { flex: 0 0 auto; font-size: 13px; color: rgba(255,255,255,0.56); }
+.episode__body { margin: 0; font-size: 15.5px; line-height: 1.65; color: rgba(255,255,255,0.78); max-width: 68ch; }
+.episode__stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 16px; }
+.episode__stats span { font-size: 14px; color: rgba(255,255,255,0.7); max-width: 30ch; line-height: 1.4; }
+.episode__stats b { display: block; font-size: 28px; font-weight: 700; color: #fff; letter-spacing: -0.03em; }
+.episode__link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent) !important;
+  text-decoration: none;
+}
+.episode__link:hover { text-decoration: underline; }
+
+/* Screenshot shelves. */
+.title-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+.title-strip img {
+  flex: 0 0 auto;
+  width: 180px;
+  height: auto;
+  border-radius: var(--radius-md);
+  scroll-snap-align: start;
+}
+.title-strip--store img { width: 210px; }
+.title-strip:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* Mutual's wall, as a dense grid of tiles with their names. */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.wall__card {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255,255,255,0.04);
+  cursor: zoom-in;
+  aspect-ratio: 16 / 10;
+  text-align: left;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+.wall__card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.wall__title {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 26px 12px 10px;
+  font: 600 13px/1.3 var(--font-body);
+  color: #fff;
+  background: linear-gradient(0deg, rgba(0,0,0,0.85), rgba(0,0,0,0));
+}
+.wall__card:hover, .wall__card:focus-visible { transform: scale(1.03); box-shadow: 0 0 0 2px #fff; outline: none; }
+
+/* Details panel. */
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px 40px;
+  margin: 8px 0 32px;
+}
+.details div { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; }
+.details dt { font-size: 13px; color: rgba(255,255,255,0.56); margin-bottom: 4px; }
+.details dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: #fff; }
+.details--credits dd { color: rgba(255,255,255,0.78); }
+.details--credits dt { color: #fff; font-weight: 600; font-size: 15px; }
+.title-details { padding-bottom: 72px; }
+
+/* The shared mixer sits inside a title section. */
+.title-section .hq-mixer-wrap { margin-top: 8px; }
+
+@media (max-width: 820px) {
+  .title-hero { min-height: 78vh; }
+  .title-hero__fade {
+    background: linear-gradient(0deg, var(--color-bg) 8%, rgba(10,10,10,0.75) 50%, rgba(10,10,10,0.25) 100%);
+  }
+  .title-hero__body { padding-bottom: 36px; }
+  /* The phone top bar is two rows tall, so in-page tabs scroll with the page. */
+  .title-tabs { position: static; }
+  .title-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; padding: 28px var(--gutter); }
+  .title-section { padding-top: 40px; }
+  .episode,
+  .episodes--play .episode { grid-template-columns: 28px minmax(0, 1fr); gap: 12px 14px; padding: 22px 0; }
+  .episode__n { font-size: 20px; }
+  .episode__thumb { grid-column: 2; }
+  .episodes--play .episode__thumb { max-width: 180px; }
+  .episode__text { grid-column: 1 / -1; }
+  .episode__top { flex-direction: column; gap: 2px; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .title-strip img { width: 150px; }
+  .title-strip--store img { width: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall__card, .title-tabs a, .title-back { transition: none; }
+  .wall__card:hover { transform: none; }
+}

@@ -1,0 +1,189 @@
+---
+/**
+ * Hex Quest, as a streaming "title page" (streaming theme only).
+ * Reuses the classic page's data, gameplay loops and the shared music mixer;
+ * the page script in src/pages/projects/hex-quest.astro drives both through
+ * the same data-loop / data-mixer hooks. Copy rewritten 2026-12-18 from the
+ * classic page; no new claims were added.
+ */
+import Base from '../../../layouts/Base.astro';
+import HexQuestMixer from '../../HexQuestMixer.astro';
+
+interface Loop { id: string; mode: string; caption: string }
+interface Turn { id: string; title: string; body: string; source: string; alt: string }
+interface Screen { id: string; alt: string }
+interface Props { loops: Loop[]; turns: Turn[]; screens: Screen[] }
+const { loops, turns, screens } = Astro.props;
+
+const A = '/assets/projects/hex-quest';
+const APP_STORE = 'https://apps.apple.com/app/id6828168685?pt=128269715&ct=paramore-design&mt=8';
+
+// One line per mode on top of the game's own Level Details caption.
+const modeIntro: Record<string, string> = {
+  honey: 'The original. A honeycomb board where combos stack up fast.',
+  volcano: 'The board fights back by filling your gaps with rock.',
+  underwater: 'Nothing stays where you put it.',
+  chroma: 'Color matters now, and mixing costs you the line.',
+  ice: 'Leave a block alone too long and it freezes its neighbors.',
+  climb: 'A race against a board that is always sinking.',
+};
+
+const credits = [
+  { name: 'Worlds & tiles', desc: 'Nine worlds with their own tiles, hazards and rules: smoke, spreading fire, freezing ice, shoving currents and lava.' },
+  { name: 'Every screen', desc: 'Menus, mode cards, game over, the punch card, leaderboards and settings, for iPhone, iPad and the folding iPhone Duo.' },
+  { name: 'Music direction', desc: 'Eight songs written so the instruments can change without changing the tune.' },
+  { name: 'The engine', desc: 'One Swift engine holds the rules. SwiftUI runs it on iPhone; Jetpack Compose calls the same code on Android.' },
+  { name: 'Servers', desc: 'Global and team leaderboards and live content on Cloudflare Workers.' },
+  { name: 'Website & store', desc: 'hexquest.app and the App Store listing, screenshots included.' },
+];
+---
+<Base
+  title={"Hex Quest · Paramore.Design"}
+  description={"Hex Quest, a hex tile-matching adventure for iPhone, iPad and Android. Nine modes, a soundtrack that changes with every world, and live leaderboards, designed and built end to end by Hunter Paramore."}
+>
+  <section class="title-hero" aria-labelledby="titleName">
+    <img class="title-hero__img" src={`${A}/hero.jpg`} alt="" fetchpriority="high" />
+    <div class="title-hero__fade"></div>
+    <div class="title-hero__body">
+      <a href="/work" class="title-back">&larr; All Work</a>
+      <div class="nf-series-badge"><span>P</span> Original Game · Out Now</div>
+      <h1 class="title-hero__name" id="titleName">Hex Quest</h1>
+      <p class="title-meta">
+        <span class="title-meta__match">New on the App Store</span>
+        <span>iPhone · iPad</span><span>Android soon</span><span>9 modes</span>
+      </p>
+      <p class="title-hero__synopsis">
+        Drop hex pieces, clear lines, and watch each world find a new way to mess with you. Nine
+        modes, live global and team leaderboards, and a soundtrack that rearranges itself for
+        every world. I designed and built every piece of it.
+      </p>
+      <div class="stage-hero__btns">
+        <a class="btn btn--primary" href={APP_STORE} target="_blank" rel="noopener">▶ Get it on the App Store</a>
+        <a class="btn btn--secondary" href="https://hexquest.app" target="_blank" rel="noopener">hexquest.app</a>
+      </div>
+      <p class="title-credits"><span>Created by</span> Hunter Paramore: design, code, music direction</p>
+    </div>
+  </section>
+
+  <nav class="title-tabs" aria-label="On this page">
+    <a href="#episodes">Modes</a>
+    <a href="#soundtrack">Soundtrack</a>
+    <a href="#rotation">Behind the Scenes</a>
+    <a href="#details">Details</a>
+  </nav>
+
+  <section class="title-stats" aria-label="By the numbers">
+    <div><b>9</b><span>modes, plus a seasonal Present Rush</span></div>
+    <div><b>8</b><span>songs, rearranged for every world</span></div>
+    <div><b>60</b><span>hand-built Treasure Hunt puzzles</span></div>
+    <div><b>1</b><span>game engine behind iOS and Android</span></div>
+  </section>
+
+  <section class="title-section" id="episodes" aria-labelledby="epHead">
+    <h2 class="title-section__head" id="epHead">Modes</h2>
+    <p class="title-section__sub">
+      It started as Honey Hive, one honeycomb board. Every mode still begins there, then adds
+      a twist. These are real recordings of the shipping game.
+    </p>
+    <ol class="episodes episodes--play">
+      {loops.map((l, i) => (
+        <li class="episode">
+          <span class="episode__n">{i + 1}</span>
+          <figure class="episode__thumb episode__thumb--tall" data-loop>
+            <div class="hq-loop__frame">
+              <video muted loop playsinline preload="none" width="400" height="790"
+                poster={`${A}/loops/play-${l.id}.jpg`} aria-label={`${l.mode} gameplay: ${l.caption}`}>
+                <source src={`${A}/loops/play-${l.id}.mp4`} type="video/mp4">
+              </video>
+            </div>
+          </figure>
+          <div class="episode__text">
+            <div class="episode__top">
+              <h3 class="episode__title">{l.mode}</h3>
+            </div>
+            <p class="episode__body">{modeIntro[l.id]} {l.caption}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <h3 class="title-row-head">Every World</h3>
+    <div class="title-strip" tabindex="0" role="region" aria-label="Screenshots of every mode, scrolls sideways">
+      {screens.map((s) => <img src={`${A}/screens/${s.id}.jpg`} width="480" height="1043" alt={s.alt} loading="lazy">)}
+    </div>
+  </section>
+
+  <section class="title-section" id="soundtrack" aria-labelledby="sndHead">
+    <h2 class="title-section__head" id="sndHead">The Soundtrack</h2>
+    <p class="title-section__sub">
+      Every world has its own arrangement of each song, and all of them play in sync, so
+      changing worlds never drops a beat. This is the mixer from hexquest.app: pick a song,
+      press play, then tap through the worlds.
+    </p>
+    <HexQuestMixer />
+  </section>
+
+  <section class="title-section" id="rotation" aria-labelledby="rotHead">
+    <h2 class="title-section__head" id="rotHead">Behind the Scenes: Making a Hex Turn</h2>
+    <p class="title-section__sub">
+      Rotation is my favorite thing in Hex Quest, and the feature I rebuilt the most. A piece
+      is a handful of hexes, each with its own shine and shadow, and turning one convincingly
+      took five tries.
+    </p>
+    <ol class="episodes">
+      {turns.map((t, i) => (
+        <li class="episode">
+          <span class="episode__n">{i + 1}</span>
+          <figure class="episode__thumb episode__thumb--square" data-loop>
+            <div class="hq-loop__frame">
+              <video muted loop playsinline preload="none" width="320" height="320"
+                poster={`${A}/loops/turn-${t.id}.jpg`} aria-label={t.alt}>
+                <source src={`${A}/loops/turn-${t.id}.mp4`} type="video/mp4">
+              </video>
+            </div>
+          </figure>
+          <div class="episode__text">
+            <div class="episode__top">
+              <h3 class="episode__title">{t.title}</h3>
+              <span class="episode__meta">{t.source}</span>
+            </div>
+            <p class="episode__body">{t.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="title-section__sub">
+      One last bug: a single frame of the finished shape flashed just before each turn. It
+      only showed up when I stepped through a slowed recording frame by frame. Fixed.
+    </p>
+  </section>
+
+  <section class="title-section" aria-labelledby="storeHead">
+    <h2 class="title-section__head" id="storeHead">On the App Store</h2>
+    <p class="title-section__sub">
+      I designed the listing too: ten screenshots, sized for iPhone, iPad and iPhone Duo.
+      Android is coming soon to Google Play.
+    </p>
+    <div class="title-strip title-strip--store" tabindex="0" role="region" aria-label="App Store screenshots, scrolls sideways">
+      {Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, '0')).map((n) => (
+        <img src={`${A}/store/store-${n}.jpg`} width="420" height="913" loading="lazy" alt={`App Store screenshot ${Number(n)} of 10`}>
+      ))}
+    </div>
+  </section>
+
+  <section class="title-section title-details" id="details" aria-labelledby="detailsHead">
+    <h2 class="title-section__head" id="detailsHead">Credits</h2>
+    <p class="title-section__sub">Every piece, one person.</p>
+    <dl class="details details--credits">
+      {credits.map((c) => <div><dt>{c.name}</dt><dd>{c.desc}</dd></div>)}
+    </dl>
+    <dl class="details">
+      <div><dt>Stack</dt><dd>SwiftUI · Jetpack Compose · Cloudflare Workers</dd></div>
+      <div><dt>Tested by</dt><dd>A big group of beta testers, over several rounds on TestFlight and Google Play</dd></div>
+    </dl>
+    <div class="stage-hero__btns">
+      <a class="btn btn--primary" href={APP_STORE} target="_blank" rel="noopener">▶ Play Hex Quest</a>
+      <a class="btn btn--secondary" href="mailto:hparamore@gmail.com">Build Something With Me</a>
+    </div>
+  </section>
+</Base>

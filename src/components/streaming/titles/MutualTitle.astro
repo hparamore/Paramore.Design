@@ -1,0 +1,177 @@
+---
+/**
+ * Mutual, as a streaming "title page" (streaming theme only).
+ * Billboard → ratings bar → episodes → the wall → details → More to Watch
+ * (the last one comes from Base.astro). Copy rewritten 2026-12-18 from the
+ * classic page and /about; no new claims were added.
+ */
+import Base from '../../../layouts/Base.astro';
+import { mutualCards, mutualCardTitle } from '../../../lib/mutual-gallery';
+
+const M = '/assets/projects/mutual';
+const card = (file: string) => `${M}/${encodeURIComponent(file)}`;
+
+const episodes = [
+  {
+    n: 1,
+    title: 'The Only Designer',
+    meta: '2015 – 2026',
+    image: `${M}/MutualHero-wide.jpg`,
+    body: 'Mutual started as a scrappy startup and grew into a multi-million-dollar business and the #1 LDS dating app in the world. I was its designer from the first sketch: part-time from day one, full-time from 2021, and the only designer the whole way. UI, brand, research and the design system were mine end to end, and I had a real hand in where the product went next.',
+  },
+  {
+    n: 2,
+    title: 'Giving People an Exit',
+    meta: 'Onboarding research',
+    image: card('61-FasterAccountCreation.webp'),
+    body: 'Sign-up used to be one long form, then a hunt through the app to add photos. Plenty of people quit halfway, and in a dating app a half-empty profile makes things worse for everyone who sees it. So we took over a local waffle shop, traded free waffles for honest feedback, and tested two new flows side by side. The winner is stepped, with a progress bar across the top, and once the basics are in, a skip-to-the-app button appears right beside it. Almost nobody uses it.',
+    stats: [
+      { value: '97%', label: 'finished the whole profile in testing' },
+      { value: '~80%', label: 'completed verification once it moved into the flow' },
+    ],
+  },
+  {
+    n: 3,
+    title: 'One System, Two Apps',
+    meta: 'Mutual + Ark',
+    image: '/assets/images/projects/MutualDesignSystemHero.jpg',
+    body: 'Partway through, we realized the same product could serve more people, so we built Ark, a dating app for Christians that is now one of the top Christian dating apps on the App Store. I ran both brands, and both design systems, off parallel clones of one codebase. Mutual’s system covers three brands and six themes, with semantic tokens and live WCAG contrast checks, so accessibility problems show up while you design instead of in an audit months later.',
+    link: { label: 'Open the design system', href: '/projects/mutual-design-system.html' },
+  },
+  {
+    n: 4,
+    title: 'Concept to Ship',
+    meta: 'The last 18 months',
+    image: card('67-NewProfiles.webp'),
+    body: `${mutualCards.length} pieces of work from the last year and a half: feature concepts, A/B tests, prototypes and shipped releases. Each one stands in for a full Figma page of dev-ready flows and system updates. Most shipped, a few are v1s waiting on a v2, and some stayed prototypes that didn't survive testing.`,
+    link: { label: 'Browse the wall', href: '#wall' },
+  },
+];
+---
+<Base
+  title={"Mutual · Paramore.Design"}
+  description={"Ten years as the sole founding designer of Mutual, the #1 LDS dating app, responsible for 40,000+ marriages and counting."}
+>
+  <section class="title-hero" aria-labelledby="titleName">
+    <img class="title-hero__img" src={`${M}/MutualHero-wide.jpg`} alt="" fetchpriority="high" />
+    <div class="title-hero__fade"></div>
+    <div class="title-hero__body">
+      <a href="/work" class="title-back">&larr; All Work</a>
+      <div class="nf-series-badge"><span>P</span> Original Series · 10 Seasons</div>
+      <h1 class="title-hero__name" id="titleName">Mutual</h1>
+      <p class="title-meta">
+        <span class="title-meta__match">#1 LDS dating app</span>
+        <span>2015 – 2026</span><span>iOS · Android · Web</span><span>40,000+ marriages</span>
+      </p>
+      <p class="title-hero__synopsis">
+        A dating app that has led to more than 40,000 marriages. For ten years I was its only
+        designer: every screen, the brand, the design system and the research behind them.
+      </p>
+      <div class="stage-hero__btns">
+        <a class="btn btn--primary" href="#episodes">▶ Watch the Story</a>
+        <a class="btn btn--secondary" href="mailto:hparamore@gmail.com?subject=About%20Mutual">Ask Me About It</a>
+      </div>
+      <p class="title-credits"><span>Created by</span> Hunter Paramore, co-founder &amp; Director of UI/UX</p>
+    </div>
+  </section>
+
+  <nav class="title-tabs" aria-label="On this page">
+    <a href="#episodes">Episodes</a>
+    <a href="#wall">The Wall</a>
+    <a href="#details">Details</a>
+  </nav>
+
+  <section class="title-stats" aria-label="By the numbers">
+    <div><b>10 yrs</b><span>as the only designer</span></div>
+    <div><b>40k+</b><span>marriages, and counting</span></div>
+    <div><b>#1</b><span>LDS dating app worldwide</span></div>
+    <div><b>3 · 6</b><span>brands and themes in one design system</span></div>
+  </section>
+
+  <section class="title-section" id="episodes" aria-labelledby="epHead">
+    <h2 class="title-section__head" id="epHead">Episodes</h2>
+    <ol class="episodes">
+      {episodes.map((ep) => (
+        <li class="episode">
+          <span class="episode__n">{ep.n}</span>
+          <div class="episode__thumb"><img src={ep.image} alt="" loading="lazy" /></div>
+          <div class="episode__text">
+            <div class="episode__top">
+              <h3 class="episode__title">{ep.title}</h3>
+              <span class="episode__meta">{ep.meta}</span>
+            </div>
+            <p class="episode__body">{ep.body}</p>
+            {ep.stats && (
+              <div class="episode__stats">
+                {ep.stats.map((s) => <span><b>{s.value}</b> {s.label}</span>)}
+              </div>
+            )}
+            {ep.link && <a class="episode__link" href={ep.link.href}>{ep.link.label} &rarr;</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="title-section" id="wall" aria-labelledby="wallHead">
+    <h2 class="title-section__head" id="wallHead">The Wall</h2>
+    <p class="title-section__sub">Concept to ship, the last 18 months. Tap any page to look closer.</p>
+    <div class="wall" id="streamWall">
+      {mutualCards.map((file) => (
+        <button type="button" class="wall__card" data-src={card(file)} data-title={mutualCardTitle(file)}>
+          <img src={card(file)} alt={mutualCardTitle(file)} loading="lazy" />
+          <span class="wall__title">{mutualCardTitle(file)}</span>
+        </button>
+      ))}
+    </div>
+    <p class="title-section__sub title-section__sub--after">
+      That is just the last 18 months. Ten years of login screens, empty states, paywalls,
+      illustrations, tests and brand refreshes sit behind it. Ask me about any of it.
+    </p>
+  </section>
+
+  <section class="title-section title-details" id="details" aria-labelledby="detailsHead">
+    <h2 class="title-section__head" id="detailsHead">About Mutual</h2>
+    <dl class="details">
+      <div><dt>Role</dt><dd>Co-founder · Director of UI/UX · sole designer</dd></div>
+      <div><dt>Years</dt><dd>2015 – 2026, full-time from 2021</dd></div>
+      <div><dt>Platforms</dt><dd>iOS, Android, Web</dd></div>
+      <div><dt>Scope</dt><dd>Product, brand, UI, research, design system</dd></div>
+      <div><dt>Sister app</dt><dd>Ark, a dating app for Christians</dd></div>
+    </dl>
+    <div class="stage-hero__btns">
+      <a class="btn btn--primary" href="mailto:hparamore@gmail.com">Email Me</a>
+      <a class="btn btn--secondary" href="/work">More Work</a>
+    </div>
+  </section>
+
+  <Fragment slot="after-footer">
+    <div class="lightbox" id="lightbox">
+      <img alt="" id="lightboxImg">
+      <span class="lightbox__close">[ esc to close ]</span>
+      <span class="lightbox__caption" id="lightboxCaption"></span>
+    </div>
+    <script is:inline>
+      (() => {
+        const box = document.getElementById('lightbox');
+        const img = document.getElementById('lightboxImg');
+        const cap = document.getElementById('lightboxCaption');
+        let last = null;
+        const close = () => {
+          box.classList.remove('open');
+          document.body.style.overflow = '';
+          setTimeout(() => { img.src = ''; }, 200);
+          if (last) last.focus();
+        };
+        document.querySelectorAll('.wall__card').forEach((b) => b.addEventListener('click', () => {
+          last = b;
+          img.src = b.dataset.src; img.alt = b.dataset.title; cap.textContent = b.dataset.title;
+          box.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }));
+        box.addEventListener('click', close);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+      })();
+    </script>
+  </Fragment>
+</Base>

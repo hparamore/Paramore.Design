@@ -1,3 +1,36 @@
+## 2026-12-18 (round 3): streaming theme, one type system + Mutual and Hex Quest title pages
+
+**Summary.** Hunter said the sub pages still had the old Bebas section headings and orange section text, and asked to move everything to the new style and rewrite the Mutual and Hex Quest copy. Everything is still behind the build-time switch (`PUBLIC_SITE_THEME=streaming`); the classic build was rebuilt and diffed against `origin/main` and matches (same known differences as round 2: `/streaming`, `headshot.jpg`, comments in `/work` and `/blog/`).
+
+**Changed**
+- `public/streaming/site.css` (now `?v=2`): a "one type system" layer.
+  - Bebas only for title art: billboard and page titles (h1), tile titles, modal title, logo.
+  - Every section heading (h2/h3/h4, `.section-title`, row titles, page-specific heading classes on Tree Service, Super Com, UVU, Build, Game UI, Hex Quest) is Space Grotesk 600, sentence case, white.
+  - Orange is kept for actions and signals only (buttons, P badge, active tab, progress, inline links). Labels, kickers, `.accent` words in headings, stat numbers and numbered lists are white or muted white.
+  - Uses `!important` on purpose: each classic page sets its own heading font in a page-scoped style, and this file only loads in the streaming build.
+  - New title-page styles: `.title-hero`, `.title-tabs`, `.title-stats`, `.episodes`, `.wall`, `.details`, `.title-strip`.
+- `src/pages/projects/mutual.astro` and `hex-quest.astro`: `{STREAMING ? <XTitle/> : (<Base>classic</Base>)}`. Classic markup untouched.
+
+**New components / files**
+- `src/components/streaming/titles/MutualTitle.astro`: billboard, Episodes / The Wall / Details tabs, ratings bar, four episodes (The Only Designer, Giving People an Exit, One System Two Apps, Concept to Ship), the 68-image wall as a captioned grid with the lightbox, details panel.
+- `src/components/streaming/titles/HexQuestTitle.astro`: billboard with App Store CTA, Modes (the six gameplay loops as episodes), Every World screenshot shelf, Soundtrack (the live mixer), Behind the Scenes (the five rotation attempts), App Store shelf, Credits.
+- `src/components/HexQuestMixer.astro`: the mixer markup, pulled out of the classic page so both versions share it. The page script still drives it through `data-mixer`.
+- `src/lib/mutual-gallery.ts`: the wall's file list (was inline in the classic page's script) plus a title helper. Both versions import it; edit the list there.
+
+**Decisions**
+- Copy was rewritten only from facts already on the classic pages and /about (nothing new claimed). Mutual's design-system and Ark lines come from /about.
+- The dot-grid stays hidden in the streaming theme (pinboard question closed; Hunter asked to move everything to the new style).
+- On phones the in-page tabs scroll with the page instead of sticking, because the phone top bar is two rows tall.
+
+**Checked**
+- A script sweep of 19 streaming pages for any visible Bebas text or orange text outside links/buttons. What remains is intentional title art (h1 page titles, tile titles, logo).
+- Mutual and Hex Quest at desktop and 375px; wall lightbox opens and closes; Hex Quest loops and mixer still run (no console errors).
+
+**Open**
+- Hunter to review on the phone preview. Other case studies (Tree Service, Keeper, etc.) still use the shared case layout with the new type; they could get title pages too if he likes these.
+
+---
+
 ## 2026-12-18 (round 2) — Streaming theme across the whole site + mobile title fix
 
 **Hunter's feedback after viewing on his phone:** liked it; one shelf title wrapped to two lines on

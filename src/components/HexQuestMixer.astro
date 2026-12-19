@@ -1,0 +1,61 @@
+---
+/**
+ * The Hex Quest music mixer (markup only). Its behaviour lives in the page
+ * script in src/pages/projects/hex-quest.astro, which finds it by the
+ * data-* hooks below. Shared by the classic page and the streaming theme.
+ */
+const A = '/assets/projects/hex-quest';
+// The music mixer's worlds. `chiptune` is the file name for Chroma's arrangement.
+const worlds = [
+  { id: 'honey', name: 'Honey', tile: 'honey' },
+  { id: 'forest', name: 'Forest', tile: 'forest' },
+  { id: 'ice', name: 'Ice', tile: 'ice' },
+  { id: 'underwater', name: 'Underwater', tile: 'underwater' },
+  { id: 'volcano', name: 'Volcano', tile: 'volcano' },
+  { id: 'chiptune', name: 'Chroma', tile: 'chiptune' },
+  { id: 'pirate', name: 'Pirate', tile: 'pirate-world' },
+  { id: 'christmas', name: 'Christmas', tile: 'peppermint' },
+];
+---
+<div class="hq-mixer-wrap">
+  <div class="hq-mixer" data-mixer>
+    <div class="hq-mixer__song" role="group" aria-label="Song">
+      <button type="button" class="hq-round" data-song-prev aria-label="Previous song">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="hq-mixer__title">
+        <span class="hq-mixer__kicker">Song</span>
+        <span data-song-title aria-live="polite">Bramble</span>
+      </div>
+      <button type="button" class="hq-round" data-song-next aria-label="Next song">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <button type="button" class="btn btn--primary hq-mixer__play" data-play data-state="paused" aria-label="Play the music">
+      <svg class="hq-mixer__icon-play" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+      <svg class="hq-mixer__icon-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1" fill="currentColor"/></svg>
+      <span data-play-text>Play</span>
+    </button>
+
+    <div class="hq-mixer__progress" aria-hidden="true"><div data-progress></div></div>
+    <p class="hq-mixer__status" data-status aria-live="polite">Press play, then tap a world.</p>
+
+    <div class="hq-mixer__worlds" role="group" aria-label="World">
+      {worlds.map((w, i) => (
+        <button
+          type="button" class="hq-world" data-world={w.id}
+          aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${w.name} version`}
+        >
+          <img src={`${A}/tiles/${w.tile}.webp`} alt="" width="40" height="40" loading="lazy">
+          <span>{w.name}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <ul class="hq-how">
+    <li>All eight arrangements start on the same sample and loop together.</li>
+    <li>Tapping a world crossfades to it over one second, with the same equal-power curve the mode cards use in the app.</li>
+  </ul>
+</div>
