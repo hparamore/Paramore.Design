@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paramore.Design · Streaming Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #121215;
+      --text: #ffffff;
+      --text-2: rgba(255, 255, 255, 0.76);
+      --text-3: rgba(255, 255, 255, 0.46);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #ff6b00;
+      --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: clamp(32px, 6vw, 72px) clamp(20px, 6vw, 80px);
+    }
+
+    .wrap { max-width: 1080px; margin: 0 auto; }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.8vw, 54px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 0 0 14px;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--text-2);
+      max-width: 64ch;
+      margin: 0 0 44px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 52px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.28); }
+
+    .pill {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-2);
+      margin: 0 0 16px;
+    }
+
+    .card ul {
+      margin: 0 0 26px;
+      padding-left: 18px;
+      color: var(--text-3);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card li strong { color: var(--text); }
+
+    .btn {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.92; }
+
+    .archive {
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--text-3);
+    }
+
+    .archive a {
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-left: 16px;
+    }
+    .archive a:hover { color: #ffffff; }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Paramore.Design · Round 2 — True TV Streaming Craft</div>
+    <h1>De-cluttered, Cinema-First Concepts</h1>
+    <p class="lead">
+      Stripped away the bordered portfolio cards, chip piles, and condensed poster fonts. Built around real tvOS &amp; Netflix 2025 TV patterns: pure `#000` canvas, floating glass navigation, borderless key art, generous negative space, and progressive disclosure on hover/focus.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <span class="pill">Direction 1 · Apple TV App (tvOS)</span>
+        <h2>Liquid Glass + 3D Parallax Art</h2>
+        <p>Pure `#000000` canvas, SF Pro / Plus Jakarta typography, floating glass pill nav over an 82vh seamless hero, airy circular “Who’s Watching?” avatars, and borderless tiles with real 3D hover tilt &amp; specular sheen.</p>
+        <ul>
+          <li><strong>Zero card clutter:</strong> only 1 quiet title + short label floating on black below borderless art.</li>
+          <li><strong>Mixed visual rhythm:</strong> Top 5 ranked row, 16:9 case studies, and tall 3:4 Maker Journal posters.</li>
+          <li><strong>Apple TV+ modal:</strong> deep translucent blur sheet + spotlight search overlay.</li>
+        </ul>
+        <a href="concept-appletv.html" class="btn">Open Apple TV Concept →</a>
+      </article>
+
+      <article class="card">
+        <span class="pill">Direction 2 · Netflix on Apple TV (2025 Redesign)</span>
+        <h2>Pure Poster Rows + In-Place Expanding Tiles</h2>
+        <p>Based on Netflix’s actual 2025 TV redesign: top-aligned minimal nav, zero text below cards, and tiles that smoothly expand horizontally in place on hover to reveal synopsis &amp; metadata.</p>
+        <ul>
+          <li><strong>Zero text outside artwork:</strong> unfocused rows are 100% clean edge-to-edge poster art.</li>
+          <li><strong>In-place expansion:</strong> hovering any tile widens it smoothly to unfold the blurb inside the frame.</li>
+          <li><strong>Minimal profile pills:</strong> clean “Who’s Watching?” bar directly under the hero.</li>
+        </ul>
+        <a href="concept-netflix-tv.html" class="btn">Open Netflix TV Concept →</a>
+      </article>
+    </div>
+
+    <div class="archive">
+      <span>Earlier v1 wireframes (for before/after comparison):</span>
+      <div>
+        <a href="wireframe-a-netflix-catalog.html">v1 Wireframe A</a>
+        <a href="wireframe-b-appletv-editorial.html">v1 Wireframe B</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

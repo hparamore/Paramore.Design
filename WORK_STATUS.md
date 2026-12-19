@@ -1,3 +1,57 @@
+## 2026-12-18 — Streaming (Netflix-style) theme, preview build on `theme/streaming`
+
+**What this is.** Antigravity (Google's agent IDE) spent 2026-12-16 designing a streaming-platform
+version of the portfolio: a Netflix-style browse page with a "Who's watching?" audience switcher.
+Hunter picked its round-3 concept, `concept-netflix-tv.html`. This session moved that work into the
+repo and rebuilt it as a separate preview page on the site's own design system. **Nothing on the live
+site changed.** All of it is on branch `theme/streaming`; `main` and the deployed site are untouched
+(deploy.yml only runs on pushes to `main`).
+
+**Where the Antigravity files came from.** `~/.gemini/antigravity/scratch/paramore-streaming-wireframes/`.
+Copied verbatim to `docs/streaming-concept/` (Antigravity's own log is renamed
+`ANTIGRAVITY_WORK_STATUS.md` there so it is not confused with this file) and to
+`~/Documents/Claude/Projects/Paramore Design/Antigravity Streaming Concept/`.
+
+**Added**
+- `src/pages/streaming.astro` → `/streaming`. Standalone page: no `Base.astro`, because the streaming
+  chrome (top tabs, billboard, rows) replaces the shared nav and footer. `noindex, nofollow`, linked
+  from nowhere.
+- `public/streaming/streaming.css` — the concept's CSS, ported. Loads after `/css/styles.css`.
+- `public/streaming/catalog-data.js` — Antigravity's content file (14 real projects/posts plus 8
+  "Coming soon" idea slates), with every `https://paramore.design/...` URL rewritten to a local path.
+  All 14 images already exist in `public/assets/`.
+
+**Design-system decisions (the main change from Antigravity's version)**
+- Antigravity used Outfit + Inter and its own palette. Swapped to the site's tokens: Bebas Neue for
+  display (weight 400, `letter-spacing: 0`, per DESIGN.md), Space Grotesk for body, `--color-*`
+  surfaces and accent, `--radius-*`, `--ease-out`. Display sizes were bumped because Bebas is condensed.
+- Antigravity's `.nf-btn` buttons were dropped. CTAs use the site's `.btn--primary` (orange) and
+  `.btn--secondary`. The one adaptation is a theme-scoped override that gives `.btn--secondary` a
+  translucent dark fill so it reads on top of artwork.
+- Small meta text uses 56% white instead of `--color-text-tertiary` (#666), which fails AA here.
+- Added `prefers-reduced-motion` handling. No shared component or token was created or changed; every
+  new class is stream-only (`nf-*`, `row*`, `creator-*`, `modal-*`, `who-*`) or scoped under
+  `body.stream`. Checked for collisions with `styles.css`: none.
+- The bottom-right dock keeps an "Idea slates" toggle so the Coming Soon cards can be hidden, and a
+  link back to the live site.
+
+**Connections.** The page reads `catalog-data.js`, not the `projects` content collection, so a new
+project YAML will NOT show up here yet. If this theme goes forward, wiring the rows to the collection
+is the first refactor.
+
+**How to preview**
+```
+cd ~/Documents/ParamoreDesign-streaming   # the branch's worktree
+npm run dev                                # then open http://localhost:4321/streaming
+```
+
+**Open questions / next steps**
+- Hunter's review of the preview, then a list of changes.
+- No headshot exists in `public/assets/`; the About band shows an "HP" placeholder slot.
+- The 8 idea slates (GolfSheds, Utah Valley Bride, Ark Dating, etc.) are Antigravity's content
+  suggestions, not real pages. Decide which to write and which to drop before anything ships.
+- Decide whether this becomes the homepage, an alternate route, or stays a concept.
+
 ## 2026-11-24 — Hex Quest buttons link straight to the App Store
 
 Hunter tapped "Get it on the App Store" and landed on TestFlight. The buttons went through
