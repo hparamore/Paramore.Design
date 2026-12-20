@@ -1,3 +1,11 @@
+## 2026-12-19 (round 7): Brands & Logos, Hunter's full list
+
+- Hunter's list, in order: Mutual, Ark, Airsoft Allstars, Paramore Real Estate, Golden Tavern, The Tree Service (confirmed his), Harney County, Paramore Design, Fresh Start Sourdough, Paramore Art Works, Tain, Checkin. `ORDER` in `src/lib/brands.ts` follows it.
+- Added: Airsoft Allstars (`Documents/Hunter/Work/Airsoft Allstars/4x`), Paramore Real Estate (`Claude/Projects/Paramore Real Estate/Logos`), Harney County (Google Drive `2. Work/Freelance (Admire GD)/Harney County/…Final Copies`, its business-card template is the first "In the Wild" mockup), Tain (`Paramore Design/Website/TainIconSq.png`).
+- Not found anywhere on the Mac or Drive: Golden Tavern (only a someday note in ~/Brain), Fresh Start Sourdough, Paramore Art Works. Asked Hunter where they are.
+
+---
+
 ## 2026-12-19 (round 6): home spacing, footer, phone buttons, mockup slots
 
 - **Home row order and spacing.** Brands & Logos was rendered after the client-built rows, so it had the rows' big bottom padding above it. It now sits inside the row stack (the rows script in `src/pages/streaming.astro` moves the build-time row in after each render), so its gap matches the others, and it goes just above the last journal row so the journal sits at the bottom.

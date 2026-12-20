@@ -108,7 +108,77 @@ export const brands: Brand[] = [
     ],
     link: { label: 'See the project', href: '/projects/the-tree-service' },
   },
+  {
+    slug: 'airsoft-allstars',
+    name: 'Airsoft Allstars',
+    meta: 'Logo & icon',
+    blurb: 'A bold wordmark and badge icon for Airsoft Allstars.',
+    about: [
+      'The logo pairs a heavy wordmark with an orange badge icon that can stand on its own.',
+    ],
+    cover: { src: `${B}/airsoft-allstars/banner.png`, bg: '#1A1A1A' },
+    shots: [
+      { src: `${B}/airsoft-allstars/banner.png`, alt: 'Airsoft Allstars logo on a textured background', bg: '#1A1A1A', wide: true },
+      { src: `${B}/airsoft-allstars/logo-dark-text.png`, alt: 'Airsoft Allstars logo with dark text', bg: LIGHT, wide: true },
+      { src: `${B}/airsoft-allstars/icon.png`, alt: 'Airsoft Allstars badge icon', bg: LIGHT },
+      { src: `${B}/airsoft-allstars/icon-texture.png`, alt: 'Airsoft Allstars icon on a textured background', bg: '#1A1A1A' },
+    ],
+  },
+  {
+    slug: 'paramore-real-estate',
+    name: 'Paramore Real Estate',
+    meta: 'Family business · Brand identity',
+    blurb: 'A rebrand for my father’s real estate business in Burns, Oregon.',
+    about: [
+      'The old black and red vanished into the high-desert landscape. The orange that replaced it is visible from down the street, on signs, the website and everything in between.',
+      'The set covers horizontal, stacked and mark-only lockups in color, black and white.',
+    ],
+    cover: { src: `${B}/paramore-real-estate/horizontal-color.svg`, bg: LIGHT },
+    shots: [
+      { src: `${B}/paramore-real-estate/horizontal-color.svg`, alt: 'Paramore Real Estate horizontal logo in color', bg: LIGHT, wide: true },
+      { src: `${B}/paramore-real-estate/horizontal-white.svg`, alt: 'Paramore Real Estate horizontal logo on dark', bg: DARK, wide: true },
+      { src: `${B}/paramore-real-estate/vertical-color.svg`, alt: 'Paramore Real Estate stacked logo', bg: LIGHT },
+      { src: `${B}/paramore-real-estate/mark-color.svg`, alt: 'Paramore Real Estate mark', bg: '#FFFFFF' },
+      { src: `${B}/paramore-real-estate/social.png`, alt: 'Paramore Real Estate social profile logo', bg: DARK },
+    ],
+    link: { label: 'See the project', href: '/projects/paramore-real-estate' },
+  },
+  {
+    slug: 'harney-county',
+    name: 'Harney County',
+    meta: 'County · Logo & icons',
+    blurb: 'A county logo for Harney County, Oregon, with a matching icon set.',
+    about: [
+      'The badge puts the county’s cattle, timber and wagon-wheel history into one round badge, with a ribbon for the name. A set of simple icons carries the same wildlife and landscape onto smaller pieces.',
+    ],
+    cover: { src: `${B}/harney-county/logo.png`, bg: LIGHT },
+    shots: [
+      { src: `${B}/harney-county/logo.png`, alt: 'Harney County logo in color', bg: LIGHT },
+      { src: `${B}/harney-county/logo-bw.png`, alt: 'Harney County logo in black and white', bg: '#FFFFFF' },
+      { src: `${B}/harney-county/icons.jpg`, alt: 'Harney County icon set: cattle, quail, trees, hawk and grass', bg: '#FFFFFF', wide: true },
+    ],
+  },
+  {
+    slug: 'tain',
+    name: 'Tain',
+    meta: 'Web app · App icon',
+    blurb: 'The icon for a diary of everything you’ve loved.',
+    about: [
+      'Tain is a personal diary of everything you loved, from books and games to hiking trails, ranked by comparison instead of star ratings. I designed and built it, icon included.',
+    ],
+    cover: { src: `${B}/tain/icon.png`, bg: DARK },
+    shots: [
+      { src: `${B}/tain/icon.png`, alt: 'Tain app icon', bg: DARK },
+      { src: `${B}/tain/icon.png`, alt: 'Tain app icon on light', bg: LIGHT },
+    ],
+    link: { label: 'Read about building Tain', href: '/blog/posts/building-tain' },
+  }
 ];
+
+// Order follows Hunter's list (2026-12-19).
+const ORDER = ['mutual', 'ark', 'airsoft-allstars', 'paramore-real-estate', 'the-tree-service',
+  'harney-county', 'paramore-design', 'tain', 'checkin'];
+brands.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
 export const brandItems = () =>
   brands.map((b) => ({
