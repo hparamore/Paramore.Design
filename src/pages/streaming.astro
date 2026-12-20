@@ -24,7 +24,7 @@ import StreamNav from '../components/streaming/StreamNav.astro';
   <title>Paramore.Design · Streaming theme (preview)</title>
   <link rel="stylesheet" href="/css/styles.css?v=9">
   <link rel="stylesheet" href="/streaming/streaming.css?v=2">
-  <link rel="stylesheet" href="/streaming/site.css?v=2">
+  <link rel="stylesheet" href="/streaming/site.css?v=3">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 </head>
 <body class="stream stream-site">
@@ -54,7 +54,7 @@ import StreamNav from '../components/streaming/StreamNav.astro';
       <div id="whoPills" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
     </div>
     <div class="creator-whisper">
-      <span><strong>Hunter Paramore</strong> · Founding designer &amp; finish carpenter for apps &amp; AI</span>
+      <span><strong>Hunter Paramore</strong> · Founding designer. I give apps and AI-built work the final polish that makes them feel human.</span>
       <button class="creator-whisper__link" id="openAboutInline">About me</button>
     </div>
   </section>
@@ -78,7 +78,7 @@ import StreamNav from '../components/streaming/StreamNav.astro';
     <a href="/">Live site</a>
   </div>
 
-  <script is:inline src="/streaming/catalog-data.js"></script>
+  <script is:inline src="/streaming/catalog-data.js?v=2"></script>
   <script is:inline>
     (() => {
       const DATA = window.PARAMORE_CATALOG;
@@ -152,7 +152,7 @@ import StreamNav from '../components/streaming/StreamNav.astro';
 
       const aboutByProfile = {
         all: {
-          kicker: "About Hunter · Designer, Builder & Finish Carpenter",
+          kicker: "About Hunter · Designer & Builder",
           quote: "AI makes the work fast. Thirteen years of design is what keeps it usable.",
           bio: "I’m Hunter Paramore. I design and build websites, apps, brands, and design systems — and I teach AI to follow real craft instead of shipping generic defaults. For ten years I was the founding and sole designer at Mutual (40,000+ marriages) and Ark Dating; today I help teams and businesses ship software that actually feels finished."
         },
@@ -226,7 +226,7 @@ import StreamNav from '../components/streaming/StreamNav.astro';
 
         el.modalInner.innerHTML = `
           <h2 id="modalTitle" class="modal-title">Hunter Paramore</h2>
-          <p class="modal-sub">Product Designer · Design Systems Architect · Finish Carpenter for Apps &amp; AI · Utah</p>
+          <p class="modal-sub">Product Designer · Design Systems Architect · Final Polish for Apps &amp; AI · Utah</p>
 
           <div class="stage-hero__btns">
             <a class="btn btn--primary" href="mailto:${DATA.brand.email}">Email Hunter</a>
@@ -237,7 +237,7 @@ import StreamNav from '../components/streaming/StreamNav.astro';
           <div class="modal-grid">
             <div>
               <p class="modal-desc">I’m a product designer with 13 years of experience — ten of them as the founding and sole designer at <strong>Mutual</strong>, growing it from an idea to the #1 LDS dating app responsible for 40,000+ marriages, and launching <strong>Ark Dating</strong> off a shared dual-brand design system.</p>
-              <p class="modal-desc">Design systems are the craft I keep returning to. I build token architectures with live WCAG contrast checks so both engineers and AI agents produce accessible, on-brand UI from one source. Think of it as finish carpentry for software: AI makes the build fast; 13 years of design is what makes it feel effortless.</p>
+              <p class="modal-desc">Design systems are the craft I keep returning to. I build token architectures with live WCAG contrast checks so both engineers and AI agents produce accessible, on-brand UI from one source. Think of it like the finish carpentry in a house: AI can frame the build fast, but the final polish is what makes it feel unique and human instead of AI-generated. That last step is where 13 years of design comes in.</p>
               <p class="modal-desc">Outside client work and product leadership, I lecture at BYU and UVU, mentor capstone students, build indie games and mini-apps, and share UI kits on Figma Community (300k+ views, 17k+ downloads).</p>
             </div>
             <div style="font-size:13.5px; display:flex; flex-direction:column; gap:14px; color:var(--text-2);">

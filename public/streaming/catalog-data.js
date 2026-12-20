@@ -4,7 +4,7 @@
 window.PARAMORE_CATALOG = {
   brand: {
     name: "PARAMORE.DESIGN",
-    tagline: "Design Director · Finish Carpenter for Apps & AI · Builder",
+    tagline: "Design Director · Final Polish for Apps & AI · Builder",
     email: "hparamore@gmail.com",
     site: "/",
     resumeUrl: "/resume",
@@ -197,7 +197,7 @@ window.PARAMORE_CATALOG = {
     {
       id: "spnkr",
       title: "SPNKr",
-      eyebrow: "Finish Carpentry · AI Art Direction",
+      eyebrow: "Final Polish · AI Art Direction",
       year: "2026",
       runtime: "Dashboard + Lint Script",
       audiences: ["all", "employer", "fun"],
@@ -388,9 +388,9 @@ window.PARAMORE_CATALOG = {
         { label: "Article Cover", image: "/assets/images/blog/building-with-fable-5.jpg", caption: "What AI nails in 20 minutes—and the subtle craft gaps it quietly skips." }
       ],
       tagline: "I handed AI screenshots and specs for a game I'd failed to build for years—and saw what AI quietly skips.",
-      synopsis: "When AI can spin up a working prototype while you grab coffee, the bottleneck shifts from 'can we build it?' to finish carpentry: edge cases, feel, hierarchy, and taste. A candid field report on building with autonomous agents.",
+      synopsis: "When AI can spin up a working prototype while you grab coffee, the bottleneck shifts from 'can we build it?' to the final polish, the design equivalent of finish carpentry: edge cases, feel, hierarchy, and taste. A candid field report on building with autonomous agents.",
       role: "Essay · AI Craft",
-      impact: "Directly articulates the 'finish carpenter for AI' philosophy",
+      impact: "Directly articulates the final-polish philosophy: making AI-built work feel unique and human",
       chips: ["Maker Journal", "AI Craft", "Game Dev", "Thought Leadership"],
       url: "/blog/posts/building-with-fable-5",
       isGap: false
@@ -409,14 +409,14 @@ window.PARAMORE_CATALOG = {
       format: "wide",
       animatedPreview: "tokens",
       isGap: true,
-      gapReason: "You described yourself as a 'finish carpenter for apps and AI.' Right now that superpower is split across SPNKr, Mutual DS, and your Fable post. Turning it into one dedicated flagship card makes employers and clients immediately grasp your rarest skill.",
+      gapReason: "Your positioning is the final polish on apps and AI-built work, the way finish carpentry completes a house. Right now that superpower is split across SPNKr, Mutual DS, and your Fable post. Turning it into one dedicated flagship card makes employers and clients immediately grasp your rarest skill.",
       gapOutline: [
         "Before / After slider: raw AI-generated screen vs. token-governed, craft-finished screen",
         "How you structure tokens, CLAUDE.md / rules, and automated lint checks so AI stops drifting",
         "Real time-to-ship + accessibility contrast wins across client and personal builds"
       ],
       tagline: "[GAP IDEA] Before/After playbook showing how you turn generic AI UI into craft-enforced, on-brand software.",
-      synopsis: "Placeholder for a signature case study anchoring your 'finish carpenter for AI' positioning. Show side-by-side diffs of default AI output vs. your design-system-constrained output, plus the actual rules and scripts that keep agents aligned.",
+      synopsis: "Placeholder for a signature case study anchoring your final-polish positioning (making AI output feel unique and human). Show side-by-side diffs of default AI output vs. your design-system-constrained output, plus the actual rules and scripts that keep agents aligned.",
       role: "Design Systems & AI Direction",
       impact: "High-leverage centerpiece for Staff/Director hiring + AI advisory",
       chips: ["AI Craft", "Design Systems", "Content Gap", "High Priority"],
@@ -542,13 +542,13 @@ window.PARAMORE_CATALOG = {
       audiences: ["client"],
       format: "standard",
       isGap: true,
-      gapReason: "Lots of founders and businesses now have vibe-coded / AI-built prototypes that feel rough or off-brand. Packaging your 'finish carpenter' craft as a concrete card inside the Business shelf turns browsing into leads.",
+      gapReason: "Lots of founders and businesses now have vibe-coded / AI-built prototypes that feel rough or off-brand. Packaging your final-polish craft as a concrete card inside the Business shelf turns browsing into leads.",
       gapOutline: [
         "Who it's for: teams with an 80%-there AI app or site that feels generic or clunky",
         "What's included: UX cleanup, design tokens, mobile polish, accessibility & subtle motion",
         "Direct CTA: Send me your link for a free 5-minute teardown"
       ],
-      tagline: "[GAP IDEA] Productized 'Finish Carpenter' sprint for founders whose AI-built app needs real craft.",
+      tagline: "[GAP IDEA] Productized final-polish sprint for founders whose AI-built app needs real craft.",
       synopsis: "Instead of hiding services on a separate page, placing one crisp 'How We Can Work Together' card directly in the Business shelf fits naturally and converts curious clients.",
       role: "Productized Advisory & Craft Sprint",
       impact: "Turns portfolio browsers into booked scoping calls",
@@ -597,7 +597,7 @@ window.PARAMORE_CATALOG = {
       },
       {
         id: "systems-craft",
-        title: "Design Systems & Finish Carpentry",
+        title: "Design Systems & Final Polish",
         subtitle: "Teaching teams and AI agents to ship accessible, on-brand UI",
         itemIds: ["mutual-design-system", "spnkr", "gap-ai-finish-carpentry", "gap-ark-dating", "gap-enterprise-systems", "tava", "game-ui-kits"]
       },

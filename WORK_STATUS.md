@@ -1,3 +1,11 @@
+## 2026-12-19 (round 4): "finish carpentry" as an analogy + phone fix for Who's watching
+
+- **Copy.** Hunter isn't a carpenter; "finish carpentry" is his analogy for the final polish step of app and site design, especially making AI-generated work feel unique and human. Every place it read like a job title now says "final polish", and the two places that keep the word frame it as an analogy (the About modal and the Fable post synopsis). Files: `src/pages/streaming.astro`, `public/streaming/catalog-data.js` (now `?v=2`). Internal ids like `gap-ai-finish-carpentry` were left as is.
+- **Phone layout.** On the home page the four "Who's watching?" pills were clipped and the byline wrapped around "About me". At ≤820px the pills are now an even two-column grid whose labels can wrap, and the byline stacks with About me under it (`public/streaming/site.css`, now `?v=3`). Checked at 393px: everything fits.
+- **Rule for future copy:** never describe Hunter as a finish carpenter; use the carpentry idea only as an explicit comparison.
+
+---
+
 ## 2026-12-18 (round 3): streaming theme, one type system + Mutual and Hex Quest title pages
 
 **Summary.** Hunter said the sub pages still had the old Bebas section headings and orange section text, and asked to move everything to the new style and rewrite the Mutual and Hex Quest copy. Everything is still behind the build-time switch (`PUBLIC_SITE_THEME=streaming`); the classic build was rebuilt and diffed against `origin/main` and matches (same known differences as round 2: `/streaming`, `headshot.jpg`, comments in `/work` and `/blog/`).

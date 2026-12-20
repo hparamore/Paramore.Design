@@ -594,3 +594,38 @@ body.stream-site > canvas { display: none; }
   .wall__card, .title-tabs a, .title-back { transition: none; }
   .wall__card:hover { transform: none; }
 }
+
+/* ---------- Home: "Who's watching?" on phones (round 4) ----------
+   Four pills didn't fit two-across at phone width and were clipped, and the
+   byline wrapped around the About link. Pills become an even 2-column grid
+   whose labels can wrap; the byline stacks with About me under it. */
+@media (max-width: 820px) {
+  .who-bar { display: block; padding-bottom: 36px; }
+  .who-bar__left { display: block; }
+  .who-bar__prompt { display: block; margin: 0 0 12px; }
+  #whoPills {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+  }
+  .who-pill {
+    min-width: 0;
+    width: 100%;
+    padding: 8px 12px 8px 8px;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: left;
+    border-radius: 16px;
+  }
+  .who-pill__dot { flex: 0 0 24px; }
+  .creator-whisper {
+    display: block;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .creator-whisper span { display: block; }
+  .creator-whisper__link { margin-top: 8px; font-size: 14px; }
+}
