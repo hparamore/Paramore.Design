@@ -629,3 +629,13 @@ body.stream-site > canvas { display: none; }
   .creator-whisper span { display: block; }
   .creator-whisper__link { margin-top: 8px; font-size: 14px; }
 }
+
+/* ---------- Tile badges (round 4) ----------
+   When a tile opens up to show its blurb, the title moves up into the corner
+   where "Coming Soon" sits. Fade the badge out while the tile is hovered,
+   pressed, focused or held on a phone so it never covers the title. */
+.nf-tile__badge { transition: opacity 0.18s var(--ease-out); }
+.nf-tile:is(:hover, :active, :focus-visible, :focus-within) .nf-tile__badge {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) { .nf-tile__badge { transition: none; } }
