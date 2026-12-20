@@ -26,7 +26,7 @@ import { brandItems } from '../lib/brands';
   <title>Paramore.Design · Streaming theme (preview)</title>
   <link rel="stylesheet" href="/css/styles.css?v=9">
   <link rel="stylesheet" href="/streaming/streaming.css?v=2">
-  <link rel="stylesheet" href="/streaming/site.css?v=4">
+  <link rel="stylesheet" href="/streaming/site.css?v=5">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 </head>
 <body class="stream stream-site">
@@ -64,8 +64,23 @@ import { brandItems } from '../lib/brands';
   <!-- PURE-ART EXPANDING-TILE ROWS -->
   <main class="rows" id="rows"></main>
 
-  <!-- Brands & Logos: built at build time from src/lib/brands.ts -->
-  <StreamRow id="brands" title="Brands & Logos" items={brandItems()} />
+  <!-- Brands & Logos: built at build time from src/lib/brands.ts. The rows
+       script moves this row into #rows, just above the journal row. -->
+  <div id="brandsShelf" hidden><StreamRow id="brands" title="Brands & Logos" items={brandItems()} /></div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__text">&copy; 2026 Paramore.Design</p>
+        <ul class="footer__links" role="list">
+          <li><a href="/build">For Business</a></li>
+          <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://dribbble.com/HunterParamore" target="_blank" rel="noopener">Dribbble</a></li>
+          <li><a href="https://github.com/hparamore" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 
   <!-- CINEMA MODAL -->
   <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -320,6 +335,15 @@ import { brandItems } from '../lib/brands';
         const insertAt = Math.min(2, shelfHTML.length);
         shelfHTML.splice(insertAt, 0, creatorSpotlightHTML());
         el.rows.innerHTML = shelfHTML.join("");
+
+        // Brands & Logos is rendered at build time; keep it in the same row
+        // stack (same spacing) and always just above the journal row.
+        if (!window.__brandsRow) window.__brandsRow = document.querySelector("#brandsShelf > section");
+        if (window.__brandsRow) {
+          const journal = [...el.rows.querySelectorAll(":scope > .row")].reverse()
+            .find(r => /journal/i.test(r.querySelector(".row__title")?.textContent || ""));
+          el.rows.insertBefore(window.__brandsRow, journal || null);
+        }
 
         el.rows.querySelectorAll("[data-open]").forEach(btn => {
           btn.addEventListener("click", () => openModal(btn.dataset.open));

@@ -8,6 +8,8 @@ import Base from '../../layouts/Base.astro';
 import StreamRow from '../../components/streaming/StreamRow.astro';
 import { STREAMING } from '../../lib/theme';
 import { brands, brandItems, type Brand } from '../../lib/brands';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export function getStaticPaths() {
   if (!STREAMING) return [];
@@ -16,6 +18,23 @@ export function getStaticPaths() {
 const { brand } = Astro.props as { brand: Brand };
 const others = brandItems().filter((b) => b.href !== `/brands/${brand.slug}`);
 const external = (href: string) => /^https?:\/\//.test(href);
+
+// Mockups are picked up automatically: drop images into
+// public/assets/brands/<slug>/mockups/ and they appear here, sorted by file
+// name. "02-hat.jpg" shows as "Hat"; a leading number only sets the order.
+const mockDir = path.join(process.cwd(), 'public/assets/brands', brand.slug, 'mockups');
+const mockups = fs.existsSync(mockDir)
+  ? fs.readdirSync(mockDir)
+      .filter((f) => /\.(jpe?g|png|webp|avif|gif)$/i.test(f))
+      .sort()
+      .map((f) => {
+        const label = f.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ').trim();
+        return {
+          src: `/assets/brands/${brand.slug}/mockups/${encodeURIComponent(f)}`,
+          caption: label.charAt(0).toUpperCase() + label.slice(1),
+        };
+      })
+  : [];
 ---
 <Base title={`${brand.name} · Brands & Logos · Paramore.Design`} description={brand.blurb}>
   <section class="brand-hero" style={`--brand-bg:${brand.cover.bg}`}>
@@ -43,6 +62,20 @@ const external = (href: string) => /^https?:\/\//.test(href);
       ))}
     </div>
   </section>
+
+  {mockups.length > 0 && (
+    <section class="title-section" aria-labelledby="mockHead">
+      <h2 class="title-section__head" id="mockHead">In the Wild</h2>
+      <div class="brand-mockups">
+        {mockups.map((m) => (
+          <figure class="brand-mockup">
+            <img src={m.src} alt={`${brand.name} logo on a ${m.caption.toLowerCase()}`} loading="lazy" />
+            <figcaption>{m.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
 
   <StreamRow id="more-brands" title="More Brands & Logos" items={others} />
 </Base>

@@ -1,3 +1,13 @@
+## 2026-12-19 (round 6): home spacing, footer, phone buttons, mockup slots
+
+- **Home row order and spacing.** Brands & Logos was rendered after the client-built rows, so it had the rows' big bottom padding above it. It now sits inside the row stack (the rows script in `src/pages/streaming.astro` moves the build-time row in after each render), so its gap matches the others, and it goes just above the last journal row so the journal sits at the bottom.
+- **Footer.** `/streaming` doesn't use Base, so it had no footer. It now has the same footer as every other page. Footers get bottom room for the preview dock.
+- **Even tiles.** Tile titles stop at two lines (three on poster tiles) so a long title can't spill over the art.
+- **Phone buttons.** At ≤820px any group of `.btn`s fills its container: one runs full width, two split evenly, three or more put the first full width and pair the rest. Ghost text links are left alone (`site.css`, now `?v=5`).
+- **Brand mockups.** Brand pages read `public/assets/brands/<slug>/mockups/` at build time and show any images there in an "In the Wild" grid, sorted by file name (`02-hat.jpg` → "Hat"). Empty folders show nothing. Hunter is making the mockups himself.
+
+---
+
 ## 2026-12-19 (round 5): Brands & Logos section
 
 **Summary.** Hunter asked for a section showing the logos he's made, each with a preview card and a page of images plus a couple of sentences. Streaming theme only; the classic build is unchanged apart from the new image files under `public/assets/brands/`.
