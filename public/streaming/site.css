@@ -639,3 +639,59 @@ body.stream-site > canvas { display: none; }
   opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) { .nf-tile__badge { transition: none; } }
+
+/* ---------- Brands & Logos (round 5) ---------- */
+/* Logo tiles: the mark shown whole on its own color, like a title card. */
+.nf-tile__logo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 14% 16% 26%;
+}
+.nf-tile__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.nf-tile:has(.nf-tile__logo) .nf-tile__grad { opacity: 0.85; }
+
+.brand-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: calc(var(--nf-nav-h, 72px) + 40px) var(--gutter) 24px;
+}
+.brand-hero__art {
+  order: 2;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 12%;
+  border-radius: var(--radius-lg);
+  background: var(--brand-bg);
+}
+.brand-hero__art img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.brand-hero__about { font-size: 16.5px; line-height: 1.65; color: rgba(255,255,255,0.8); max-width: 56ch; margin: 0 0 16px; }
+.brand-hero .stage-hero__btns { margin-top: 24px; }
+
+.brand-grid {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.brand-shot {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 16%;
+  border-radius: var(--radius-md);
+}
+.brand-shot--wide { grid-column: span 2; aspect-ratio: auto; padding: 10% 12%; }
+.brand-shot img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+@media (max-width: 820px) {
+  .brand-hero { grid-template-columns: 1fr; gap: 24px; padding-top: calc(var(--nf-nav-h, 72px) + 56px); }
+  .brand-hero__art { order: 0; }
+  .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .brand-shot--wide { grid-column: 1 / -1; }
+}

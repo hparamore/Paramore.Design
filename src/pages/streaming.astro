@@ -14,6 +14,8 @@
  * /streaming/catalog-data.js (real projects + clearly marked idea slates).
  */
 import StreamNav from '../components/streaming/StreamNav.astro';
+import StreamRow from '../components/streaming/StreamRow.astro';
+import { brandItems } from '../lib/brands';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -61,6 +63,9 @@ import StreamNav from '../components/streaming/StreamNav.astro';
 
   <!-- PURE-ART EXPANDING-TILE ROWS -->
   <main class="rows" id="rows"></main>
+
+  <!-- Brands & Logos: built at build time from src/lib/brands.ts -->
+  <StreamRow id="brands" title="Brands & Logos" items={brandItems()} />
 
   <!-- CINEMA MODAL -->
   <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

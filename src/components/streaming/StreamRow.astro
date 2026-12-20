@@ -14,6 +14,8 @@ export interface StreamItem {
   meta?: string;
   blurb?: string;
   badge?: string;
+  /** A logo shown whole on a solid color instead of cover artwork. */
+  logo?: { src: string; bg: string };
 }
 interface Props {
   title: string;
@@ -37,9 +39,11 @@ const external = (href: string) => /^https?:\/\//.test(href);
       {items.map((item) => (
         <a class="nf-tile" href={item.href}
            {...external(item.href) ? { target: '_blank', rel: 'noopener' } : {}}>
-          {item.image
-            ? <img class="nf-tile__img" src={item.image} alt={item.imageAlt ?? ''} loading="lazy" />
-            : <div class="nf-slate"></div>}
+          {item.logo
+            ? <div class="nf-tile__logo" style={`background:${item.logo.bg}`}><img src={item.logo.src} alt={item.imageAlt ?? ''} loading="lazy" /></div>
+            : item.image
+              ? <img class="nf-tile__img" src={item.image} alt={item.imageAlt ?? ''} loading="lazy" />
+              : <div class="nf-slate"></div>}
           <div class="nf-tile__grad"></div>
           <div class="nf-tile__overlay">
             {item.badge && <span class="nf-tile__badge">{item.badge}</span>}

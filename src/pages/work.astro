@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import StreamRow from '../components/streaming/StreamRow.astro';
 import { STREAMING } from '../lib/theme';
 import { projectItems } from '../lib/streaming-content';
+import { brandItems } from '../lib/brands';
 
 // Streaming theme: the same projects, shelved by the kind of work they are.
 const items = STREAMING ? await projectItems() : [];
@@ -47,6 +48,7 @@ const projects = (await getCollection('projects'))
     </section>
     <main class="rows" id="rows">
       {shelves.map((sh) => <StreamRow id={sh.id} title={sh.title} items={sh.items} />)}
+      <div id="brands"><StreamRow id="brands" title="Brands & Logos" items={brandItems()} /></div>
     </main>
   </>
 ) : (

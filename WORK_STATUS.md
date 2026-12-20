@@ -1,3 +1,20 @@
+## 2026-12-19 (round 5): Brands & Logos section
+
+**Summary.** Hunter asked for a section showing the logos he's made, each with a preview card and a page of images plus a couple of sentences. Streaming theme only; the classic build is unchanged apart from the new image files under `public/assets/brands/`.
+
+**Added**
+- `src/lib/brands.ts`: one entry per brand (Mutual, Ark, Checkin, Paramore Design, The Tree Service) with meta, blurb, short copy, cover logo + tile color, and the logo set. Add or edit brands here.
+- `src/pages/brands/[slug].astro`: the logo page (logo hero, copy, optional link, logo grid, "More Brands & Logos" row). `getStaticPaths` returns nothing in the classic build.
+- `public/assets/brands/<slug>/`: logo files copied from Hunter's folders (Mutual/Brand & Logos/Brand Update 2024, Mutual/Ark/Ark Logos, Documents/ParamoreDesign*Logo*.png, Checkin/Art Assets, Brandon Tree Project/TreeServiceLogo.svg). SVGs checked for scripts.
+- `StreamRow` items take an optional `logo: {src, bg}` so a tile can show a whole logo on a solid color instead of cover art.
+- "Brands & Logos" row on the streaming home page (built at build time, under the client-rendered rows) and on /work (`/work#brands`).
+
+**Decisions / open**
+- Copy uses only facts already on the site. Asked Hunter whether there are more logos (e.g. a "Sports Transport" logo in the Jim Charter folder) and whether The Tree Service logo is his.
+- Hunter asked whether Checkin is on the site: it's a card in Work, For Business and four home rows, all linking to checkinapp.app, with no case-study page. Offered to build one.
+
+---
+
 ## 2026-12-19 (round 4): "finish carpentry" as an analogy + phone fix for Who's watching
 
 - **Copy.** Hunter isn't a carpenter; "finish carpentry" is his analogy for the final polish step of app and site design, especially making AI-generated work feel unique and human. Every place it read like a job title now says "final polish", and the two places that keep the word frame it as an analogy (the About modal and the Fable post synopsis). Files: `src/pages/streaming.astro`, `public/streaming/catalog-data.js` (now `?v=2`). Internal ids like `gap-ai-finish-carpentry` were left as is.
