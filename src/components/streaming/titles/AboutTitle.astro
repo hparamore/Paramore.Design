@@ -1,0 +1,169 @@
+---
+/**
+ * About, as a streaming "title page" (streaming theme only), built like the
+ * Mutual and Hex Quest title pages: billboard → ratings bar → episodes →
+ * details → More to Watch → closing call.
+ *
+ * Hunter (2026-12-21): a visitor should know within ~5 seconds why to reach
+ * out, so the billboard carries the pitch and the Email / Call buttons.
+ * Copy comes from the classic /about rewrite; no new claims.
+ */
+import Base from '../../../layouts/Base.astro';
+import StreamRow from '../StreamRow.astro';
+import { projectItems } from '../../../lib/streaming-content';
+import '../../../styles/about/about-streaming.css';
+
+const mailto = 'mailto:hparamore@gmail.com?subject=Let%27s%20talk';
+const tel = 'tel:+15415890294';
+const projects = await projectItems();
+
+const reasons = [
+  {
+    n: 1,
+    title: 'One Person, Start to Finish',
+    meta: 'Design + code',
+    image: '/assets/projects/hex-quest/hero.jpg',
+    body: 'I do the research, the design and the code. Nothing gets lost in a handoff, and the person you talk to is the person doing the work.',
+  },
+  {
+    n: 2,
+    title: 'Proven at Scale',
+    meta: 'Mutual + Ark',
+    image: '/assets/projects/mutual/MutualHero-wide.jpg',
+    body: 'I was the founding designer at Mutual and its only designer for ten years, so every screen people spent their time in was mine: sign-up, profiles, matching, identity verification and the paid upgrades. It became the #1 LDS dating app, behind more than 40,000 marriages. In 2023 we did it again with Ark, now a top 5 Christian dating app.',
+    stats: [
+      { value: '97%', label: 'reached a complete profile after I rebuilt sign-up' },
+      { value: '~80%', label: 'made it through identity verification' },
+    ],
+    link: { label: 'Watch the Mutual story', href: '/projects/mutual' },
+  },
+  {
+    n: 3,
+    title: 'Design That Earns Trust',
+    meta: 'Research + product',
+    image: '/assets/projects/mutual/67-NewProfiles.webp',
+    body: 'Members who weren’t matching assumed the app was broken, and it was usually something fixable about their own profile. I shipped the diagnostic first, each photo’s swipe counts reordered by what actually performed, then a paid Boost that fixes the problem before it charges anyone, with a refund and a free retry when results fall short. Complaints stayed near zero on a feature people normally resent. Ten years of weekly research, most of it in person, is how I find problems like that.',
+  },
+  {
+    n: 4,
+    title: 'Systems That Hold Up',
+    meta: 'Design systems',
+    image: '/assets/images/projects/MutualDesignSystemHero.jpg',
+    body: 'Mutual’s system covers three brands and six themes, with semantic tokens and live WCAG contrast checks, so accessibility problems show up while you design instead of in an audit months later. One of my systems was featured on Figma’s community homepage.',
+    stats: [
+      { value: '300k+', label: 'views on Figma Community' },
+      { value: '17k', label: 'downloads' },
+    ],
+  },
+  {
+    n: 5,
+    title: 'AI Speed, Designer Care',
+    meta: 'Paramore.Design',
+    image: '/assets/projects/checkin/CheckinHero.jpg',
+    body: 'I work in deep Figma and in real code, and move between them, with Claude Code, Cursor and the Anthropic and OpenAI APIs. An idea is usually on a device the same day. That’s how I built Checkin, written natively in Swift and Jetpack Compose and shipped to both stores on my own, and Hex Quest, a puzzle game whose modes changed across 1,500+ playtests. AI makes the work fast. Thirteen years of design is what keeps it usable and finished.',
+    link: { label: 'Play Hex Quest', href: '/projects/hex-quest' },
+  },
+];
+---
+<Base
+  title={"About · Paramore.Design"}
+  description={"Hunter Paramore designs and builds apps, websites and tools: 13 years of product design, including ten as the only designer behind Mutual, the #1 LDS dating app. Taking on clients and open to Senior or Staff roles."}
+>
+  <section class="title-hero ab-title-hero" aria-labelledby="titleName">
+    <img class="title-hero__img ab-title-hero__img" src="/assets/images/headshot.jpg" alt="" fetchpriority="high" />
+    <div class="title-hero__fade ab-title-hero__fade"></div>
+    <div class="title-hero__body">
+      <div class="nf-series-badge"><span>P</span> About the Creator</div>
+      <h1 class="title-hero__name" id="titleName">Hunter Paramore</h1>
+      <p class="title-meta">
+        <span class="title-meta__match">Available now</span>
+        <span>13 years</span><span>Design + Code</span><span>Lehi, Utah</span>
+      </p>
+      <p class="ab-title-hero__tagline">I design it. Then I build it.</p>
+      <p class="title-hero__synopsis">
+        I&rsquo;ve spent 13 years designing apps people actually use, ten of them as the only
+        designer behind Mutual, the #1 LDS dating app. Now I write the code too, so your idea goes
+        from sketch to shipped with one person, and fast.
+      </p>
+      <div class="stage-hero__btns">
+        <a class="btn btn--primary" href={mailto}>&#9993; Email Me</a>
+        <a class="btn btn--secondary" href={tel}><span class="ab-call__long">Call 541.589.0294</span><span class="ab-call__short">Call Me</span></a>
+      </div>
+      <ul class="abs-lanes" role="list">
+        <li><strong>Own a business?</strong> I&rsquo;m taking on new local clients for websites, custom apps and AI that handles the busywork.</li>
+        <li><strong>Hiring?</strong> Open to Senior or Staff product design roles, full-time or fractional. <a href="/resume">See my résumé &rarr;</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="title-tabs" aria-label="On this page">
+    <a href="#why">Why Me</a>
+    <a href="#details">Details</a>
+    <a href="#more-work">The Work</a>
+    <a href="#contact">Get in Touch</a>
+  </nav>
+
+  <section class="title-stats" aria-label="By the numbers">
+    <div><b>13 yrs</b><span>designing and shipping products</span></div>
+    <div><b>40k+</b><span>marriages from Mutual</span></div>
+    <div><b>300k+</b><span>views of my design system on Figma</span></div>
+    <div><b>9</b><span>apps of my own, designed, built and launched</span></div>
+  </section>
+
+  <section class="title-section" id="why" aria-labelledby="whyHead">
+    <h2 class="title-section__head" id="whyHead">Why Me</h2>
+    <p class="title-section__sub">Five reasons people call, and the work behind each one.</p>
+    <ol class="episodes">
+      {reasons.map((ep) => (
+        <li class="episode">
+          <span class="episode__n">{ep.n}</span>
+          <div class="episode__thumb"><img src={ep.image} alt="" loading="lazy" /></div>
+          <div class="episode__text">
+            <div class="episode__top">
+              <h3 class="episode__title">{ep.title}</h3>
+              <span class="episode__meta">{ep.meta}</span>
+            </div>
+            <p class="episode__body">{ep.body}</p>
+            {ep.stats && (
+              <div class="episode__stats">
+                {ep.stats.map((s) => <span><b>{s.value}</b> {s.label}</span>)}
+              </div>
+            )}
+            {ep.link && <a class="episode__link" href={ep.link.href}>{ep.link.label} &rarr;</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="title-section title-details" id="details" aria-labelledby="detailsHead">
+    <h2 class="title-section__head" id="detailsHead">Details</h2>
+    <dl class="details details--credits">
+      <div><dt>Design &amp; Motion</dt><dd>Figma, expert: components, variables, prototyping. Interaction and visual craft, design systems, motion in Rive, typography, accessibility (WCAG)</dd></div>
+      <div><dt>Build</dt><dd>Native iOS (Swift, SwiftUI) and Android (Kotlin, Jetpack Compose), React, App Store and Play releases, 0 to 1 and end to end</dd></div>
+      <div><dt>AI &amp; Prototyping</dt><dd>Claude Code and Cursor daily, Anthropic and OpenAI APIs, tool use, agents and MCP, AI features with a person in the loop</dd></div>
+      <div><dt>Research &amp; People</dt><dd>In-person research and usability testing, A/B and concept testing, funnel analysis, 25+ designers and engineers mentored</dd></div>
+      <div><dt>Education</dt><dd>BFA in Graphic Design, BYU-Idaho. Certificates in Product Psychology (Growth.Design), Interaction Design Foundation and Google Analytics</dd></div>
+      <div><dt>Teaching</dt><dd>Guest lecturer at BYU and UVU, and the annual UVU capstone mentor</dd></div>
+    </dl>
+  </section>
+
+  <div class="rows rows--more">
+    <StreamRow id="more-work" title="Watch the Work" items={projects} />
+  </div>
+
+  <section class="ab-closing" id="contact" aria-labelledby="contactHead">
+    <div class="nf-series-badge"><span>P</span> Up Next</div>
+    <h2 class="ab-closing__title" id="contactHead">Your project could be next.</h2>
+    <p class="ab-closing__line">
+      Tell me what you&rsquo;re trying to build, or what&rsquo;s slowing you down, and I&rsquo;ll
+      tell you what I&rsquo;d try first.
+    </p>
+    <div class="stage-hero__btns">
+      <a class="btn btn--primary" href={mailto}>&#9993; Email Me</a>
+      <a class="btn btn--secondary" href={tel}>Call Me</a>
+      <a class="btn btn--secondary" href="https://www.linkedin.com/in/hunter-paramore-958b1247/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn--secondary" href="https://dribbble.com/HunterParamore" target="_blank" rel="noopener">Dribbble</a>
+    </div>
+  </section>
+</Base>
