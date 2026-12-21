@@ -104,8 +104,7 @@ The yaml and the Build page card were corrected; the hero meta and page descript
 said four. `src/pages/build.astro` also says "abandoned three weeks in" — that is an idiom,
 not a claim about this project, and was left alone.
 
-**`public/resume.html` mirrors the PDF.** As of 2026-09-23 the HTML resume was brought in
-line with `public/assets/Hunter-Paramore-Resume.pdf` — same headline, summary, bullets,
+**`public/resume.html` mirrors the PDF.** As of 2026-12-21 (Hunter's December 2026 résumé) the HTML resume matches `public/assets/Hunter-Paramore-Resume.pdf` — same headline, summary, bullets,
 section structure, and facts. **If one changes, change the other**, or the "Download PDF"
 button on that page hands the reader a different document.
 

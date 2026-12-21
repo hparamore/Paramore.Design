@@ -181,6 +181,7 @@
       margin-bottom: 2px;
     }
     .job__bullets li::marker { color: var(--accent); }
+    .job__bullets strong { color: var(--text); font-weight: 600; }
 
     /* ---------- Two-column tail (skills + education/recognition) ---------- */
     /* Stacked, not side by side: two columns interleave line-by-line in every
@@ -350,20 +351,22 @@
   <article class="page">
 
     <!-- Header -->
+    <!-- 2026-12-21: content now mirrors Hunter's December 2026 résumé (public/assets/Hunter-Paramore-Resume.pdf). -->
     <header class="header">
       <div>
         <h1 class="name">Hunter<span class="gap"> </span>Paramore</h1>
-        <p class="role">Senior / Staff Product Designer · Design Systems · <span class="nb">Designer-Developer</span></p>
+        <p class="role">Founding Product Designer · Consumer Mobile &amp; Social · <span class="nb">AI-Native</span> Prototyping</p>
       </div>
       <div class="contact">
         <div><a class="accent" href="mailto:hparamore@gmail.com">hparamore@gmail.com</a></div>
         <div><a href="tel:+15415890294"><span class="nb">541.589.0294</span></a></div>
+        <div>Lehi, UT · US remote, Pacific hours</div>
       </div>
     </header>
 
     <!-- Summary -->
     <p class="pitch">
-      Product designer with 13 years shipping consumer and operational products, most of it as the founding or only designer. <em>Co-founded Mutual, the #1 LDS dating app, and led design for ten years as it grew from a startup into a <span class="nb">multi-million-dollar</span> business responsible for 40,000+ marriages.</em> I own products from research and strategy through design systems, production code, and launch. <span class="nb">AI-native</span> in practice: I use it across research, prototyping, implementation, and handoff, and build design systems structured so engineers and AI agents produce correct, accessible UI from one source.
+      I have been the founding designer on two consumer social apps. <em>Mutual became the #1 LDS dating app and is behind more than 40,000 marriages, and I was its only designer for ten years</em>, so every screen people spent their time in was mine: <span class="nb">sign-up</span>, profiles, matching, identity verification and the paid upgrades. We did it again with Ark in 2023, now a top 5 Christian dating app. These days I design and build my own consumer apps and ship AI features inside them, where the design problem I care about is trust: showing someone what the model did before it counts for anything.
     </p>
 
     <!-- Experience -->
@@ -372,151 +375,94 @@
 
       <div class="job">
         <div>
-          <p class="job__company">Paramore.Design</p>
-          <p class="job__role">Founder · Product Designer &amp; Developer</p>
-        </div>
-        <p class="job__meta">2025 – Present</p>
-        <ul class="job__bullets">
-          <li>Design and ship custom software end to end, using AI across research, prototyping, and implementation. Field operations, intake, scheduling, reporting, and payments. A typical tool replaces four to six SaaS subscriptions and ships in weeks rather than quarters.</li>
-          <li>The Tree Service: Built a <span class="nb">field-operations</span> tool used daily on iPads for safety checklists, <span class="nb">pre-trip</span> inspections, fuel and receipt capture, and fleet maintenance; retired four subscriptions.</li>
-          <li>Utah Valley Bride: Replaced a spreadsheet and manual email loop with a submissions and workflow portal spanning 138 vendor submissions; deployed August 2026.</li>
-          <li>GolfSheds: Lead fractional digital product management across an AI knowledge base, request system, handbook and checklist framework, department dashboards, and JobTread API integration.</li>
-          <li>Brand and identity: Delivered the Paramore Real Estate rebrand, signage, and two website rebuilds, plus the Sports Transport logo and brand package.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div>
-          <p class="job__company">Mutual Dating</p>
-          <p class="job__role"><span class="nb">Co-Founder</span> · Founding Designer · Director of UI/UX Design</p>
+          <p class="job__company">Mutual &amp; Ark</p>
+          <p class="job__role"><span class="nb">Co-Founder</span> · Founding Designer · Director of UI/UX Design · Nights and weekends until 2021, full time after</p>
         </div>
         <p class="job__meta">2015 – 2026</p>
         <ul class="job__bullets">
-          <li><span class="nb">Co-founded</span> and designed the #1 LDS dating app in the world, responsible for 40,000+ marriages. Served as sole designer for ten years across product, research, brand, and design direction.</li>
-          <li>Built the Mutual Design System across three brands and six themes, with semantic tokens and live Web Content Accessibility Guidelines (WCAG) contrast checks so engineers and AI agents could build accessible, <span class="nb">on-brand</span> UI from one source.</li>
-          <li>Redesigned onboarding from one long form into a stepped flow with an early exit, validated through <span class="nb">in-person</span> testing of two competing concepts. The result: 97% completed the full profile and about 80% completed verification after it was folded into onboarding.</li>
-          <li>Set design direction and standards for a company of roughly 30, as the only designer across two shipping products. Worked <span class="nb">part-time</span> for five years before moving <span class="nb">full-time</span> in 2021, and shipped nearly every <span class="nb">customer-facing</span> and brand surface.</li>
+          <li><strong>Rebuilt <span class="nb">sign-up</span>, the flow everything else depends on.</strong> It was one long form and plenty of people quit partway. I sat with members while they filled it out, drew two competing flows and tested them head to head. The version that shipped got 97% of people to a complete profile and about 80% through identity verification, the heaviest thing we ever asked of anyone.</li>
+          <li><strong>Made the app explain itself.</strong> Members who were not matching assumed it was broken, and it was usually something fixable about their own profile. I shipped the diagnostic first, each photo&rsquo;s up and down swipe counts reordered by what actually performed, then a paid Boost that fixes the problem before it charges anyone, with a refund and a free retry when results fall short. Complaints stayed near zero on a feature people normally resent.</li>
+          <li><strong>Designed and shipped core iOS and Android flows</strong> on a <span class="nb">two-week</span> release train, working in the repo and opening pull requests against shipped builds so what launched matched what was tested. Rebuilt the interface for Liquid Glass across iOS, iPadOS and macOS in 2026.</li>
+          <li><strong>Took Ark from zero to one in 2023.</strong> It started as a question about whether the product could serve a second audience. I owned the research, the brand and the <span class="nb">end-to-end</span> product design, and we launched it on Mutual&rsquo;s existing build.</li>
+          <li>Ten years of weekly user research, most of it in person. One study ran out of a waffle place, trading free waffles for honest conversations. I brought what members actually said into the room and argued for it.</li>
         </ul>
       </div>
 
       <div class="job">
         <div>
-          <p class="job__company">Ark Dating</p>
-          <p class="job__role">Founding Designer · Director of UI/UX Design</p>
+          <p class="job__company">Paramore.Design</p>
+          <p class="job__role">Product Designer, independent · own consumer apps and client product work</p>
         </div>
-        <p class="job__meta">2023 – 2026</p>
+        <p class="job__meta">2025 – Present</p>
         <ul class="job__bullets">
-          <li>Launched a second consumer dating app by <span class="nb">white-labeling</span> Mutual, opening the product to a broader Christian audience without a second engineering team. Ark is now one of the top 5 Christian dating apps in the App Store.</li>
-          <li>Owned research, brand identity, and product design end to end. Built and maintained dual design systems feeding parallel codebases, giving Ark its own identity while both apps shared one build.</li>
+          <li><strong>Checkin</strong>, a social app built on <span class="nb">low-pressure</span> presence. Friends signal that they are free instead of making plans, and there are no streaks, no nudges and nothing that makes you feel bad for missing one. Designed, written natively in Swift and Jetpack Compose, and shipped to both stores on my own.</li>
+          <li><strong>Hex Quest</strong>, an original puzzle game on the App Store and in closed beta on Google Play. I drew the art, designed the modes and the rules, animated the gems in Rive, and wrote the game. The modes changed across 1,500+ playtests.</li>
+          <li><strong>I work in deep Figma and in real code, and move between them.</strong> Claude Code, Cursor, the Anthropic and OpenAI APIs, tool use and MCP, across Swift, Kotlin and React. An idea is usually on a device the same day, which is the only way I have found to tell whether something feels good in the hand.</li>
         </ul>
       </div>
 
       <div class="job">
         <div>
-          <p class="job__company">Nu Skin</p>
-          <p class="job__role">Sr. UI/UX Designer</p>
+          <p class="job__company">Earlier</p>
+          <p class="job__role">Senior UI/UX Designer · Nu Skin, Stotion · Day jobs while Mutual was getting off the ground</p>
         </div>
-        <p class="job__meta">2019 – 2021</p>
+        <p class="job__meta">2014 – 2021</p>
         <ul class="job__bullets">
-          <li>Designed and researched payment processing, <span class="nb">discount-code</span>, and analytics experiences for the web team, streamlining checkout and discount flows so customers could complete orders and receive earned offers.</li>
-          <li>Built Nu Skin's first Figma design system and led the design team's migration from Sketch. Partnered with engineering to form the first DevOps team and establish a shared system for designers and developers.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div>
-          <p class="job__company">Stotion</p>
-          <p class="job__role">Sr. UI/UX Designer</p>
-        </div>
-        <p class="job__meta">2014 – 2019</p>
-        <ul class="job__bullets">
-          <li>Shipped product work for dozens of clients at a <span class="nb">UX-focused</span> studio, including healthcare portals and dashboards, 3D <span class="nb">roof-scanning</span> drone tools, and event experiences.</li>
+          <li>Consumer storefront at Nu Skin: checkout, discount codes and the analytics around them, measured on order completion. Before that, product work for clients at a UX studio.</li>
         </ul>
       </div>
     </section>
 
-    <!-- Contract & Agency Experience -->
+    <!-- Side projects -->
     <section>
-      <h2 class="section-title">Contract &amp; Agency Experience</h2>
-
-      <div class="project">
-        <p class="project__name">Angel Studios</p>
-        <span class="project__tag">Design Systems · Contract · 2025</span>
-        <p class="project__desc">Unified design systems and documentation into one consistent foundation across platforms.</p>
-      </div>
-
-      <div class="project">
-        <p class="project__name">Tech 9</p>
-        <span class="project__tag">Senior Product Designer · Agency</span>
-        <p class="project__desc">Led product design across agency clients, partnering with engineering from kickoff through launch.</p>
-      </div>
-    </section>
-
-    <!-- Selected Independent Products -->
-    <section>
-      <h2 class="section-title">Selected Independent Products</h2>
-
-      <div class="project">
-        <p class="project__name">Checkin</p>
-        <span class="project__tag">iOS · Android · Web</span>
-        <p class="project__desc">Social coordination app where friends signal availability through campfire <span class="nb">check-ins</span>. Owned concept, strategy, design, and development; shipped natively on iOS and Android, with a web version in 2026.</p>
-      </div>
+      <h2 class="section-title">Things I Made Because I Wanted To</h2>
 
       <div class="project">
         <p class="project__name">Zelda: Breath of the Wild UI Kit</p>
-        <span class="project__tag">Figma Community · UI Kit</span>
-        <p class="project__desc">A reusable Figma UI kit inspired by the game&rsquo;s interface system, featured on the Figma Community homepage.</p>
+        <span class="project__tag">Figma Community · 300,000+ views · 17,000+ downloads</span>
+        <p class="project__desc">A full game interface rebuilt from scratch in Figma and released free. Figma featured it on the Community homepage. I rebuild a complete game UI kit every year, for fun.</p>
       </div>
 
       <div class="project">
-        <p class="project__name">Paramore Platform</p>
-        <span class="project__tag">PWA · Supabase</span>
-        <p class="project__desc">Nine products on one shared <span class="nb">sign-in</span>, storage layer, and progressive web app shell, each live at its own paramore.design subdomain. Scaffolded, <span class="nb">art-directed</span>, built, and deployed solo.</p>
+        <p class="project__name">SPNKr</p>
+        <span class="project__tag">Self-hosted · Discord</span>
+        <p class="project__desc">A <span class="nb">self-hosted</span> <span class="nb">game-server</span> manager running eight multiplayer games off one machine, controlled entirely from Discord.</p>
       </div>
     </section>
 
-    <!-- Skills, Education, Recognition (stacked) -->
+    <!-- Skills, Education (stacked) -->
     <div class="grid-2">
       <section>
         <h2 class="section-title">Skills</h2>
         <div class="skill-group">
-          <div class="skill-label">AI in Product Design</div>
-          <div class="skill-line">Claude Code · Anthropic API · OpenAI API · Tool Use &amp; Agents · MCP · <span class="nb">AI-assisted</span> research, prototyping &amp; implementation · Design systems structured for agent use</div>
+          <div class="skill-label">Consumer Mobile</div>
+          <div class="skill-line">Native iOS (Swift, SwiftUI) · Native Android (Kotlin, Jetpack Compose) · Core flows: onboarding, profiles, social, purchase · App Store and Play releases, review and closed beta · 0 to 1 and end to end</div>
         </div>
         <div class="skill-group">
-          <div class="skill-label">Design</div>
-          <div class="skill-line">Figma (Expert) · Product &amp; UX Strategy · UI &amp; Interaction Design · Design Systems &amp; Tokens · <span class="nb">Platform-Native</span> Design · Prototyping · User Research &amp; Usability Testing · Accessibility (WCAG) · Brand &amp; Visual Identity · Motion (Rive, After Effects)</div>
+          <div class="skill-label">Design &amp; Motion</div>
+          <div class="skill-line">Figma, expert: components, variables, prototyping · Interaction and visual craft · Motion in Rive, including writing the markup directly · Typography and composition · Accessibility (WCAG)</div>
         </div>
         <div class="skill-group">
-          <div class="skill-label">Engineering</div>
-          <div class="skill-line">Swift / SwiftUI · Kotlin / Jetpack Compose · React · Next.js · TypeScript · HTML / CSS · Tailwind · Supabase · Firebase · Vercel</div>
+          <div class="skill-label">AI &amp; Prototyping</div>
+          <div class="skill-line">Claude Code and Cursor daily · Anthropic and OpenAI APIs · Tool use, agents and MCP · Shipping AI features with a person in the loop · <span class="nb">Real-code</span> prototypes on a device the same day</div>
         </div>
         <div class="skill-group">
-          <div class="skill-label">Practice &amp; Collaboration</div>
-          <div class="skill-line">Design Direction &amp; Standards · <span class="nb">Cross-functional</span> Leadership · Mentoring &amp; Design Critique · Workshop Facilitation · Roadmapping &amp; Prioritization · Stakeholder Communication</div>
+          <div class="skill-label">Research &amp; People</div>
+          <div class="skill-line"><span class="nb">In-person</span> user research and usability testing · A/B and concept testing · Funnel analysis · <strong>25+ designers and engineers mentored</strong> · Guest lecturer at BYU and UVU</div>
         </div>
       </section>
 
       <section>
-        <h2 class="section-title">Education &amp; Certificates</h2>
-        <div class="skill-line"><strong>BFA in Graphic Design</strong>, <span class="nb">BYU-Idaho</span>. Certificates: Product Psychology Masterclass (Growth.Design) · Interaction Design Foundation · Google Analytics.</div>
-      </section>
-
-      <section>
-        <h2 class="section-title">Leadership &amp; Recognition</h2>
-        <ul class="job__bullets" style="padding-left: 14px; margin-top: 0;">
-          <li>Frequent guest lecturer at BYU and UVU; annual UVU capstone class mentor.</li>
-          <li>Published Figma UI kit featured on the Figma Community homepage. 300k+ views, 17k+ downloads.</li>
-          </ul>
+        <h2 class="section-title">Education &amp; Teaching</h2>
+        <div class="skill-line"><strong>BFA in Graphic Design</strong>, <span class="nb">BYU-Idaho</span>. Certificates in Product Psychology (Growth.Design), Interaction Design Foundation and Google Analytics. Guest lecturer at BYU and UVU, and the annual UVU capstone mentor.</div>
       </section>
 
       <section>
         <h2 class="section-title">Links</h2>
         <div class="skill-line">
           <a href="https://paramore.design"><span class="nb">paramore.design</span></a> &middot;
-          <a href="https://www.linkedin.com/in/hunter-paramore-958b1247/"><span class="nb">linkedin.com/in/hunter-paramore-958b1247</span></a> &middot;
-          <a href="https://github.com/hparamore"><span class="nb">github.com/hparamore</span></a> &middot;
-          <a href="https://www.figma.com/@hparamore"><span class="nb">figma.com/@hparamore</span></a>
+          <a href="https://www.figma.com/@hparamore"><span class="nb">figma.com/@hparamore</span></a> &middot;
+          <a href="https://github.com/hparamore"><span class="nb">github.com/hparamore</span></a>
         </div>
       </section>
     </div>
@@ -524,7 +470,7 @@
     <!-- Footer -->
     <footer class="footer">
       <span>Hunter Paramore <span class="accent">·</span> <a href="https://paramore.design"><span class="nb">paramore.design</span></a> <span class="accent">·</span> <a href="mailto:hparamore@gmail.com"><span class="nb">hparamore@gmail.com</span></a></span>
-      <span>Updated October 2026</span>
+      <span>Updated December 2026</span>
     </footer>
 
   </article>

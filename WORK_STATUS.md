@@ -1,3 +1,18 @@
+## 2026-12-21 (later still) — New December 2026 résumé on /resume, reused on About
+
+Hunter uploaded a new résumé ("Founding Product Designer · Consumer Mobile & Social · AI-Native Prototyping").
+- `public/assets/Hunter-Paramore-Resume.pdf` replaced with his PDF as-is (light layout, 2 pages).
+- `public/resume.html` (passthrough, same dark styling and structure) now carries the same text: new headline,
+  summary, Mutual & Ark / Paramore.Design / Earlier, "Things I Made Because I Wanted To", four skill groups,
+  Education & Teaching, links (LinkedIn dropped to match the PDF). Added `.job__bullets strong`. Footer: December 2026.
+  **Dropped because the new résumé drops them:** Tree Service, Utah Valley Bride, GolfSheds, brand work, Angel
+  Studios, Tech 9, Paramore Platform, the separate Ark/Nu Skin/Stotion entries.
+- About (streaming `AboutTitle.astro`): "Why Me" is now five episodes. Added the sign-up stats (97% / ~80%), a
+  "Design That Earns Trust" episode (Boost story), Checkin and Hex Quest (1,500+ playtests) in the AI episode,
+  "Lehi, Utah", and Details rebuilt from the résumé's skill groups plus Education and Teaching. Classic About's
+  last story paragraph now names the BFA and teaching.
+- CLAUDE.md's résumé note updated to the new date.
+
 ## 2026-12-21 (later) — About page in the streaming (Netflix-style) theme
 
 Hunter: the About page "goes back to the original" look; match the Netflix-style pages. Branch

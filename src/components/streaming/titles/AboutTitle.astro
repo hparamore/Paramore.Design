@@ -30,11 +30,22 @@ const reasons = [
     title: 'Proven at Scale',
     meta: 'Mutual + Ark',
     image: '/assets/projects/mutual/MutualHero-wide.jpg',
-    body: 'I was the first designer at Mutual and the only one for ten years. On my design it grew from a small app to the #1 LDS dating app, responsible for 40,000+ marriages. Partway through we built Ark, a dating app for Christians, and I ran both brands and both design systems off parallel clones of one codebase.',
+    body: 'I was the founding designer at Mutual and its only designer for ten years, so every screen people spent their time in was mine: sign-up, profiles, matching, identity verification and the paid upgrades. It became the #1 LDS dating app, behind more than 40,000 marriages. In 2023 we did it again with Ark, now a top 5 Christian dating app.',
+    stats: [
+      { value: '97%', label: 'reached a complete profile after I rebuilt sign-up' },
+      { value: '~80%', label: 'made it through identity verification' },
+    ],
     link: { label: 'Watch the Mutual story', href: '/projects/mutual' },
   },
   {
     n: 3,
+    title: 'Design That Earns Trust',
+    meta: 'Research + product',
+    image: '/assets/projects/mutual/67-NewProfiles.webp',
+    body: 'Members who weren’t matching assumed the app was broken, and it was usually something fixable about their own profile. I shipped the diagnostic first, each photo’s swipe counts reordered by what actually performed, then a paid Boost that fixes the problem before it charges anyone, with a refund and a free retry when results fall short. Complaints stayed near zero on a feature people normally resent. Ten years of weekly research, most of it in person, is how I find problems like that.',
+  },
+  {
+    n: 4,
     title: 'Systems That Hold Up',
     meta: 'Design systems',
     image: '/assets/images/projects/MutualDesignSystemHero.jpg',
@@ -45,11 +56,12 @@ const reasons = [
     ],
   },
   {
-    n: 4,
+    n: 5,
     title: 'AI Speed, Designer Care',
-    meta: 'The last 18 months',
-    image: '/assets/projects/tain/hero.jpg',
-    body: 'I use AI to build the things I design: apps, websites and internal tools, the kind of work that used to need a team and months of runway. It makes the work fast. Thirteen years of design is what keeps it usable, accessible and finished.',
+    meta: 'Paramore.Design',
+    image: '/assets/projects/checkin/CheckinHero.jpg',
+    body: 'I work in deep Figma and in real code, and move between them, with Claude Code, Cursor and the Anthropic and OpenAI APIs. An idea is usually on a device the same day. That’s how I built Checkin, written natively in Swift and Jetpack Compose and shipped to both stores on my own, and Hex Quest, a puzzle game whose modes changed across 1,500+ playtests. AI makes the work fast. Thirteen years of design is what keeps it usable and finished.',
+    link: { label: 'Play Hex Quest', href: '/projects/hex-quest' },
   },
 ];
 ---
@@ -65,7 +77,7 @@ const reasons = [
       <h1 class="title-hero__name" id="titleName">Hunter Paramore</h1>
       <p class="title-meta">
         <span class="title-meta__match">Available now</span>
-        <span>13 years</span><span>Design + Code</span><span>Utah</span>
+        <span>13 years</span><span>Design + Code</span><span>Lehi, Utah</span>
       </p>
       <p class="ab-title-hero__tagline">I design it. Then I build it.</p>
       <p class="title-hero__synopsis">
@@ -100,7 +112,7 @@ const reasons = [
 
   <section class="title-section" id="why" aria-labelledby="whyHead">
     <h2 class="title-section__head" id="whyHead">Why Me</h2>
-    <p class="title-section__sub">Four reasons people call, and the work behind each one.</p>
+    <p class="title-section__sub">Five reasons people call, and the work behind each one.</p>
     <ol class="episodes">
       {reasons.map((ep) => (
         <li class="episode">
@@ -127,10 +139,12 @@ const reasons = [
   <section class="title-section title-details" id="details" aria-labelledby="detailsHead">
     <h2 class="title-section__head" id="detailsHead">Details</h2>
     <dl class="details details--credits">
-      <div><dt>Design</dt><dd>Product &amp; UX strategy, UI and interaction, design systems, research and testing, prototyping, brand and visual identity</dd></div>
-      <div><dt>Build</dt><dd>iOS (Swift, SwiftUI), Android (Kotlin, Compose), web (React, HTML, CSS), Firebase and Cloud Functions, games in Unity and SpriteKit</dd></div>
-      <div><dt>Think</dt><dd>Roadmapping, journey mapping, data-informed decisions, cross-platform strategy, working with stakeholders</dd></div>
-      <div><dt>Background</dt><dd>Studied art with an emphasis on design. Thirteen years where design meets product meets engineering.</dd></div>
+      <div><dt>Design &amp; Motion</dt><dd>Figma, expert: components, variables, prototyping. Interaction and visual craft, design systems, motion in Rive, typography, accessibility (WCAG)</dd></div>
+      <div><dt>Build</dt><dd>Native iOS (Swift, SwiftUI) and Android (Kotlin, Jetpack Compose), React, App Store and Play releases, 0 to 1 and end to end</dd></div>
+      <div><dt>AI &amp; Prototyping</dt><dd>Claude Code and Cursor daily, Anthropic and OpenAI APIs, tool use, agents and MCP, AI features with a person in the loop</dd></div>
+      <div><dt>Research &amp; People</dt><dd>In-person research and usability testing, A/B and concept testing, funnel analysis, 25+ designers and engineers mentored</dd></div>
+      <div><dt>Education</dt><dd>BFA in Graphic Design, BYU-Idaho. Certificates in Product Psychology (Growth.Design), Interaction Design Foundation and Google Analytics</dd></div>
+      <div><dt>Teaching</dt><dd>Guest lecturer at BYU and UVU, and the annual UVU capstone mentor</dd></div>
     </dl>
   </section>
 
