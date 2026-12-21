@@ -1,3 +1,11 @@
+## 2026-12-21 (round 8): logo cards behave like art
+
+- Hunter: logo cards shouldn't act like the poster tiles (widen, move the title up, show text, zoom the art off-center). The logo is the art and should stay centered.
+- `StreamRow.astro`: tiles with `logo` get `.nf-tile--logo`, no gradient, no text overlay; the brand name is the link's `aria-label`.
+- `site.css` (now `?v=6`): logo tiles keep their size and place on hover/focus. The logo eases up 6% inside the frame (420ms) and the frame gets the same white ring as other tiles plus a soft white glow. Logo padding is now even (18%) since there's no title. Reduced motion turns the zoom off.
+
+---
+
 ## 2026-12-19 (round 7): Brands & Logos, Hunter's full list
 
 - Hunter's list, in order: Mutual, Ark, Airsoft Allstars, Paramore Real Estate, Golden Tavern, The Tree Service (confirmed his), Harney County, Paramore Design, Fresh Start Sourdough, Paramore Art Works, Tain, Checkin. `ORDER` in `src/lib/brands.ts` follows it.

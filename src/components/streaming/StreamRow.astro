@@ -37,15 +37,16 @@ const external = (href: string) => /^https?:\/\//.test(href);
     </div>
     <div class="row__scroller" id={`nf-${id}`}>
       {items.map((item) => (
-        <a class="nf-tile" href={item.href}
+        <a class:list={['nf-tile', { 'nf-tile--logo': item.logo }]} href={item.href}
+           {...item.logo ? { 'aria-label': item.title } : {}}
            {...external(item.href) ? { target: '_blank', rel: 'noopener' } : {}}>
           {item.logo
             ? <div class="nf-tile__logo" style={`background:${item.logo.bg}`}><img src={item.logo.src} alt={item.imageAlt ?? ''} loading="lazy" /></div>
             : item.image
               ? <img class="nf-tile__img" src={item.image} alt={item.imageAlt ?? ''} loading="lazy" />
               : <div class="nf-slate"></div>}
-          <div class="nf-tile__grad"></div>
-          <div class="nf-tile__overlay">
+          {!item.logo && <div class="nf-tile__grad"></div>}
+          {!item.logo && <div class="nf-tile__overlay">
             {item.badge && <span class="nf-tile__badge">{item.badge}</span>}
             <h3 class="nf-tile__title">{item.title}</h3>
             {(item.meta || item.blurb) && (
@@ -54,7 +55,7 @@ const external = (href: string) => /^https?:\/\//.test(href);
                 {item.blurb && <p class="nf-tile__blurb">{item.blurb}</p>}
               </div>
             )}
-          </div>
+          </div>}
         </a>
       ))}
     </div>
