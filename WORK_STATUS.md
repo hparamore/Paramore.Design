@@ -1,3 +1,30 @@
+## 2026-12-21 (later) — About page in the streaming (Netflix-style) theme
+
+Hunter: the About page "goes back to the original" look; match the Netflix-style pages. Branch
+`claude/project-thread-kam0nl` now builds on `theme/streaming` (the earlier classic rewrite is carried over).
+- New `src/components/streaming/titles/AboutTitle.astro`, rendered by `src/pages/about.astro` when `STREAMING`,
+  built like the Mutual/Hex Quest title pages: billboard with the headshot (left edge feathered with a mask;
+  portrait on top on phones), badge "About the Creator", name, title-meta ("Available now · 13 years · Design +
+  Code · Utah"), orange tagline "I design it. Then I build it.", the pitch, Email Me / Call buttons (number on
+  desktop, "Call Me" on phones), one `//` line each for business owners and hiring teams; tabs; ratings bar;
+  "Why Me" as four episodes; Details (skills); "Watch the Work" row; an "Up Next" closing card.
+- New `src/styles/about/about-streaming.css` (prefix `ab-`/`abs-`). Reuses site.css classes; no new shared component.
+- Classic `/about` keeps the earlier rewrite and now shows the headshot instead of the empty placeholder.
+- Preview: `npm run dev:streaming`, then /about.
+
+## 2026-12-21 — About page: five-second pitch (proposal on branch, not merged)
+
+Hunter: people glance at About, so within ~5 seconds they should know why to reach out and click contact.
+- `src/pages/about.astro`: the first screen is now the label, the headline "I design it. Then I build it.", a
+  three-sentence lede, **Email me** (primary, mailto with subject) and **Call 541.589.0294** (tel, the number already
+  on `/resume`), one `//` line per audience (business owners / hiring teams, with the résumé link), and a 4-number
+  proof strip (13 yrs, 40k+, 300k+ Figma views, 9 apps). Then "What you get when you call." (3 reasons), the old
+  story paragraphs as "How I got here." (lightly tightened, no facts changed; photo placeholder moved here), skills
+  unchanged, closing with a Call Me button.
+- Fixed: the closing LinkedIn button pointed at bare linkedin.com; now Hunter's profile URL (from the résumé).
+- New `src/styles/about/about.css` (prefix `ab-`), imported in the page. `styles.css` untouched, so no `?v=` bump.
+  The stat strip copies the homepage `.home-stat` look; it could become a shared class/component if Hunter wants.
+- Decision: the page speaks to both audiences (small-business clients and hiring teams) instead of only hiring.
 ## 2026-12-21 (round 8): logo cards behave like art
 
 - Hunter: logo cards shouldn't act like the poster tiles (widen, move the title up, show text, zoom the art off-center). The logo is the art and should stay centered.

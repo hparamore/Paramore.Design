@@ -1,0 +1,68 @@
+/* About as a streaming title page (streaming theme only). Prefix: ab-.
+   Builds on .title-hero / .title-stats / .episodes from public/streaming/site.css. */
+
+/* The headshot is square, so it sits on the right as a tall portrait panel
+   that fades into the black, instead of being stretched edge to edge. */
+.ab-title-hero { background: radial-gradient(circle at 78% 30%, rgba(255,107,0,0.18), transparent 55%), var(--color-bg); }
+.ab-title-hero__img {
+  left: auto !important;
+  width: min(56%, 820px) !important;
+  object-position: center 22% !important;
+  /* Feather the portrait's left edge so it melts into the black, no seam. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+}
+/* The name is a person, not a show title: one line on desktop, so the pitch and buttons stay on the first screen. */
+.ab-title-hero .title-hero__name { font-size: clamp(56px, 7.5vw, 112px) !important; }
+.ab-call__short { display: none; }
+.ab-title-hero__fade {
+  background:
+    linear-gradient(90deg, var(--color-bg) 0%, rgba(10,10,10,0.92) 40%, rgba(10,10,10,0.35) 62%, rgba(10,10,10,0.05) 85%),
+    linear-gradient(0deg, var(--color-bg) 0%, rgba(10,10,10,0) 40%) !important;
+}
+.ab-title-hero__tagline {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* One line per audience, with the brand's // as the only ornament. */
+.abs-lanes { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 6px; max-width: 64ch; }
+.abs-lanes li { font-size: 14.5px; line-height: 1.55; color: rgba(255,255,255,0.72); }
+.abs-lanes li::before { content: "// "; color: var(--color-accent); font-weight: 600; }
+.abs-lanes strong { color: #fff; }
+.abs-lanes a { white-space: nowrap; }
+
+/* Closing call, like an "Up Next" card at the end of a title. */
+.ab-closing {
+  margin: 24px var(--gutter) 96px;
+  padding: clamp(32px, 5vw, 64px);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255,107,0,0.22), transparent 55%),
+    linear-gradient(135deg, #1b1b22 0%, #0d0d11 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  scroll-margin-top: calc(var(--nf-nav-h, 72px) + 56px);
+}
+.ab-closing__title.ab-closing__title {
+  margin: 12px 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 5.5vw, 72px) !important;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.ab-closing__line { margin: 0 0 24px; max-width: 56ch; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.8); }
+
+@media (max-width: 760px) {
+  /* Phones: the portrait goes on top, the copy reads below it. */
+  .ab-title-hero { align-items: stretch; flex-direction: column; min-height: 0; background: var(--color-bg); }
+  .ab-call__long { display: none; }
+  .ab-call__short { display: inline; }
+  .ab-title-hero__img { position: relative !important; width: 100% !important; height: 46vh !important; inset: auto !important; -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 40%); mask-image: linear-gradient(0deg, transparent 0%, #000 40%); }
+  .ab-title-hero__fade { display: none; }
+  .ab-title-hero .title-hero__body { padding-top: 0; margin-top: -48px; }
+}
