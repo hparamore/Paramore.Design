@@ -1,3 +1,17 @@
+## 2026-12-21 — About page: five-second pitch (proposal on branch, not merged)
+
+Hunter: people glance at About, so within ~5 seconds they should know why to reach out and click contact.
+- `src/pages/about.astro`: the first screen is now the label, the headline "I design it. Then I build it.", a
+  three-sentence lede, **Email me** (primary, mailto with subject) and **Call 541.589.0294** (tel, the number already
+  on `/resume`), one `//` line per audience (business owners / hiring teams, with the résumé link), and a 4-number
+  proof strip (13 yrs, 40k+, 300k+ Figma views, 9 apps). Then "What you get when you call." (3 reasons), the old
+  story paragraphs as "How I got here." (lightly tightened, no facts changed; photo placeholder moved here), skills
+  unchanged, closing with a Call Me button.
+- Fixed: the closing LinkedIn button pointed at bare linkedin.com; now Hunter's profile URL (from the résumé).
+- New `src/styles/about/about.css` (prefix `ab-`), imported in the page. `styles.css` untouched, so no `?v=` bump.
+  The stat strip copies the homepage `.home-stat` look; it could become a shared class/component if Hunter wants.
+- Decision: the page speaks to both audiences (small-business clients and hiring teams) instead of only hiring.
+
 ## 2026-11-24 — Hex Quest buttons link straight to the App Store
 
 Hunter tapped "Get it on the App Store" and landed on TestFlight. The buttons went through
