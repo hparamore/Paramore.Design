@@ -1,3 +1,28 @@
+## 2026-12-23 — Interaction polish review (recommendations only, nothing built)
+
+Hunter shared a list of 11 motion patterns ("same design · only motion changes") and asked which suit the site. Checked
+against the streaming theme. **No site code changed; Hunter has not picked any of these yet.**
+
+Found while checking (streaming homepage):
+- The preview window (`.modal-bg`) opens and closes with no transition, Tab can leave it while it is open, and closing it
+  doesn't return focus to the tile. The Mutual lightbox doesn't move focus in, and its close label isn't a button.
+- "Who's watching?" swaps the hero and rows instantly, and the pill loses keyboard focus because the pills are rebuilt.
+- No `:active` press state on buttons, tiles or pills. The sticky `.title-tabs` never mark the current section.
+- There is no 404 page, so visitors get GitHub's default one.
+
+Suggested, in order (house curve `--ease-out`, no bounce; reduced motion = fade only):
+1. Preview window grows from the clicked tile, about 300ms in and 200ms out, plus the focus fixes. Existing component.
+2. Theme switching → "Who's watching?" crossfades hero and rows, about 250ms; pills update in place. Existing component.
+3. Empty-state transition → a 404 page in the streaming look. **New page.**
+4. Input feedback → press state on buttons, pills and tiles (scale 0.98, 150ms); Contact offers "Copy email" with a
+   "Copied" confirmation. **New component** (the confirmation).
+5. Floating toolbar → the existing sticky title tabs get an underline that slides to the current section, 200ms.
+6. Progress indicators → "Continue reading" bar on tiles, saved only in the visitor's browser. **New component.**
+7. Skeleton transition → tile artwork fades in over the existing dark slate, 200ms.
+
+Not suggested: elastic overscroll (DESIGN.md says no elastic, and PR 4 is fixing phone hero movement), swipe actions,
+hold to confirm and multi-selection (nothing on the site to act on), particle feedback (off-brand).
+
 ## 2026-12-23 (later still) — Site-wide rewording + the streaming theme goes live
 
 **Rewording (Hunter: "yes to rewording things across my site").** "Mine / owned / my own / every pixel" lines now say
