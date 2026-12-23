@@ -27,7 +27,7 @@ export const brands: Brand[] = [
     meta: 'Dating app · Brand identity',
     blurb: 'The identity for the #1 LDS dating app, refreshed in 2024.',
     about: [
-      'I owned Mutual’s brand identity for ten years as its only designer, from the logo to every screen it lives on. These marks are from the 2024 brand update.',
+      'As Mutual’s only designer for ten years, I designed its brand identity, from the logo to the screens it lives on. These marks are from the 2024 brand update.',
       'The marks come in color, black and white, with horizontal and stacked lockups so they hold up from an app icon to a banner.',
     ],
     cover: { src: `${B}/mutual/horizontal-color.svg`, bg: LIGHT },
@@ -67,7 +67,7 @@ export const brands: Brand[] = [
     blurb: 'A campfire flame for an app where friends check in when they’re free.',
     about: [
       'Checkin replaces “anyone free?” texts with a campfire you check in at. The flame is the whole brand: the logo, the app icon and the splash screen all grow from it.',
-      'I designed and built Checkin myself, from first sketch to launch on iOS and Android.',
+      'I designed and built Checkin, from first sketch to launch on iOS and Android.',
     ],
     cover: { src: `${B}/checkin/flame.svg`, bg: '#1B1210' },
     shots: [
@@ -82,7 +82,7 @@ export const brands: Brand[] = [
     slug: 'paramore-design',
     name: 'Paramore Design',
     meta: 'My studio · Brand identity',
-    blurb: 'The mark for my own studio, and this site.',
+    blurb: 'The mark for my studio, and this site.',
     about: [
       'Paramore Design is the name I work under for client and personal projects, including this site.',
     ],

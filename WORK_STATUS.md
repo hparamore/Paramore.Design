@@ -1,3 +1,25 @@
+## 2026-12-23 (later still) — Site-wide rewording + the streaming theme goes live
+
+**Rewording (Hunter: "yes to rewording things across my site").** "Mine / owned / my own / every pixel" lines now say
+what Hunter did and what it led to:
+- Streaming About ("Proven at Scale"), the "9 apps" stat (About both themes, classic home), classic home "You'll work
+  with me" ("I design and build the work, so the person you talk to is the person doing it"), streaming Mutual title
+  page (episode 1 and synopsis), `src/lib/brands.ts` (Mutual, Checkin, Paramore Design blurbs), classic Mutual case
+  study (paragraph and stat), Build page Mutual card, and `public/streaming/catalog-data.js` (Mutual tagline and
+  caption, Checkin tagline and synopsis, Hex Quest synopsis; bumped to `?v=3`).
+- Left alone: "Solo designer / Solo, Design & Build" role labels (facts, not ownership claims), first-person
+  narrative in blog posts, and the passthrough job pitches `public/clozd.html` ("I've owned every step of the loop")
+  and `public/veras.html` ("I own outcomes"), which are one-off application artifacts.
+
+**Going live (Hunter: "yes to pushing the Netflix version of my site to production").**
+- `.github/workflows/deploy.yml` now runs `npm run build:streaming`. To go back: change it to `npm run build`. The
+  last classic deploy is tagged `classic-site-2026-12-23`.
+- In the streaming build `/` now renders the streaming browse page itself (`index.astro` imports
+  `streaming.astro` with `live`), instead of redirecting to `/streaming`. With `live` it gets a real title,
+  description and canonical, no noindex, and the prototype dock is hidden. The nav's Home tab and logo point to `/`.
+- Known gap (from the Mac thread): Golden Tavern, Fresh Start Sourdough and Paramore Art Works aren't in Brands &
+  Logos yet, because there are no logo files.
+
 ## 2026-12-23 (later) — Résumé wording: "I designed…" instead of "mine"
 
 Hunter doesn't like the "mine mine mine" framing; lines should say what he did and what it led to. Changed in

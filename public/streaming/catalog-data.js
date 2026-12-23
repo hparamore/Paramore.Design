@@ -118,7 +118,7 @@ window.PARAMORE_CATALOG = {
         { label: "Animated Hex Board (Preview Concept)", type: "motion-hex", caption: "Tasteful ambient tile-pulse preview that plays gently on hover or in the modal." }
       ],
       tagline: "A hex tile-matching game with nine modes, reactive soundtracks, and live leaderboards—designed and built solo.",
-      synopsis: "Hex Quest started as an itch to ship a deeply tactile puzzle game with zero visual clutter. I designed the hex board physics, nine distinct game modes, a soundtrack that shifts with every world, and live leaderboards—then built and shipped it to the App Store myself, with Android next.",
+      synopsis: "Hex Quest started as an itch to ship a deeply tactile puzzle game with zero visual clutter. I designed the hex board physics, nine distinct game modes, a soundtrack that shifts with every world, and live leaderboards—then built it and shipped it to the App Store, with Android next.",
       role: "Solo Designer, Developer & Sound Director",
       impact: "Shipped on App Store · 9 playable modes · Custom motion & audio system",
       chips: ["Game Dev", "iOS & Android", "Motion & Polish", "Solo Build", "Interaction Design"],
@@ -137,10 +137,10 @@ window.PARAMORE_CATALOG = {
       animatedPreview: "pulse",
       image: "/assets/projects/mutual/MutualHero-wide.jpg",
       gallery: [
-        { label: "Flagship Overview", image: "/assets/projects/mutual/MutualHero-wide.jpg", caption: "Ten years owning product, brand, research, and design systems as solo designer." },
+        { label: "Flagship Overview", image: "/assets/projects/mutual/MutualHero-wide.jpg", caption: "Ten years as the only designer: product, brand, research and design systems." },
         { label: "Onboarding Redesign Metric", type: "metric-card", metric: "97%", metricLabel: "Full profile completion after stepped onboarding redesign (~80% verification rate)." }
       ],
-      tagline: "Co-founded the #1 LDS dating app worldwide and led every pixel of product, brand, and research for a decade.",
+      tagline: "Co-founded the #1 LDS dating app worldwide, and designed its product and brand and ran its research for a decade.",
       synopsis: "As co-founder and sole designer for ten years, I grew Mutual from an initial sketch into a multi-million-dollar consumer product responsible for over 40,000 marriages. Highlights include redesigning onboarding from a single form into a validated stepped flow (97% profile completion, ~80% verification) and setting design direction for a ~30-person company.",
       role: "Co-Founder · Director of UI/UX Design",
       impact: "#1 LDS Dating App · 40,000+ marriages · 97% onboarding completion",
@@ -267,8 +267,8 @@ window.PARAMORE_CATALOG = {
       gallery: [
         { label: "Campfire Availability Flow", image: "/assets/projects/checkin/CheckinHero.jpg", caption: "A warm, low-pressure way to let close friends know you're free to hang out." }
       ],
-      tagline: "Show friends you're free by lighting a campfire—strategy, native iOS/Android & web owned end-to-end.",
-      synopsis: "Group chats make spontaneous hangouts weirdly high-friction. Checkin replaces 'anyone free?' texts with a simple campfire check-in. I owned concept, product strategy, visual identity, native iOS/Android builds, and the 2026 web companion.",
+      tagline: "Show friends you're free by lighting a campfire—designed and built natively for iOS, Android and web.",
+      synopsis: "Group chats make spontaneous hangouts weirdly high-friction. Checkin replaces 'anyone free?' texts with a simple campfire check-in. I came up with the concept, set the product strategy, designed the visual identity, built the native iOS and Android apps, and added the web companion in 2026.",
       role: "Founder · Designer · Developer",
       impact: "Shipped natively on iOS & Android + Web · Full 0→1 ownership",
       chips: ["Personal App", "0→1 Founder", "iOS & Android", "Social UX"],

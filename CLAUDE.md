@@ -37,6 +37,11 @@ must NOT be converted to components or content collections:
 `projects/mutual-design-system.html`, `clozd.html`, `veras.html`,
 `Venture-Generator.html`, `resume.html`.
 
+## Live theme
+Since 2026-12-23 the live site is built with the **streaming (Netflix-style) theme**
+(`npm run build:streaming`, set in `.github/workflows/deploy.yml`). Preview it with `npm run dev:streaming`.
+`npm run dev` / `npm run build` still give the classic theme. Rollback: tag `classic-site-2026-12-23`.
+
 ## Design System
 All in `css/styles.css`. Uses CSS custom properties (tokens):
 - Colors: `--color-bg`, `--color-accent`, `--color-text-*`, etc.

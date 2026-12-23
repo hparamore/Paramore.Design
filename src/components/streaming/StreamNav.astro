@@ -9,7 +9,7 @@ const trim = (p: string) => (p.length > 1 ? p.replace(/\/$/, '') : p);
 const current = trim(Astro.props.active ?? Astro.url.pathname);
 
 const tabs = [
-  { href: '/streaming', label: 'Home', match: (p: string) => p === '/streaming' || p === '/' },
+  { href: '/', label: 'Home', match: (p: string) => p === '/streaming' || p === '/' },
   { href: '/work', label: 'Work', match: (p: string) => p === '/work' || p.startsWith('/projects') },
   { href: '/blog/', label: 'Journal', match: (p: string) => p.startsWith('/blog') },
   { href: '/about', label: 'About', match: (p: string) => p === '/about' },
@@ -17,7 +17,7 @@ const tabs = [
 ];
 ---
 <header class="nf-nav nf-nav--site" id="nfNav">
-  <a href="/streaming" class="nf-logo">Paramore<span class="dot">.</span>Design</a>
+  <a href="/" class="nf-logo">Paramore<span class="dot">.</span>Design</a>
   <nav class="nf-tabs nf-tabs--site" aria-label="Main navigation">
     {tabs.map((t) => (
       <a href={t.href} class:list={['nf-tab', { active: t.match(current) }]}
