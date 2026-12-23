@@ -766,3 +766,23 @@ body.stream > .footer,
 .brand-mockup img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); display: block; background: rgba(255,255,255,0.04); }
 .brand-mockup figcaption { margin-top: 8px; font-size: 13.5px; color: rgba(255,255,255,0.64); }
 @media (max-width: 820px) { .brand-mockups { grid-template-columns: 1fr; } }
+
+/* ---------- Phones: hero heights never follow the URL bar ----------
+   Phone browsers can recalculate vh (and svh/dvh) while the URL bar slides in
+   and out, so a vh-sized hero grows and shrinks mid-scroll and pushes the page
+   around. Width doesn't change while scrolling, so on phones every hero is
+   sized from vw instead. Don't use any viewport-height unit in a phone hero.
+   Values match the old vh heights on a ~390px wide phone. */
+@media (max-width: 820px) {
+  .stage-hero { height: clamp(500px, 150vw, 760px); }
+  .stream-site .stage-hero--page { height: clamp(520px, 160vw, 700px); }
+  .has-backdrop .project-hero { min-height: clamp(460px, 135vw, 680px); }
+  .title-hero { min-height: min(150vw, 800px); }
+}
+/* Sideways phones: wide but short, so use the floor of each range. */
+@media (max-width: 950px) and (orientation: landscape) {
+  .stage-hero { height: 500px; }
+  .stream-site .stage-hero--page { height: 520px; }
+  .has-backdrop .project-hero { min-height: 460px; }
+  .title-hero { min-height: 320px; }
+}
