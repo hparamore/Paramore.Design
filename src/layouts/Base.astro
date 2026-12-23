@@ -59,6 +59,7 @@ const moreProjects = allProjects.filter((p) => p !== thisProject);
   <slot name="head" />
   {STREAMING && <link rel="stylesheet" href="/streaming/streaming.css?v=2">}
   {STREAMING && <link rel="stylesheet" href="/streaming/site.css?v=7">}
+  {STREAMING && <link rel="stylesheet" href="/streaming/motion.css?v=1">}
 </head>
 <body
   class:list={[{ stream: STREAMING, 'stream-site': STREAMING, 'has-backdrop': STREAMING && thisProject?.image }]}
@@ -117,6 +118,7 @@ const moreProjects = allProjects.filter((p) => p !== thisProject);
        exactly where they sat in the hand-written pages. -->
   <slot name="after-footer" />
 
+  {STREAMING && <script src="/streaming/remote.js?v=1" is:inline></script>}
   <script src="/js/main.js?v=3" is:inline></script>
 </body>
 </html>

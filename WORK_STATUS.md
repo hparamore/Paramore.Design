@@ -1,7 +1,40 @@
+## 2026-12-23 (night) — Interaction polish and TV-remote controls (streaming theme)
+
+Hunter approved all seven suggestions below, "especially preview window", and asked for the site to work "as if I was
+using a TV remote": arrows, Space or Enter to go in, Escape to go back out. This branch also contains the phone hero fix (PR 4).
+
+**New files**
+- `public/streaming/remote.js`: remote keys, toast, email copy, reading progress, artwork fade, section-tab underline.
+  Exposes `window.PD` for the homepage script. Loaded by `Base.astro` (streaming only) and `streaming.astro`.
+- `public/streaming/motion.css`: all the styles for the above, loaded last. Bump its `?v=` in both files when it changes.
+- `src/pages/404.astro`: 404 page (billboard plus two rows; a plain version in the classic build).
+
+**New components:** toast (`.toast`), reading bar (`.tile-progress`), tab underline (`.title-tabs__bar`). Everything else reuses
+existing components.
+
+**What changed**
+- **Preview window:** grows from the clicked tile's artwork (500ms) and shrinks back into it (240ms); fades when opened from a
+  button or with reduced motion. Focus goes to its main button, Tab stays inside, and closing returns to the tile.
+  "Read Full Story" now opens the site's own pages in the same tab so Escape can come back; other sites and the standalone
+  `.html` pages still get a new tab.
+- **Remote keys:** browse pages (home, Work, Journal, 404) answer arrows straight away. Reading pages keep normal arrow
+  scrolling unless the visitor is already steering with keys; then arrows move between on-screen controls and scroll in
+  between. Escape closes what is open, otherwise goes back; the tile you left from is focused again. A click or tap turns
+  remote mode off. In the Mutual picture viewer, left/right go to the previous/next picture. Off for `/lehichiropractic`.
+- **"Who's watching?":** 260ms crossfade once the new hero art is loaded; pills update in place; the choice lasts for the visit.
+- **Press states** on buttons, pills and tiles. **Email links** still open the mail app and also offer "Copy email".
+- **Section tabs** mark the current section with a sliding underline.
+- **Continue reading:** a bar on tiles for case studies and posts read between 5% and 95%, saved in the visitor's browser only
+  (`localStorage` key `pd-progress`). Opening one resumes the spot and offers "Start over".
+- **Artwork** fades in over the dark tile while it loads.
+
+**Known gap:** the live homepage's "Coming Soon" previews still show the prototype's internal notes ("Recommended Addition").
+Not changed; raised with Hunter.
+
 ## 2026-12-23 — Interaction polish review (recommendations only, nothing built)
 
 Hunter shared a list of 11 motion patterns ("same design · only motion changes") and asked which suit the site. Checked
-against the streaming theme. **No site code changed; Hunter has not picked any of these yet.**
+against the streaming theme. Hunter then approved all seven (built, see the entry above).
 
 Found while checking (streaming homepage):
 - The preview window (`.modal-bg`) opens and closes with no transition, Tab can leave it while it is open, and closing it
@@ -22,6 +55,7 @@ Suggested, in order (house curve `--ease-out`, no bounce; reduced motion = fade 
 
 Not suggested: elastic overscroll (DESIGN.md says no elastic, and PR 4 is fixing phone hero movement), swipe actions,
 hold to confirm and multi-selection (nothing on the site to act on), particle feedback (off-brand).
+
 ## 2026-12-23 (evening) — Phone heroes no longer resize with the URL bar
 
 Hunter: on mobile the homepage jumps and the hero photo grows/shrinks as the URL bar hides and shows.

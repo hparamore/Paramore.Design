@@ -1,0 +1,46 @@
+---
+/**
+ * The page visitors get for a bad link (GitHub Pages serves dist/404.html).
+ * Streaming build: a billboard plus rows, so a dead end still has somewhere to go.
+ */
+import Base from '../layouts/Base.astro';
+import StreamRow from '../components/streaming/StreamRow.astro';
+import { STREAMING } from '../lib/theme';
+import { projectItems, journalPosts } from '../lib/streaming-content';
+const items = STREAMING ? await projectItems() : [];
+---
+<Base title={"Title Not Available · Paramore.Design"} activePath="/404" footerMargin>
+  <meta slot="head" name="robots" content="noindex" />
+  {STREAMING ? (
+    <>
+      <section class="stage-hero stage-hero--page" aria-labelledby="nfTitle">
+        <div class="nf-slate"></div>
+        <div class="stage-hero__fade"></div>
+        <div class="stage-hero__body">
+          <div class="nf-series-badge"><span>P</span> Error 404</div>
+          <h1 class="stage-hero__title" id="nfTitle">This Title Isn&rsquo;t Available</h1>
+          <p class="stage-hero__line">
+            The page may have moved, or the link has a typo. Everything else is still playing.
+          </p>
+          <div class="stage-hero__btns">
+            <a class="btn btn--primary" href="/">Back to Home</a>
+            <a class="btn btn--secondary" href="/work">Browse the Work</a>
+          </div>
+        </div>
+      </section>
+      <main class="rows" id="rows">
+        <StreamRow id="instead" title="Watch One of These Instead" items={items} />
+        <StreamRow id="journal" title="From the Journal" variant="poster" items={journalPosts} />
+      </main>
+    </>
+  ) : (
+    <section class="section" style="padding-top: calc(var(--space-4xl) + 80px);">
+      <div class="container">
+        <span class="label mb-md" style="display: block;">Error 404</span>
+        <h1 class="display-lg">Page Not Found</h1>
+        <p class="mt-lg" style="max-width: 600px;">The page may have moved, or the link has a typo.</p>
+        <a href="/" class="btn btn--primary mt-lg">Back to Home</a>
+      </div>
+    </section>
+  )}
+</Base>

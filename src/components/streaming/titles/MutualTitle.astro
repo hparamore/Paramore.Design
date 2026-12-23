@@ -146,10 +146,10 @@ const episodes = [
   </section>
 
   <Fragment slot="after-footer">
-    <div class="lightbox" id="lightbox">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Picture viewer">
       <img alt="" id="lightboxImg">
-      <span class="lightbox__close">[ esc to close ]</span>
-      <span class="lightbox__caption" id="lightboxCaption"></span>
+      <button type="button" class="lightbox__close" id="lightboxClose">[ esc to close ]</button>
+      <span class="lightbox__caption" id="lightboxCaption" aria-live="polite"></span>
     </div>
     <script is:inline>
       (() => {
@@ -157,20 +157,37 @@ const episodes = [
         const img = document.getElementById('lightboxImg');
         const cap = document.getElementById('lightboxCaption');
         let last = null;
+        const cards = [...document.querySelectorAll('.wall__card')];
+        const shut = document.getElementById('lightboxClose');
+        const show = (b) => {
+          last = b;
+          clearTimeout(clearing);
+          img.src = b.dataset.src; img.alt = b.dataset.title; cap.textContent = b.dataset.title;
+        };
+        let clearing;
         const close = () => {
+          if (!box.classList.contains('open')) return;
           box.classList.remove('open');
           document.body.style.overflow = '';
-          setTimeout(() => { img.src = ''; }, 200);
+          clearing = setTimeout(() => { img.src = ''; }, 200);
           if (last) last.focus();
         };
-        document.querySelectorAll('.wall__card').forEach((b) => b.addEventListener('click', () => {
-          last = b;
-          img.src = b.dataset.src; img.alt = b.dataset.title; cap.textContent = b.dataset.title;
+        cards.forEach((b) => b.addEventListener('click', () => {
+          show(b);
           box.classList.add('open');
           document.body.style.overflow = 'hidden';
+          shut.focus();
         }));
         box.addEventListener('click', close);
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+        // Left and right go through the wall without leaving the viewer.
+        document.addEventListener('keydown', (e) => {
+          if (!box.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          if (e.key === 'Tab') e.preventDefault(); // Close is the only stop
+          const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+          const next = step && cards[cards.indexOf(last) + step];
+          if (next) { e.preventDefault(); show(next); }
+        });
       })();
     </script>
   </Fragment>
