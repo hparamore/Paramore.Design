@@ -1,57 +1,133 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/about/about.css';
+import { STREAMING } from '../lib/theme';
+import AboutTitle from '../components/streaming/titles/AboutTitle.astro';
+
+// Hunter (2026-12-21): people skim this page fast, so within ~5 seconds they should know why to
+// reach out and see the button. The pitch, the buttons and the proof sit on the first screen;
+// the longer story follows.
+const mailto = 'mailto:hparamore@gmail.com?subject=Let%27s%20talk';
 ---
 
+{STREAMING ? <AboutTitle /> : (
 <Base
   title={"About · Paramore.Design"}
-  description={"About Hunter Paramore, Product designer with 13 years of experience building apps, design systems, and digital products across startups and consumer products at scale."}
+  description={"Hunter Paramore designs and builds apps, websites and tools: 13 years of product design, including ten as the only designer behind Mutual, the #1 LDS dating app. Taking on clients and open to Senior or Staff roles."}
 >
-<!-- About Intro -->
-  <section class="section" style="padding-top: calc(var(--space-4xl) + 80px);">
+  <!-- Hero: the pitch, the buttons, one line per audience -->
+  <section class="ab-hero" aria-labelledby="about-title">
+    <div class="container">
+      <span class="section-label">About</span>
+      <h1 id="about-title" class="display-lg ab-hero__title">
+        I design it. <span class="accent-text">Then I build it.</span>
+      </h1>
+      <p class="ab-hero__lede">
+        I&rsquo;m Hunter Paramore. I&rsquo;ve spent 13 years designing apps people actually use,
+        ten of them as the only designer behind Mutual, the #1 LDS dating app. Now I write the
+        code too, so your idea goes from sketch to shipped with one person, and fast.
+      </p>
+      <div class="ab-hero__cta">
+        <a href={mailto} class="btn btn--primary">Email me <span class="btn__arrow">&rarr;</span></a>
+        <a href="tel:+15415890294" class="btn btn--secondary">Call 541.589.0294</a>
+      </div>
+      <ul class="ab-lanes" role="list">
+        <li><strong>Own a business?</strong> I&rsquo;m taking on new local clients for websites, custom apps and AI that handles the busywork.</li>
+        <li><strong>Hiring?</strong> I&rsquo;m open to Senior or Staff product design roles, full-time or fractional. <a href="/resume">See my résumé &rarr;</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Proof: the numbers, scannable -->
+  <section aria-label="By the numbers">
+    <div class="container">
+      <div class="ab-stats">
+        <div class="ab-stat">
+          <div class="ab-stat__value">13 yrs</div>
+          <div class="ab-stat__label">Designing and shipping products.</div>
+        </div>
+        <div class="ab-stat">
+          <div class="ab-stat__value">40k+</div>
+          <div class="ab-stat__label">Marriages from Mutual, where I was the only designer for ten years.</div>
+        </div>
+        <div class="ab-stat">
+          <div class="ab-stat__value">300k+</div>
+          <div class="ab-stat__label">Views of my design system on Figma&rsquo;s community, with 17,000 downloads.</div>
+        </div>
+        <div class="ab-stat">
+          <div class="ab-stat__value">9</div>
+          <div class="ab-stat__label">Apps I designed, built and launched.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why reach out -->
+  <section class="section" aria-labelledby="why-heading">
+    <div class="container">
+      <span class="section-label">Why Me</span>
+      <h2 id="why-heading" class="section-title">What you get when you call.</h2>
+      <ul class="ab-why__list" role="list">
+        <li>
+          <span class="ab-why__num" aria-hidden="true">01</span>
+          <h3 class="ab-why__name">One person, start to finish</h3>
+          <p class="ab-why__desc">I do the research, the design and the code. Nothing gets lost in a handoff, and the person you talk to is the person doing the work.</p>
+        </li>
+        <li>
+          <span class="ab-why__num" aria-hidden="true">02</span>
+          <h3 class="ab-why__name">Proven at scale</h3>
+          <p class="ab-why__desc">Mutual grew from a small app to the #1 LDS dating app on my design. I also ran Ark, a second brand for Christians, off the same system.</p>
+        </li>
+        <li>
+          <span class="ab-why__num" aria-hidden="true">03</span>
+          <h3 class="ab-why__name">AI speed, designer care</h3>
+          <p class="ab-why__desc">AI lets me ship in weeks what used to take a team months. Thirteen years of design is what keeps it usable and accessible.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider" style="max-width: var(--max-width); margin-left: auto; margin-right: auto; padding: 0 var(--content-padding);">
+
+  <!-- The longer version -->
+  <section class="section ab-story" aria-labelledby="story-heading">
     <div class="container">
       <div class="about-intro">
         <div class="about-intro__text">
-          <span class="label mb-md" style="display: block;">About</span>
-          <h1 class="display-lg">Hunter Paramore</h1>
+          <span class="section-label">The Longer Version</span>
+          <h2 id="story-heading" class="section-title">How I got here.</h2>
           <p class="mt-lg">
-            I&rsquo;m a product designer with 13 years of experience, and for ten of
-            them I was the only designer at Mutual. I was the first designer there,
-            starting from essentially nothing. The last five I was full-time, and
-            that&rsquo;s the stretch where it went from a small app to the
-            <strong>#1 LDS dating app</strong>, responsible for 40,000+ marriages.
+            I was the first designer at Mutual, starting from essentially nothing, and the only
+            one for ten years. The last five I was full-time, and that&rsquo;s the stretch where it
+            went from a small app to the <strong>#1 LDS dating app</strong>, responsible for
+            40,000+ marriages.
           </p>
           <p>
-            Partway through we decided the same product could serve more people, so
-            we built a second dating app for Christians called <strong>Ark</strong>,
-            now one of the top Christian dating apps in the App Store. I ran both
-            brands and both design systems off parallel clones of one codebase.
+            Partway through we decided the same product could serve more people, so we built a
+            second dating app for Christians called <strong>Ark</strong>, now one of the top
+            Christian dating apps in the App Store. I ran both brands and both design systems off
+            parallel clones of one codebase.
           </p>
           <p>
-            Design systems are the part of the work I keep returning to. I built
-            Mutual&rsquo;s across three brands and six themes, with semantic tokens
-            and live WCAG contrast checking built in, so accessibility problems show
-            up while you&rsquo;re designing instead of in an audit months later. One
-            of my systems was featured on Figma&rsquo;s community homepage and has
-            since passed <strong>300,000 views and 17,000 downloads</strong>.
+            Design systems are the part of the work I keep returning to. I built Mutual&rsquo;s
+            across three brands and six themes, with semantic tokens and live WCAG contrast
+            checking built in, so accessibility problems show up while you&rsquo;re designing
+            instead of in an audit months later. One of my systems was featured on Figma&rsquo;s
+            community homepage and has since passed 300,000 views and 17,000 downloads.
           </p>
           <p>
-            For the past year and a half I&rsquo;ve gone deep on AI. I use it to
-            build the things I design &mdash; apps, websites, internal tools, the
-            kind of work that used to need a team and months of runway &mdash; and
-            I&rsquo;ve been building design systems structured so AI agents can
-            consume them directly and produce on-brand, accessible UI from one
-            source. AI makes the work fast. Thirteen years of design is what keeps
-            it usable.
+            For the past year and a half I&rsquo;ve gone deep on AI. I use it to build the things
+            I design: apps, websites, internal tools, the kind of work that used to need a team
+            and months of runway. I also build design systems structured so AI agents can read
+            them directly and produce on-brand, accessible UI from one source.
           </p>
           <p>
-            I studied art with an emphasis on design, and I&rsquo;ve spent my career
-            in the space where design meets product meets engineering. I&rsquo;m
-            currently looking for Senior or Staff product design work, full-time or
-            fractional, and early-stage startups are very much on the table.
+            I have a BFA in Graphic Design from BYU-Idaho, I guest lecture at BYU and UVU, and I
+            mentor the UVU capstone class every year.
           </p>
         </div>
         <div class="about-intro__photo">
-          <!-- Replace with: <img src="/assets/images/headshot.jpg" alt="Hunter Paramore"> -->
+          <img src="/assets/images/headshot.jpg" alt="Hunter Paramore" />
         </div>
       </div>
     </div>
@@ -107,14 +183,15 @@ import Base from '../layouts/Base.astro';
     <div class="container">
       <h2 id="contact-heading" class="section-title">Let's Build Something</h2>
       <p>
-        Whether you need a designer on your team, a partner to bring your
-        vision to life, or just want to talk product, I'd like to hear from you.
+        Tell me what you&rsquo;re trying to build, or what&rsquo;s slowing you down, and I&rsquo;ll
+        tell you what I&rsquo;d try first.
       </p>
       <div class="contact-links">
-        <a href="mailto:hparamore@gmail.com" class="btn btn--primary">
+        <a href={mailto} class="btn btn--primary">
           Email Me <span class="btn__arrow">&rarr;</span>
         </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn--secondary">LinkedIn</a>
+        <a href="tel:+15415890294" class="btn btn--secondary">Call Me</a>
+        <a href="https://www.linkedin.com/in/hunter-paramore-958b1247/" target="_blank" rel="noopener" class="btn btn--secondary">LinkedIn</a>
         <a href="https://dribbble.com/HunterParamore" target="_blank" rel="noopener" class="btn btn--secondary">Dribbble</a>
       </div>
     </div>
@@ -122,3 +199,4 @@ import Base from '../layouts/Base.astro';
 
   <!-- Footer -->
 </Base>
+)}

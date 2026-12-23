@@ -2,6 +2,21 @@
 import { getCollection } from 'astro:content';
 import ProjectCard from '../components/ProjectCard.astro';
 import Base from '../layouts/Base.astro';
+import StreamRow from '../components/streaming/StreamRow.astro';
+import { STREAMING } from '../lib/theme';
+import { projectItems } from '../lib/streaming-content';
+import { brandItems } from '../lib/brands';
+
+// Streaming theme: the same projects, shelved by the kind of work they are.
+const items = STREAMING ? await projectItems() : [];
+const is = (re: RegExp) => (i: { label: string }) => re.test(i.label);
+const shelves = [
+  { id: 'originals', title: 'Paramore Originals', items: items.filter((i) => i.order <= 3) },
+  { id: 'client', title: 'Client & Founder Work', items: items.filter(is(/client|founder|family business|design system|exercise/i)) },
+  { id: 'games', title: 'Games & Game UI', items: items.filter(is(/game/i)) },
+  { id: 'builds', title: 'Personal Builds & Tools', items: items.filter(is(/personal project|open source|personal work \/\/ design/i)) },
+];
+const billboard = items[0];
 
 const projects = (await getCollection('projects'))
   .filter((p) => !p.data.draft)
@@ -13,6 +28,31 @@ const projects = (await getCollection('projects'))
   description={"Selected projects by Hunter Paramore, mobile apps, design systems, and digital products."}
   footerMargin
 >
+{STREAMING ? (
+  <>
+    <section class="stage-hero stage-hero--page" aria-label="Featured work">
+      {billboard?.image && <img class="stage-hero__img" src={billboard.image} alt="" />}
+      <div class="stage-hero__fade"></div>
+      <div class="stage-hero__body">
+        <div class="nf-series-badge"><span>P</span> Selected Work</div>
+        <h1 class="stage-hero__title">The Catalog</h1>
+        <p class="stage-hero__line">
+          Mobile apps, design systems, games, and client builds. Start with
+          {' '}<strong>{billboard?.title}</strong>, or browse the rows below.
+        </p>
+        <div class="stage-hero__btns">
+          <a class="btn btn--primary" href={billboard?.href}>▶ Watch {billboard?.title}</a>
+          <a class="btn btn--secondary" href="#rows">Browse All</a>
+        </div>
+      </div>
+    </section>
+    <main class="rows" id="rows">
+      {shelves.map((sh) => <StreamRow id={sh.id} title={sh.title} items={sh.items} />)}
+      <div id="brands"><StreamRow id="brands" title="Brands & Logos" items={brandItems()} /></div>
+    </main>
+  </>
+) : (
+  <>
 <!-- Page Header -->
   <section class="section" style="padding-top: calc(var(--space-4xl) + 80px);">
     <div class="container">
@@ -35,6 +75,9 @@ const projects = (await getCollection('projects'))
       </div>
     </div>
   </section>
+
+    </>
+)}
 
   <!-- Footer -->
 </Base>

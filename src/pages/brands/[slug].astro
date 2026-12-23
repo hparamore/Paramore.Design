@@ -1,0 +1,81 @@
+---
+/**
+ * Brands & Logos detail page (streaming theme only). In the classic build
+ * getStaticPaths returns nothing, so these pages don't exist there.
+ * Data: src/lib/brands.ts.
+ */
+import Base from '../../layouts/Base.astro';
+import StreamRow from '../../components/streaming/StreamRow.astro';
+import { STREAMING } from '../../lib/theme';
+import { brands, brandItems, type Brand } from '../../lib/brands';
+import fs from 'node:fs';
+import path from 'node:path';
+
+export function getStaticPaths() {
+  if (!STREAMING) return [];
+  return brands.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
+}
+const { brand } = Astro.props as { brand: Brand };
+const others = brandItems().filter((b) => b.href !== `/brands/${brand.slug}`);
+const external = (href: string) => /^https?:\/\//.test(href);
+
+// Mockups are picked up automatically: drop images into
+// public/assets/brands/<slug>/mockups/ and they appear here, sorted by file
+// name. "02-hat.jpg" shows as "Hat"; a leading number only sets the order.
+const mockDir = path.join(process.cwd(), 'public/assets/brands', brand.slug, 'mockups');
+const mockups = fs.existsSync(mockDir)
+  ? fs.readdirSync(mockDir)
+      .filter((f) => /\.(jpe?g|png|webp|avif|gif)$/i.test(f))
+      .sort()
+      .map((f) => {
+        const label = f.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ').trim();
+        return {
+          src: `/assets/brands/${brand.slug}/mockups/${encodeURIComponent(f)}`,
+          caption: label.charAt(0).toUpperCase() + label.slice(1),
+        };
+      })
+  : [];
+---
+<Base title={`${brand.name} · Brands & Logos · Paramore.Design`} description={brand.blurb}>
+  <section class="brand-hero" style={`--brand-bg:${brand.cover.bg}`}>
+    <div class="brand-hero__art"><img src={brand.cover.src} alt={`${brand.name} logo`} /></div>
+    <div class="brand-hero__body">
+      <a href="/work#brands" class="title-back">&larr; Brands &amp; Logos</a>
+      <div class="nf-series-badge"><span>P</span> {brand.meta}</div>
+      <h1 class="title-hero__name">{brand.name}</h1>
+      {brand.about.map((para) => <p class="brand-hero__about">{para}</p>)}
+      {brand.link && (
+        <div class="stage-hero__btns">
+          <a class="btn btn--secondary" href={brand.link.href}
+             {...external(brand.link.href) ? { target: '_blank', rel: 'noopener' } : {}}>{brand.link.label}</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="title-section" aria-label={`${brand.name} logo set`}>
+    <div class="brand-grid">
+      {brand.shots.map((shot) => (
+        <figure class:list={['brand-shot', { 'brand-shot--wide': shot.wide }]} style={`background:${shot.bg}`}>
+          <img src={shot.src} alt={shot.alt} loading="lazy" />
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  {mockups.length > 0 && (
+    <section class="title-section" aria-labelledby="mockHead">
+      <h2 class="title-section__head" id="mockHead">In the Wild</h2>
+      <div class="brand-mockups">
+        {mockups.map((m) => (
+          <figure class="brand-mockup">
+            <img src={m.src} alt={`${brand.name} logo on a ${m.caption.toLowerCase()}`} loading="lazy" />
+            <figcaption>{m.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <StreamRow id="more-brands" title="More Brands & Logos" items={others} />
+</Base>

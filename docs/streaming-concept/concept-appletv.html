@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paramore.Design — Apple TV Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       APPLE TV APP (tvOS) DESIGN LANGUAGE
+       Pure cinema black · Generous 10-foot breathing room · Borderless art
+       Liquid Glass floating pill nav · Real 3D parallax focus sheen
+       ========================================================================= */
+    :root {
+      --bg: #000000;
+      --bg-elevated: #141416;
+      --glass: rgba(32, 32, 36, 0.56);
+      --glass-hover: rgba(54, 54, 60, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --text-2: rgba(255, 255, 255, 0.76);
+      --text-3: rgba(255, 255, 255, 0.48);
+      --accent: #ff6b00;
+      --gutter: clamp(24px, 5.2vw, 80px);
+      --radius-tile: 14px;
+      --radius-lg: 22px;
+      --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+      --ease-spring: cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 4px;
+    }
+
+    /* =========================================================================
+       FLOATING LIQUID-GLASS TOP BAR (tvOS 26 style)
+       ========================================================================= */
+    .tv-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 22px var(--gutter);
+      pointer-events: none;
+      transition: background 320ms ease;
+    }
+
+    .tv-header.scrolled {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .tv-brand {
+      pointer-events: auto;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      justify-self: start;
+    }
+
+    .tv-brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .glass-pill-nav {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .nav-pill:hover { color: #ffffff; }
+
+    .nav-pill.active {
+      background: rgba(255, 255, 255, 0.94);
+      color: #000000;
+    }
+
+    .tv-header-right {
+      pointer-events: auto;
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px 5px 6px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .profile-chip-btn:hover {
+      background: var(--glass-hover);
+      transform: scale(1.02);
+    }
+
+    .profile-chip-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       FULL-BLEED CINEMA HERO (82vh · Seamless fade into pure black)
+       ========================================================================= */
+    .hero {
+      position: relative;
+      height: clamp(540px, 82vh, 820px);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 var(--gutter) 54px;
+      overflow: hidden;
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transform: scale(1.04);
+      opacity: 0.86;
+      transition: opacity 550ms ease, transform 7s ease-out;
+    }
+
+    .hero__img.loaded { transform: scale(1); }
+
+    /* Cinema vignette: melts seamlessly into #000000 at bottom & protects left lockup */
+    .hero__vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.05) 36%, rgba(0, 0, 0, 0.62) 72%, #000000 100%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.38) 42%, rgba(0, 0, 0, 0) 75%);
+    }
+
+    /* Subtle ambient hex shimmer only when Hex Quest is featured */
+    .hero__ambient {
+      position: absolute;
+      right: 6%;
+      top: 18%;
+      width: min(360px, 38vw);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 600ms ease;
+    }
+    .hero__ambient.visible { opacity: 0.32; }
+
+    .hex-glow {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.55);
+      stroke-width: 1;
+      animation: softPulse 6s ease-in-out infinite;
+    }
+    .hex-glow:nth-child(2n) { animation-delay: 1.5s; }
+    .hex-glow:nth-child(3n) { animation-delay: 3s; }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.12; fill: transparent; }
+      50% { opacity: 0.65; fill: rgba(255, 255, 255, 0.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hex-glow, .hero__img { animation: none !important; transition: none !important; }
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+
+    .hero__studio {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.4vw, 68px);
+      font-weight: 800;
+      letter-spacing: -0.032em;
+      line-height: 1.02;
+      margin: 0 0 12px;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero__meta {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.66);
+      margin: 0 0 14px;
+      letter-spacing: -0.005em;
+    }
+
+    .hero__logline {
+      font-size: 16px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0 0 26px;
+      max-width: 48ch;
+      font-weight: 400;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Iconic Apple TV+ crisp white pill + frosted glass pill */
+    .tv-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 200ms var(--ease-spring), background 180ms ease, opacity 180ms ease;
+    }
+
+    .tv-btn:hover { transform: scale(1.035); }
+
+    .tv-btn--white {
+      background: #ffffff;
+      color: #000000;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .tv-btn--glass {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .tv-btn--glass:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .hero__dots {
+      position: absolute;
+      right: var(--gutter);
+      bottom: 58px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: width 240ms var(--ease-spring), background 200ms ease;
+    }
+    .hero-dot.active {
+      width: 24px;
+      background: #ffffff;
+    }
+
+    /* =========================================================================
+       AIRY "WHO'S WATCHING?" STRIP (Zero borders, floating on pure black)
+       ========================================================================= */
+    .who-strip {
+      padding: 10px var(--gutter) 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .who-strip__left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .who-strip__label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-3);
+      letter-spacing: -0.005em;
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      opacity: 0.56;
+      transition: opacity 200ms ease, transform 220ms var(--ease-spring);
+    }
+
+    .avatar-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .avatar-btn[aria-pressed="true"] {
+      opacity: 1;
+    }
+
+    .avatar-orb {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      box-shadow: 0 0 0 2px transparent;
+      transition: box-shadow 220ms ease, transform 220ms var(--ease-spring);
+    }
+
+    .avatar-btn[aria-pressed="true"] .avatar-orb {
+      box-shadow: 0 0 0 2.5px #ffffff, 0 0 22px rgba(255, 255, 255, 0.22);
+      transform: scale(1.06);
+    }
+
+    .avatar-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .who-strip__note {
+      font-size: 13px;
+      color: var(--text-3);
+      margin: 0;
+    }
+
+    /* =========================================================================
+       CINEMA SHELVES (Generous spacing, borderless artwork, 3D tvOS parallax)
+       ========================================================================= */
+    .catalog {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      padding-bottom: 110px;
+    }
+
+    .shelf {
+      position: relative;
+    }
+
+    .shelf__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 var(--gutter);
+      margin-bottom: 16px;
+    }
+
+    .shelf__title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 1.9vw, 24px);
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.96);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shelf__chevron {
+      color: var(--text-3);
+      font-weight: 400;
+      font-size: 19px;
+      transition: transform 200ms ease, color 200ms ease;
+    }
+
+    .shelf:hover .shelf__chevron {
+      transform: translateX(3px);
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .shelf__arrows {
+      display: flex;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+
+    .shelf:hover .shelf__arrows,
+    .shelf:focus-within .shelf__arrows { opacity: 1; }
+
+    .shelf-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transition: background 150ms ease;
+    }
+    .shelf-arrow:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .rail {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-left: var(--gutter);
+      padding: 16px var(--gutter) 22px;
+      margin: -16px 0 -22px;
+      scrollbar-width: none;
+    }
+    .rail::-webkit-scrollbar { display: none; }
+
+    /* =========================================================================
+       BORDERLESS tvOS POSTER TILES (No boxes, no descriptions, pure art + focus)
+       ========================================================================= */
+    .tile {
+      flex: 0 0 clamp(270px, 23.5vw, 356px);
+      scroll-snap-align: start;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .tile--poster {
+      flex: 0 0 clamp(185px, 16vw, 240px);
+    }
+
+    .tile__art {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-tile);
+      overflow: hidden;
+      background: #141417;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      transition: transform 340ms var(--ease-spring), box-shadow 340ms var(--ease-spring);
+      will-change: transform;
+    }
+
+    .tile--poster .tile__art {
+      aspect-ratio: 3 / 4;
+    }
+
+    .tile:hover .tile__art,
+    .tile:focus-visible .tile__art {
+      transform: scale(1.065) translateY(-3px);
+      box-shadow: 0 28px 54px rgba(0, 0, 0, 0.85), 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+    }
+
+    .tile__art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Subtle tvOS specular glass sheen on hover */
+    .tile__sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.24), transparent 58%);
+      transition: opacity 260ms ease;
+    }
+    .tile:hover .tile__sheen { opacity: 1; }
+
+    /* Quiet vignette inside bottom of art so title / coming-soon badge feels cinematic */
+    .tile__art-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 52%, rgba(0, 0, 0, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    /* Studio Slate artwork for "In Development" (Gap) cards — clean cinema aesthetic */
+    .slate-art {
+      width: 100%;
+      height: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(255, 107, 0, 0.16), transparent 55%),
+        linear-gradient(145deg, #1b1b20 0%, #0e0e11 100%);
+    }
+
+    .slate-tag {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .slate-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Ultra-minimal Apple TV caption below art: 1 title + 1 quiet meta word */
+    .tile__caption {
+      padding: 11px 2px 0;
+      transition: transform 300ms var(--ease-spring);
+    }
+
+    .tile:hover .tile__caption {
+      transform: translateY(3px);
+    }
+
+    .tile__name {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.012em;
+      color: rgba(255, 255, 255, 0.94);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile__sub {
+      font-size: 12.5px;
+      color: var(--text-3);
+      margin: 2px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* TOP 5 RANKED ROW (Apple TV+ Top Charts style) */
+    .ranked-tile {
+      flex: 0 0 clamp(275px, 24vw, 340px);
+      scroll-snap-align: start;
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .ranked-tile__num {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.24);
+      text-align: right;
+      transition: color 220ms ease;
+    }
+
+    .ranked-tile:hover .ranked-tile__num { color: #ffffff; }
+
+    /* =========================================================================
+       APPLE TV+ TRANSLUCENT DETAIL MODAL
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 48px);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-sheet {
+      position: relative;
+      width: min(880px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      background: rgba(22, 22, 26, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.85);
+      animation: sheetIn 280ms var(--ease-spring);
+    }
+
+    @keyframes sheetIn {
+      from { opacity: 0; transform: scale(0.95) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 6;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.06); }
+
+    .modal-hero {
+      position: relative;
+      aspect-ratio: 16 / 8.4;
+      background: #0d0d10;
+      overflow: hidden;
+    }
+
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-hero__fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(22, 22, 26, 0.98) 100%);
+    }
+
+    .modal-content {
+      padding: 8px clamp(22px, 4vw, 40px) 38px;
+      margin-top: -46px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 0 0 8px;
+    }
+
+    .modal-meta {
+      font-size: 13.5px;
+      color: var(--text-3);
+      margin: 0 0 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .modal-cols {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 32px;
+    }
+
+    .modal-synopsis {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-2);
+      margin: 0 0 18px;
+    }
+
+    .modal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .modal-chip {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .modal-credits {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+
+    .credit-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin-bottom: 3px;
+    }
+
+    .gap-note-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .gap-note-box h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .gap-note-box ul { margin: 10px 0 0; padding-left: 18px; }
+
+    /* Quiet Search Modal */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+    }
+    .search-overlay.open { display: flex; }
+
+    .search-panel {
+      width: min(680px, 92vw);
+    }
+
+    .search-panel input {
+      width: 100%;
+      padding: 18px 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(34, 34, 40, 0.85);
+      font-size: 20px;
+      font-weight: 500;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .search-results {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .search-hit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .search-hit:hover { background: rgba(255, 255, 255, 0.13); }
+    .search-hit img {
+      width: 68px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Whisper-quiet concept switcher docked bottom-right (doesn't pollute top chrome) */
+    .concept-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(20, 20, 24, 0.72);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11.5px;
+      opacity: 0.42;
+      transition: opacity 200ms ease;
+    }
+    .concept-dock:hover { opacity: 1; }
+    .concept-dock a,
+    .concept-dock button {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .concept-dock a.here { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+    @media (max-width: 820px) {
+      .tv-header { grid-template-columns: auto 1fr; }
+      .glass-pill-nav { display: none; }
+      .modal-cols { grid-template-columns: 1fr; }
+      .search-results { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- FLOATING LIQUID GLASS NAV -->
+  <header class="tv-header" id="tvHeader">
+    <a href="index.html" class="tv-brand">
+      <span class="tv-brand-dot"></span> Paramore.Design
+    </a>
+
+    <nav class="glass-pill-nav" aria-label="Main sections">
+      <button class="nav-pill active" data-nav="top">Home</button>
+      <button class="nav-pill" data-nav="shelves">Projects</button>
+      <button class="nav-pill" data-nav="journal">Journal</button>
+      <a class="nav-pill" href="https://paramore.design/resume" target="_blank" rel="noopener">Résumé</a>
+      <button class="nav-pill" id="openSearchBtn" aria-label="Search">Search</button>
+    </nav>
+
+    <div class="tv-header-right">
+      <button class="profile-chip-btn" id="headerProfileBtn" title="Switch who's watching">
+        <span class="profile-chip-avatar" id="headerAvatar">HP</span>
+        <span id="headerProfileName">Everyone</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- FULL-BLEED CINEMA HERO -->
+  <section class="hero" id="top" aria-label="Featured">
+    <div class="hero__media">
+      <img class="hero__img" id="heroImg" src="" alt="" />
+      <div class="hero__vignette"></div>
+    </div>
+
+    <svg class="hero__ambient" id="heroAmbient" viewBox="0 0 320 220" aria-hidden="true">
+      <polygon class="hex-glow" points="50,15 80,32 80,66 50,83 20,66 20,32" />
+      <polygon class="hex-glow" points="114,15 144,32 144,66 114,83 84,66 84,32" />
+      <polygon class="hex-glow" points="178,15 208,32 208,66 178,83 148,66 148,32" />
+      <polygon class="hex-glow" points="82,70 112,87 112,121 82,138 52,121 52,87" />
+      <polygon class="hex-glow" points="146,70 176,87 176,121 146,138 116,121 116,87" />
+      <polygon class="hex-glow" points="210,70 240,87 240,121 210,138 180,121 180,87" />
+    </svg>
+
+    <div class="hero__content">
+      <div class="hero__studio" id="heroStudio">PARAMORE ORIGINAL</div>
+      <h1 class="hero__title" id="heroTitle"></h1>
+      <p class="hero__meta" id="heroMeta"></p>
+      <p class="hero__logline" id="heroLogline"></p>
+      <div class="hero__actions">
+        <button class="tv-btn tv-btn--white" id="heroPrimary">▶ Preview</button>
+        <a class="tv-btn tv-btn--glass" id="heroSecondary" href="#">More Info</a>
+      </div>
+    </div>
+
+    <div class="hero__dots" id="heroDots" aria-label="Featured slides"></div>
+  </section>
+
+  <!-- AIRY "WHO'S WATCHING?" AVATAR STRIP -->
+  <section class="who-strip" id="whoStrip" aria-label="Who is watching">
+    <div class="who-strip__left">
+      <span class="who-strip__label">Who&rsquo;s watching?</span>
+      <div class="avatar-row" id="avatarRow" role="group" aria-label="Select viewer profile"></div>
+    </div>
+    <p class="who-strip__note" id="whoNote"></p>
+  </section>
+
+  <!-- BORDERLESS CINEMA SHELVES -->
+  <main class="catalog" id="shelves"></main>
+
+  <!-- TRANSLUCENT DETAIL MODAL -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="modal-sheet">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-hero" id="modalHero"></div>
+      <div class="modal-content" id="modalContent"></div>
+    </article>
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search catalog">
+    <div class="search-panel">
+      <input id="searchInput" type="search" placeholder="Search projects, design systems, AI, games..." autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- QUIET BOTTOM-RIGHT PROTOTYPE SWITCHER -->
+  <div class="concept-dock" aria-label="Prototype switcher">
+    <a href="concept-appletv.html" class="here">Apple TV</a>
+    <a href="concept-netflix-tv.html">Netflix TV</a>
+    <button id="toggleGapsBtn">Slates: ON</button>
+    <a href="index.html">Hub</a>
+  </div>
+
+  <script src="catalog-data.js"></script>
+  <script>
+    (() => {
+      const DATA = window.PARAMORE_CATALOG;
+      const byId = Object.fromEntries(DATA.items.map(i => [i.id, i]));
+
+      const state = {
+        profileId: "all",
+        slideIdx: 0,
+        showGaps: true
+      };
+
+      const heroMap = {
+        all: ["mutual", "hex-quest", "the-tree-service"],
+        employer: ["mutual-design-system", "mutual", "gap-ai-finish-carpentry"],
+        client: ["the-tree-service", "paramore-real-estate", "gap-realestate-pipeline"],
+        fun: ["hex-quest", "spnkr", "checkin"]
+      };
+
+      const top5Map = {
+        all: ["mutual", "hex-quest", "mutual-design-system", "the-tree-service", "spnkr"],
+        employer: ["mutual", "mutual-design-system", "gap-ai-finish-carpentry", "gap-ark-dating", "tava"],
+        client: ["the-tree-service", "paramore-real-estate", "gap-realestate-pipeline", "gap-golfsheds", "gap-utah-valley-bride"],
+        fun: ["hex-quest", "checkin", "spnkr", "game-ui-kits", "kill-the-fish"]
+      };
+
+      const journalIds = ["journal-tain", "journal-fable", "keeper", "kill-the-fish", "screenshot-maker", "gap-motion-micro-lab"];
+
+      const el = {
+        header: document.getElementById("tvHeader"),
+        headerAvatar: document.getElementById("headerAvatar"),
+        headerProfileName: document.getElementById("headerProfileName"),
+        headerProfileBtn: document.getElementById("headerProfileBtn"),
+        heroImg: document.getElementById("heroImg"),
+        heroAmbient: document.getElementById("heroAmbient"),
+        heroStudio: document.getElementById("heroStudio"),
+        heroTitle: document.getElementById("heroTitle"),
+        heroMeta: document.getElementById("heroMeta"),
+        heroLogline: document.getElementById("heroLogline"),
+        heroPrimary: document.getElementById("heroPrimary"),
+        heroSecondary: document.getElementById("heroSecondary"),
+        heroDots: document.getElementById("heroDots"),
+        avatarRow: document.getElementById("avatarRow"),
+        whoNote: document.getElementById("whoNote"),
+        shelves: document.getElementById("shelves"),
+        modalOverlay: document.getElementById("modalOverlay"),
+        modalHero: document.getElementById("modalHero"),
+        modalContent: document.getElementById("modalContent"),
+        modalClose: document.getElementById("modalClose"),
+        searchOverlay: document.getElementById("searchOverlay"),
+        searchInput: document.getElementById("searchInput"),
+        searchResults: document.getElementById("searchResults"),
+        openSearchBtn: document.getElementById("openSearchBtn"),
+        toggleGapsBtn: document.getElementById("toggleGapsBtn")
+      };
+
+      function getProfile() {
+        return DATA.profiles.find(p => p.id === state.profileId) || DATA.profiles[0];
+      }
+
+      function renderHero() {
+        const prof = getProfile();
+        const slides = heroMap[state.profileId].filter(id => byId[id] && (state.showGaps || !byId[id].isGap));
+        const safe = slides.length ? slides : ["mutual"];
+        const item = byId[safe[state.slideIdx % safe.length]];
+
+        el.headerAvatar.textContent = prof.avatar;
+        el.headerAvatar.style.background = prof.avatarColor;
+        el.headerProfileName.textContent = prof.shortLabel;
+
+        el.heroStudio.textContent = item.isGap ? "IN DEVELOPMENT · CONCEPT SLATE" : prof.badgeText.toUpperCase();
+        el.heroTitle.textContent = item.title;
+        el.heroMeta.textContent = `${item.year}  ·  ${item.runtime}  ·  ${item.chips.slice(0, 2).join(" · ")}`;
+        el.heroLogline.textContent = item.tagline;
+
+        el.heroImg.classList.remove("loaded");
+        if (item.image) {
+          el.heroImg.src = item.image;
+          el.heroImg.alt = item.title;
+          el.heroImg.style.opacity = "0.86";
+          requestAnimationFrame(() => el.heroImg.classList.add("loaded"));
+        } else {
+          el.heroImg.style.opacity = "0";
+        }
+
+        el.heroAmbient.classList.toggle("visible", item.id === "hex-quest");
+
+        el.heroPrimary.textContent = "▶ Preview";
+        el.heroPrimary.onclick = () => openModal(item.id);
+
+        el.heroSecondary.textContent = prof.ctaSecondary.label;
+        if (prof.ctaSecondary.href) {
+          el.heroSecondary.href = prof.ctaSecondary.href;
+          el.heroSecondary.target = prof.ctaSecondary.href.startsWith("http") ? "_blank" : "_self";
+          el.heroSecondary.onclick = null;
+        } else {
+          el.heroSecondary.href = "#journal";
+          el.heroSecondary.target = "_self";
+        }
+
+        el.heroDots.innerHTML = safe.map((id, idx) => `
+          <button class="hero-dot ${idx === (state.slideIdx % safe.length) ? 'active' : ''}" data-s="${idx}" aria-label="Show ${byId[id].title}"></button>
+        `).join("");
+
+        el.heroDots.querySelectorAll(".hero-dot").forEach(d => {
+          d.addEventListener("click", () => {
+            state.slideIdx = Number(d.dataset.s);
+            renderHero();
+          });
+        });
+      }
+
+      function renderProfiles() {
+        const prof = getProfile();
+        el.whoNote.textContent = prof.subtitle;
+        el.avatarRow.innerHTML = DATA.profiles.map(p => `
+          <button class="avatar-btn" data-p="${p.id}" aria-pressed="${p.id === state.profileId}">
+            <span class="avatar-orb" style="background: linear-gradient(145deg, ${p.avatarColor}, #111116);">${p.avatar}</span>
+            <span class="avatar-name">${p.shortLabel}</span>
+          </button>
+        `).join("");
+
+        el.avatarRow.querySelectorAll(".avatar-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.profileId = btn.dataset.p;
+            state.slideIdx = 0;
+            renderAll();
+          });
+        });
+      }
+
+      function tileArtHTML(item) {
+        if (item.image) {
+          return `
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            <div class="tile__art-grad"></div>
+            <div class="tile__sheen"></div>
+          `;
+        }
+        return `
+          <div class="slate-art">
+            <span class="slate-tag">In Development</span>
+            <span class="slate-title">${item.title}</span>
+          </div>
+          <div class="tile__sheen"></div>
+        `;
+      }
+
+      function renderShelves() {
+        const prof = getProfile();
+        const top5 = (top5Map[state.profileId] || top5Map.all)
+          .map(id => byId[id])
+          .filter(Boolean)
+          .filter(i => state.showGaps || !i.isGap);
+
+        const baseShelves = (DATA.shelvesByProfile[state.profileId] || DATA.shelvesByProfile.all)
+          .filter(s => s.id !== "maker-journal");
+
+        const journalItems = journalIds
+          .map(id => byId[id])
+          .filter(Boolean)
+          .filter(i => state.showGaps || !i.isGap);
+
+        let html = `
+          <section class="shelf" aria-label="Top Picks">
+            <div class="shelf__head">
+              <h2 class="shelf__title">Top Picks for ${prof.shortLabel} <span class="shelf__chevron">›</span></h2>
+              <div class="shelf__arrows">
+                <button class="shelf-arrow" data-track="rail-top5" data-dir="-1" aria-label="Scroll left">‹</button>
+                <button class="shelf-arrow" data-track="rail-top5" data-dir="1" aria-label="Scroll right">›</button>
+              </div>
+            </div>
+            <div class="rail" id="rail-top5">
+              ${top5.map((item, idx) => `
+                <button class="ranked-tile" data-open="${item.id}">
+                  <span class="ranked-tile__num" aria-hidden="true">${idx + 1}</span>
+                  <div>
+                    <div class="tile__art">${tileArtHTML(item)}</div>
+                    <div class="tile__caption">
+                      <p class="tile__name">${item.title}</p>
+                      <p class="tile__sub">${item.runtime}</p>
+                    </div>
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+
+        html += baseShelves.map(shelf => {
+          const items = shelf.itemIds
+            .map(id => byId[id])
+            .filter(Boolean)
+            .filter(i => state.showGaps || !i.isGap);
+          if (!items.length) return "";
+          return `
+            <section class="shelf" aria-label="${shelf.title}">
+              <div class="shelf__head">
+                <h2 class="shelf__title">${shelf.title} <span class="shelf__chevron">›</span></h2>
+                <div class="shelf__arrows">
+                  <button class="shelf-arrow" data-track="rail-${shelf.id}" data-dir="-1" aria-label="Scroll left">‹</button>
+                  <button class="shelf-arrow" data-track="rail-${shelf.id}" data-dir="1" aria-label="Scroll right">›</button>
+                </div>
+              </div>
+              <div class="rail" id="rail-${shelf.id}">
+                ${items.map(item => `
+                  <button class="tile" data-open="${item.id}">
+                    <div class="tile__art">${tileArtHTML(item)}</div>
+                    <div class="tile__caption">
+                      <p class="tile__name">${item.title}</p>
+                      <p class="tile__sub">${item.eyebrow}</p>
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        html += `
+          <section class="shelf" id="journal" aria-label="Maker Journal">
+            <div class="shelf__head">
+              <h2 class="shelf__title">Maker Journal &amp; Lab <span class="shelf__chevron">›</span></h2>
+              <div class="shelf__arrows">
+                <button class="shelf-arrow" data-track="rail-journal" data-dir="-1" aria-label="Scroll left">‹</button>
+                <button class="shelf-arrow" data-track="rail-journal" data-dir="1" aria-label="Scroll right">›</button>
+              </div>
+            </div>
+            <div class="rail" id="rail-journal">
+              ${journalItems.map(item => `
+                <button class="tile tile--poster" data-open="${item.id}">
+                  <div class="tile__art">${tileArtHTML(item)}</div>
+                  <div class="tile__caption">
+                    <p class="tile__name">${item.title}</p>
+                    <p class="tile__sub">${item.runtime}</p>
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+
+        el.shelves.innerHTML = html;
+
+        // Bind modal opens + tvOS specular sheen tracking
+        el.shelves.querySelectorAll("[data-open]").forEach(node => {
+          node.addEventListener("click", () => openModal(node.dataset.open));
+          const art = node.querySelector(".tile__art");
+          if (art) {
+            node.addEventListener("mousemove", (e) => {
+              const r = art.getBoundingClientRect();
+              const px = ((e.clientX - r.left) / r.width) * 100;
+              const py = ((e.clientY - r.top) / r.height) * 100;
+              const rx = ((py - 50) / 50) * -4.5;
+              const ry = ((px - 50) / 50) * 4.5;
+              art.style.setProperty("--mx", px + "%");
+              art.style.setProperty("--my", py + "%");
+              art.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.065) translateY(-3px)`;
+            });
+            node.addEventListener("mouseleave", () => {
+              art.style.transform = "";
+            });
+          }
+        });
+
+        el.shelves.querySelectorAll(".shelf-arrow").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const rail = document.getElementById(btn.dataset.track);
+            if (!rail) return;
+            rail.scrollBy({ left: Number(btn.dataset.dir) * Math.min(rail.clientWidth * 0.78, 760), behavior: "smooth" });
+          });
+        });
+      }
+
+      function openModal(id) {
+        const item = byId[id];
+        if (!item) return;
+
+        el.modalHero.innerHTML = `
+          ${item.image
+            ? `<img src="${item.image}" alt="${item.title}" />`
+            : `<div class="slate-art" style="padding:40px;"><span class="slate-tag">Proposed New Piece</span><span class="slate-title" style="font-size:36px;">${item.title}</span></div>`}
+          <div class="modal-hero__fade"></div>
+        `;
+
+        el.modalContent.innerHTML = `
+          <h2 id="modalTitle" class="modal-title">${item.title}</h2>
+          <p class="modal-meta">${item.eyebrow}  ·  ${item.year}  ·  ${item.runtime}</p>
+
+          <div class="modal-actions">
+            ${item.url
+              ? `<a class="tv-btn tv-btn--white" href="${item.url}" target="_blank" rel="noopener">Read Full Story →</a>`
+              : `<a class="tv-btn tv-btn--white" href="mailto:${DATA.brand.email}?subject=${encodeURIComponent('Building: ' + item.title)}">Discuss This Piece</a>`}
+            <a class="tv-btn tv-btn--glass" href="mailto:${DATA.brand.email}?subject=${encodeURIComponent('About: ' + item.title)}">Get in Touch</a>
+          </div>
+
+          <div class="modal-cols">
+            <div>
+              <p class="modal-synopsis">${item.synopsis}</p>
+              <div class="modal-chips">
+                ${item.chips.map(c => `<span class="modal-chip">${c}</span>`).join("")}
+              </div>
+            </div>
+            <div class="modal-credits">
+              <div><span class="credit-label">Role</span>${item.role}</div>
+              <div><span class="credit-label">Impact</span>${item.impact}</div>
+            </div>
+          </div>
+
+          ${item.isGap ? `
+            <div class="gap-note-box">
+              <h4>Why Add This to Your Catalog</h4>
+              <p style="margin:0;">${item.gapReason}</p>
+              <ul>${item.gapOutline.map(l => `<li>${l}</li>`).join("")}</ul>
+            </div>
+          ` : ""}
+        `;
+
+        el.modalOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        el.modalClose.focus();
+      }
+
+      function closeModal() {
+        el.modalOverlay.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function renderSearch(q) {
+        const term = q.trim().toLowerCase();
+        const list = DATA.items.filter(i => {
+          if (!state.showGaps && i.isGap) return false;
+          if (!term) return !i.isGap;
+          return `${i.title} ${i.eyebrow} ${i.tagline} ${i.chips.join(" ")}`.toLowerCase().includes(term);
+        }).slice(0, 8);
+
+        el.searchResults.innerHTML = list.map(i => `
+          <button class="search-hit" data-hit="${i.id}">
+            ${i.image ? `<img src="${i.image}" alt="" />` : `<div style="width:68px;height:44px;border-radius:7px;background:#222;display:grid;place-items:center;font-size:10px;color:#aaa;">SLATE</div>`}
+            <div>
+              <div style="font-size:14px;font-weight:600;color:#fff;">${i.title}</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.52);">${i.eyebrow}</div>
+            </div>
+          </button>
+        `).join("");
+
+        el.searchResults.querySelectorAll("[data-hit]").forEach(b => {
+          b.addEventListener("click", () => {
+            el.searchOverlay.classList.remove("open");
+            openModal(b.dataset.hit);
+          });
+        });
+      }
+
+      function renderAll() {
+        renderHero();
+        renderProfiles();
+        renderShelves();
+      }
+
+      // Scroll state for floating nav
+      window.addEventListener("scroll", () => {
+        el.header.classList.toggle("scrolled", window.scrollY > 40);
+      }, { passive: true });
+
+      // Nav pills
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-nav]").forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(btn.dataset.nav);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      el.headerProfileBtn.addEventListener("click", () => {
+        document.getElementById("whoStrip").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      el.openSearchBtn.addEventListener("click", () => {
+        el.searchOverlay.classList.add("open");
+        el.searchInput.value = "";
+        renderSearch("");
+        el.searchInput.focus();
+      });
+
+      el.searchInput.addEventListener("input", (e) => renderSearch(e.target.value));
+      el.searchOverlay.addEventListener("click", (e) => {
+        if (e.target === el.searchOverlay) el.searchOverlay.classList.remove("open");
+      });
+
+      el.modalClose.addEventListener("click", closeModal);
+      el.modalOverlay.addEventListener("click", (e) => {
+        if (e.target === el.modalOverlay) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal();
+          el.searchOverlay.classList.remove("open");
+        }
+      });
+
+      el.toggleGapsBtn.addEventListener("click", () => {
+        state.showGaps = !state.showGaps;
+        el.toggleGapsBtn.textContent = `Slates: ${state.showGaps ? "ON" : "OFF"}`;
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -3,9 +3,11 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "dev:streaming": "PUBLIC_SITE_THEME=streaming astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "copy:apply": "node scripts/apply-copy.mjs projects/spnkr-copy.md src/pages/projects/spnkr.astro"
+    "copy:apply": "node scripts/apply-copy.mjs projects/spnkr-copy.md src/pages/projects/spnkr.astro",
+    "build:streaming": "PUBLIC_SITE_THEME=streaming astro build"
   },
   "dependencies": {
     "astro": "^7.2.3"

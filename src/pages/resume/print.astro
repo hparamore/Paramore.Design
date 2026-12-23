@@ -1,0 +1,132 @@
+---
+/**
+ * The printable résumé: the page public/assets/Hunter-Paramore-Resume.pdf is
+ * made from (run `node scripts/build-resume-pdf.mjs` after `npm run build`).
+ *
+ * Hunter (2026-12-23): tasteful but "boring". Nice type and spacing, very
+ * accessible, easy for AI and applicant-tracking readers to parse. So: one
+ * column, black on white, real headings and lists in reading order, dates as
+ * plain text, no tables, icons, columns or text in images. Orange appears only
+ * as a thin rule (it fails contrast as text on white). No Base layout: this is a
+ * document, not a site page. Unlisted and noindex.
+ */
+import { resume as r } from '../../lib/resume';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{r.name} – Résumé</title>
+  <meta name="author" content={r.name} />
+  <meta name="description" content={`${r.name}, ${r.headline}. Résumé, ${r.updated}.`} />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: Letter; margin: 0.6in 0.7in 0.6in; }
+    :root { --ink: #111; --ink-2: #3a3a3a; --rule: #d6d6d6; --accent: #FF6B00; }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      margin: 0 auto;
+      max-width: 7.1in;
+      padding: 0.6in 0;
+      font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #fff;
+    }
+    @media print { body { padding: 0; max-width: none; } }
+    a { color: inherit; text-decoration: none; }
+    header { padding-bottom: 12pt; border-bottom: 2pt solid var(--accent); margin-bottom: 14pt; }
+    h1 { margin: 0; font-size: 24pt; line-height: 1.1; font-weight: 700; }
+    .headline { margin: 4pt 0 6pt; font-size: 10.5pt; font-weight: 600; }
+    .contact { margin: 0; font-size: 9pt; color: var(--ink-2); }
+    .contact span + span::before { content: " · "; }
+    .summary { margin: 0 0 4pt; }
+    h2 {
+      margin: 16pt 0 8pt;
+      padding-bottom: 3pt;
+      border-bottom: 0.75pt solid var(--rule);
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      break-after: avoid;
+    }
+    .job { margin-bottom: 10pt; }
+    .job + .job { margin-top: 12pt; }
+    h3 { margin: 0; font-size: 11pt; font-weight: 700; break-after: avoid; }
+    h3 .dates { font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+    .role { margin: 1pt 0 5pt; font-size: 9.5pt; font-weight: 500; color: var(--ink-2); }
+    ul { margin: 0; padding-left: 13pt; }
+    li { margin-bottom: 4pt; }
+    li strong, .made strong { font-weight: 600; }
+    .made p { margin: 0 0 6pt; }
+    dl { margin: 0; }
+    dl div { margin-bottom: 5pt; }
+    dt { display: inline; font-weight: 700; }
+    dt::after { content: ": "; }
+    dd { display: inline; margin: 0; }
+    p { orphans: 3; widows: 3; }
+    li, .job h3, dl div { break-inside: avoid; }
+    footer { margin-top: 16pt; padding-top: 6pt; border-top: 0.75pt solid var(--rule); font-size: 8.5pt; color: var(--ink-2); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{r.name}</h1>
+    <p class="headline">{r.headline}</p>
+    <p class="contact">
+      <span>{r.location}</span>
+      <span><a href={r.phone.href}>{r.phone.label}</a></span>
+      <span><a href={`mailto:${r.email}`}>{r.email}</a></span>
+      {r.links.map((l) => <span><a href={l.href}>{l.label}</a></span>)}
+    </p>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-summary">
+      <h2 id="h-summary">Summary</h2>
+      <p class="summary">{r.summary}</p>
+    </section>
+
+    <section aria-labelledby="h-exp">
+      <h2 id="h-exp">Experience</h2>
+      {r.experience.map((job) => (
+        <article class="job">
+          <h3>{job.org} <span class="dates">· {job.dates}</span></h3>
+          <p class="role">{job.title}</p>
+          <ul>
+            {job.bullets.map((b) => <li>{b.lead && <strong>{b.lead} </strong>}{b.text}</li>)}
+          </ul>
+        </article>
+      ))}
+    </section>
+
+    <section aria-labelledby="h-made" class="made">
+      <h2 id="h-made">Things I Made Because I Wanted To</h2>
+      {r.madeForFun.map((p) => <p><strong>{p.name}.</strong> {p.text}</p>)}
+    </section>
+
+    <section aria-labelledby="h-skills">
+      <h2 id="h-skills">Skills</h2>
+      <dl>
+        {r.skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
+      </dl>
+    </section>
+
+    <section aria-labelledby="h-edu">
+      <h2 id="h-edu">Education &amp; Teaching</h2>
+      <p>{r.education}</p>
+    </section>
+  </main>
+
+  <footer>
+    {r.name} · paramore.design · Updated {r.updated}
+  </footer>
+</body>
+</html>

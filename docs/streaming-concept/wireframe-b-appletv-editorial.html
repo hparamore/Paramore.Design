@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe B — Editorial Rail &amp; Channels · Paramore.Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08080a;
+      --rail-bg: #0d0d10;
+      --surface: #131318;
+      --surface-elevated: #1b1b22;
+      --text: #ffffff;
+      --text-2: #e4e4ea;
+      --text-3: #9696a3;
+      --border: #262630;
+      --border-strong: #3f3f4e;
+      --accent: #ff6b00;
+      --accent-soft: rgba(255, 107, 0, 0.14);
+      --gap-border: rgba(255, 107, 0, 0.55);
+      --gap-bg: #130e0b;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --rail-w: 256px;
+      --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+      --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.blueprint {
+      --bg: #f4f4f1;
+      --rail-bg: #ecece6;
+      --surface: #ffffff;
+      --surface-elevated: #e8e8e1;
+      --text: #151515;
+      --text-2: #383838;
+      --text-3: #64645d;
+      --border: #c8c8be;
+      --border-strong: #7d7d73;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+      --gap-border: #1d4ed8;
+      --gap-bg: #eef3ff;
+    }
+
+    body.blueprint img {
+      filter: grayscale(100%) opacity(0.35);
+    }
+
+    body.blueprint .wire-note { display: inline-flex; }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .wire-note {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      border-radius: 4px;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+    }
+
+    /* =========================================================================
+       APP SHELL (LEFT RAIL + MAIN STAGE)
+       ========================================================================= */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--rail-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* LEFT RAIL */
+    .rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--rail-bg);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 27px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .logo__dot { color: var(--accent); }
+
+    .rail-sub {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin: 4px 0 0;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px 9px 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .search-box input::placeholder { color: var(--text-3); }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--text-3);
+      pointer-events: none;
+    }
+
+    .rail-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin: 0 0 8px 4px;
+    }
+
+    .rail-profiles {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rail-profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .rail-profile-btn:hover {
+      background: var(--surface);
+    }
+
+    .rail-profile-btn[aria-pressed="true"] {
+      background: var(--surface-elevated);
+      border-color: var(--accent);
+    }
+
+    .mini-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .rail-profile-name {
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+    .rail-profile-hint {
+      font-size: 11px;
+      color: var(--text-3);
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .rail-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-2);
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .rail-link:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .rail-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* =========================================================================
+       MAIN STAGE
+       ========================================================================= */
+    .stage {
+      padding: 24px clamp(20px, 3.5vw, 48px) 72px;
+      min-width: 0;
+    }
+
+    /* SPLIT EDITORIAL HERO */
+    .editorial-hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 24px;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--surface) 0%, #0d0d11 100%);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      align-items: center;
+    }
+
+    body.blueprint .editorial-hero {
+      background: var(--surface);
+    }
+
+    .hero-copy__kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero-copy__title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 4.6vw, 64px);
+      line-height: 0.95;
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-copy__desc {
+      font-size: 15px;
+      color: var(--text-2);
+      margin: 0 0 16px;
+      max-width: 48ch;
+    }
+
+    .hero-copy__stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-tile {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+    .stat-tile strong {
+      display: block;
+      font-size: 12px;
+      color: var(--text-3);
+      font-weight: 500;
+    }
+    .stat-tile span {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #0a0a0d;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 500ms var(--ease);
+    }
+    .hero-visual:hover img { transform: scale(1.03); }
+
+    .hero-visual__caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(8, 8, 10, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn--primary { background: var(--accent); color: #ffffff; }
+    .btn--secondary { background: var(--surface-elevated); border-color: var(--border-strong); color: var(--text); }
+
+    /* DISNEY+-STYLE 4 PILLAR CHANNEL TILES */
+    .pillars {
+      margin-bottom: 34px;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pillar-tile {
+      position: relative;
+      padding: 16px 16px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
+      border: 1.5px solid var(--border);
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 180ms var(--ease), border-color 180ms ease;
+    }
+
+    .pillar-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .pillar-tile[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .pillar-tile__bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .pillar-tile__title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      margin: 2px 0 4px;
+      line-height: 1.05;
+    }
+
+    .pillar-tile__sub {
+      font-size: 12px;
+      color: var(--text-3);
+      margin: 0;
+    }
+
+    /* =========================================================================
+       MIXED-FORMAT SHELVES
+       ========================================================================= */
+    .section-block {
+      margin-bottom: 38px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin: 0 0 4px;
+    }
+
+    .section-head p {
+      font-size: 13px;
+      color: var(--text-3);
+      margin: 0;
+    }
+
+    .arrow-group {
+      display: flex;
+      gap: 6px;
+    }
+    .arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .arrow-btn:hover { border-color: var(--accent); }
+
+    .row-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+    }
+    .row-track::-webkit-scrollbar { display: none; }
+
+    /* TOP 5 RANKED CARDS (with large editorial numerals) */
+    .ranked-card {
+      position: relative;
+      flex: 0 0 264px;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 0 0 38px;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .ranked-num {
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      font-family: var(--font-display);
+      font-size: 112px;
+      line-height: 0.78;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--border-strong);
+      pointer-events: none;
+      transition: -webkit-text-stroke-color 180ms ease;
+    }
+
+    .ranked-card:hover .ranked-num {
+      -webkit-text-stroke-color: var(--accent);
+    }
+
+    .ranked-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 200ms var(--ease), border-color 180ms ease;
+    }
+
+    .ranked-card:hover .ranked-inner {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .ranked-inner__img {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-elevated);
+      overflow: hidden;
+    }
+    .ranked-inner__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ranked-inner__body {
+      padding: 11px 12px 13px;
+    }
+    .ranked-inner__title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+    .ranked-inner__meta {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin: 0;
+    }
+
+    /* WIDE 16:9 CARDS */
+    .wide-card {
+      flex: 0 0 310px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 200ms var(--ease), border-color 180ms ease;
+    }
+    .wide-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+    .wide-card--gap {
+      background: var(--gap-bg);
+      border: 1.5px dashed var(--gap-border);
+    }
+
+    .wide-card__media {
+      position: relative;
+      aspect-ratio: 16 / 9.5;
+      background: var(--surface-elevated);
+      overflow: hidden;
+    }
+    .wide-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .wide-card__body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    /* PORTRAIT 4:5 JOURNAL CARDS (matches paramore.design/blog cover ratio!) */
+    .journal-card {
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 200ms var(--ease), border-color 180ms ease;
+    }
+    .journal-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .journal-card--gap {
+      background: var(--gap-bg);
+      border: 1.5px dashed var(--gap-border);
+    }
+    .journal-card__media {
+      position: relative;
+      aspect-ratio: 4 / 4.6;
+      background: var(--surface-elevated);
+      overflow: hidden;
+    }
+    .journal-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .journal-card__body {
+      padding: 11px 12px 13px;
+    }
+
+    .tag-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: rgba(8, 8, 10, 0.82);
+      color: #ffffff;
+    }
+    .tag-badge--gap { background: var(--accent); }
+
+    .gap-fill {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      background: radial-gradient(circle at 20% 20%, rgba(255, 107, 0, 0.16), transparent 65%);
+    }
+    .gap-fill strong {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .gap-fill span {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
+
+    .card-title { font-size: 15.5px; font-weight: 700; margin: 0; line-height: 1.25; }
+    .card-eyebrow { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-3); }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-3);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .mini-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .mini-chip {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    /* =========================================================================
+       SLIDE-OVER DETAIL DRAWER (RIGHT SHEET)
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(560px, 100%);
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      animation: drawerIn 240ms var(--ease);
+    }
+
+    @keyframes drawerIn {
+      from { transform: translateX(36px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .drawer__top {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer__close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .drawer__close:hover { border-color: var(--accent); }
+
+    .drawer__media {
+      aspect-ratio: 16 / 9.5;
+      background: #0b0b0e;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .drawer__body {
+      padding: 20px 22px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer__title {
+      font-family: var(--font-display);
+      font-size: 38px;
+      line-height: 0.96;
+      margin: 0;
+    }
+
+    .drawer__meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .meta-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .meta-box span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      margin-bottom: 2px;
+    }
+
+    .gap-callout {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--gap-bg);
+      border: 1.5px dashed var(--gap-border);
+      font-size: 13px;
+    }
+    .gap-callout h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .gap-callout ul { margin: 8px 0 0; padding-left: 18px; color: var(--text-2); }
+
+    /* Mobile collapse of left rail */
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .rail-profiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .editorial-hero { grid-template-columns: 1fr; }
+      .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .pillar-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- PERSISTENT LEFT EDITORIAL RAIL -->
+    <aside class="rail" aria-label="Catalog navigation and audience lens">
+      <div>
+        <a href="index.html" class="logo">PARAMORE<span class="logo__dot">.</span>DESIGN</a>
+        <p class="rail-sub">Wireframe B · Editorial Rail</p>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search projects, AI, Figma..." aria-label="Search catalog" />
+      </div>
+
+      <div>
+        <span class="wire-note">Persistent Profile Dock</span>
+        <p class="rail-section-label">Who&rsquo;s Watching?</p>
+        <div class="rail-profiles" id="railProfiles" role="group" aria-label="Audience profiles"></div>
+      </div>
+
+      <nav aria-label="Quick links">
+        <p class="rail-section-label">Shortcuts</p>
+        <div class="rail-nav">
+          <a href="#top5" class="rail-link"><span>Top 5 Proof</span><span>↗</span></a>
+          <a href="#shelvesContainer" class="rail-link"><span>All Shelves</span><span>↗</span></a>
+          <a href="#journalRow" class="rail-link"><span>Maker Journal</span><span>↗</span></a>
+          <a href="https://paramore.design/resume" target="_blank" rel="noopener" class="rail-link"><span>Résumé (PDF)</span><span>↗</span></a>
+          <a href="mailto:hparamore@gmail.com" class="rail-link"><span>Email Hunter</span><span>↗</span></a>
+        </div>
+      </nav>
+
+      <div class="rail-footer">
+        <button id="toggleGaps" class="toggle-btn" aria-pressed="true">
+          <span>Gap Ideas</span>
+          <span style="color: var(--accent);">ON</span>
+        </button>
+        <button id="toggleBlueprint" class="toggle-btn" aria-pressed="false">
+          <span>Wireframe Mode</span>
+          <span>OFF</span>
+        </button>
+        <a href="index.html" class="rail-link" style="justify-content:center; border:1px solid var(--border);">← Compare Wireframes</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT STAGE -->
+    <main class="stage">
+      <!-- SPLIT EDITORIAL HERO -->
+      <section class="editorial-hero" id="heroStage" aria-label="Featured spotlight"></section>
+
+      <!-- DISNEY+-STYLE 4 CRAFT PILLAR TILES -->
+      <section class="pillars" aria-label="Explore by craft pillar">
+        <span class="wire-note">Disney+-Style Channel Tiles · Jump straight to a capability pillar</span>
+        <div class="pillar-grid" id="pillarGrid"></div>
+      </section>
+
+      <!-- SEARCH / PILLAR FILTER RESULTS (WHEN ACTIVE) -->
+      <section class="section-block" id="filteredSection" style="display:none;"></section>
+
+      <!-- TOP 5 RANKED PROOF ROW -->
+      <section class="section-block" id="top5">
+        <span class="wire-note">Mixed Card Rhythm · Numbered "Top 5" proof row for fast recruiter scanning</span>
+        <div class="section-head">
+          <div>
+            <h2 id="top5Heading">Top 5 Starting Points</h2>
+            <p id="top5Sub">Ranked for your active lens — click any title to open the slide-over brief</p>
+          </div>
+          <div class="arrow-group">
+            <button class="arrow-btn" data-scroll-target="top5Track" data-dir="-1" aria-label="Scroll left">‹</button>
+            <button class="arrow-btn" data-scroll-target="top5Track" data-dir="1" aria-label="Scroll right">›</button>
+          </div>
+        </div>
+        <div class="row-track" id="top5Track"></div>
+      </section>
+
+      <!-- DYNAMIC 16:9 SHELVES -->
+      <div id="shelvesContainer"></div>
+
+      <!-- DISTINCT 4:5 VERTICAL MAKER JOURNAL ROW -->
+      <section class="section-block" id="journalRow">
+        <span class="wire-note">Vertical 4:5 Poster Row · Distinguishes ongoing Journal &amp; Lab Notes from case studies</span>
+        <div class="section-head">
+          <div>
+            <h2>Maker Journal &amp; Quick Builds</h2>
+            <p>Essays, mini-apps, and craft experiments — built to grow like a living log</p>
+          </div>
+          <div class="arrow-group">
+            <button class="arrow-btn" data-scroll-target="journalTrack" data-dir="-1" aria-label="Scroll left">‹</button>
+            <button class="arrow-btn" data-scroll-target="journalTrack" data-dir="1" aria-label="Scroll right">›</button>
+          </div>
+        </div>
+        <div class="row-track" id="journalTrack"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- RIGHT SLIDE-OVER DETAIL DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <aside class="drawer">
+      <div class="drawer__top">
+        <span id="drawerEyebrow" style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent);"></span>
+        <button id="drawerClose" class="drawer__close" aria-label="Close detail drawer">×</button>
+      </div>
+      <div class="drawer__media" id="drawerMedia"></div>
+      <div class="drawer__body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <script src="catalog-data.js"></script>
+  <script>
+    (() => {
+      const DATA = window.PARAMORE_CATALOG;
+      const byId = Object.fromEntries(DATA.items.map(i => [i.id, i]));
+
+      const state = {
+        profileId: "all",
+        pillarId: null,
+        query: "",
+        showGaps: true,
+        blueprint: false
+      };
+
+      const top5ByProfile = {
+        all: ["mutual", "mutual-design-system", "the-tree-service", "hex-quest", "spnkr"],
+        employer: ["mutual", "mutual-design-system", "gap-ai-finish-carpentry", "gap-ark-dating", "tava"],
+        client: ["the-tree-service", "gap-realestate-pipeline", "gap-golfsheds", "gap-utah-valley-bride", "paramore-real-estate"],
+        fun: ["hex-quest", "spnkr", "checkin", "kill-the-fish", "game-ui-kits"]
+      };
+
+      const journalIds = ["journal-tain", "journal-fable", "gap-motion-micro-lab", "keeper", "kill-the-fish", "screenshot-maker"];
+
+      const el = {
+        railProfiles: document.getElementById("railProfiles"),
+        heroStage: document.getElementById("heroStage"),
+        pillarGrid: document.getElementById("pillarGrid"),
+        filteredSection: document.getElementById("filteredSection"),
+        top5Track: document.getElementById("top5Track"),
+        top5Heading: document.getElementById("top5Heading"),
+        shelvesContainer: document.getElementById("shelvesContainer"),
+        journalTrack: document.getElementById("journalTrack"),
+        searchInput: document.getElementById("searchInput"),
+        toggleGaps: document.getElementById("toggleGaps"),
+        toggleBlueprint: document.getElementById("toggleBlueprint"),
+        drawerBackdrop: document.getElementById("drawerBackdrop"),
+        drawerEyebrow: document.getElementById("drawerEyebrow"),
+        drawerMedia: document.getElementById("drawerMedia"),
+        drawerBody: document.getElementById("drawerBody"),
+        drawerClose: document.getElementById("drawerClose")
+      };
+
+      function activeProfile() {
+        return DATA.profiles.find(p => p.id === state.profileId) || DATA.profiles[0];
+      }
+
+      function renderRailProfiles() {
+        el.railProfiles.innerHTML = DATA.profiles.map(p => `
+          <button class="rail-profile-btn" data-profile="${p.id}" aria-pressed="${p.id === state.profileId}">
+            <span class="mini-avatar" style="background:${p.avatarColor};">${p.avatar}</span>
+            <span>
+              <span class="rail-profile-name">${p.shortLabel}</span>
+              <span class="rail-profile-hint">${p.id === 'all' ? 'Full catalog' : p.id === 'employer' ? 'Staff / Director' : p.id === 'client' ? 'AI & Custom Ops' : 'Games & Journal'}</span>
+            </span>
+          </button>
+        `).join("");
+
+        el.railProfiles.querySelectorAll(".rail-profile-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.profileId = btn.dataset.profile;
+            state.pillarId = null;
+            renderAll();
+          });
+        });
+      }
+
+      function renderHero() {
+        const prof = activeProfile();
+        const item = byId[prof.heroId] || byId["mutual"];
+
+        el.heroStage.innerHTML = `
+          <div>
+            <span class="wire-note">Split Editorial Hero · Clean text hierarchy + framed media</span>
+            <div class="hero-copy__kicker">${prof.badgeText} · ${item.year}</div>
+            <h1 class="hero-copy__title">${item.title}</h1>
+            <p class="hero-copy__desc">${item.tagline}</p>
+            <div class="hero-copy__stats">
+              <div class="stat-tile"><strong>Role</strong><span>${item.role}</span></div>
+              <div class="stat-tile"><strong>Key Proof</strong><span>${item.runtime}</span></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button class="btn btn--primary" id="heroOpenBtn">Open Quick Brief →</button>
+              ${prof.ctaSecondary.href
+                ? `<a class="btn btn--secondary" href="${prof.ctaSecondary.href}" target="_blank" rel="noopener">${prof.ctaSecondary.label}</a>`
+                : `<a class="btn btn--secondary" href="#journalRow">${prof.ctaSecondary.label}</a>`}
+            </div>
+          </div>
+          <div class="hero-visual" id="heroVisualBtn" role="button" tabindex="0" aria-label="Preview ${item.title}">
+            ${item.image ? `<img src="${item.image}" alt="${item.title}" />` : `<div class="gap-fill"><strong>${item.title}</strong><span>${item.eyebrow}</span></div>`}
+            <div class="hero-visual__caption">
+              <span>${item.eyebrow}</span>
+              <span style="color:var(--accent); font-weight:700;">Inspect Preview ↗</span>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("heroOpenBtn").addEventListener("click", () => openDrawer(item.id));
+        const vis = document.getElementById("heroVisualBtn");
+        vis.addEventListener("click", () => openDrawer(item.id));
+        vis.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(item.id); } });
+      }
+
+      function renderPillars() {
+        el.pillarGrid.innerHTML = DATA.pillars.map(p => `
+          <button class="pillar-tile" data-pillar="${p.id}" aria-pressed="${state.pillarId === p.id}">
+            <div class="pillar-tile__bar" style="background:${p.accent};"></div>
+            <div class="pillar-tile__title">${p.title}</div>
+            <p class="pillar-tile__sub">${p.subtitle}</p>
+          </button>
+        `).join("");
+
+        el.pillarGrid.querySelectorAll(".pillar-tile").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.pillar;
+            state.pillarId = state.pillarId === id ? null : id;
+            renderPillars();
+            renderFiltered();
+          });
+        });
+      }
+
+      function wideCardHTML(item) {
+        return `
+          <button class="wide-card ${item.isGap ? 'wide-card--gap' : ''}" data-item="${item.id}">
+            <div class="wide-card__media">
+              ${item.image
+                ? `<img src="${item.image}" alt="${item.title}" loading="lazy" />`
+                : `<div class="gap-fill"><strong>+ Gap Proposal</strong><span>Click for brief &amp; outline</span></div>`}
+              <span class="tag-badge ${item.isGap ? 'tag-badge--gap' : ''}">${item.isGap ? 'Gap Idea' : item.year}</span>
+            </div>
+            <div class="wide-card__body">
+              <span class="card-eyebrow">${item.eyebrow}</span>
+              <h3 class="card-title">${item.title}</h3>
+              <p class="card-desc">${item.tagline}</p>
+              <div class="mini-chips">
+                ${item.chips.slice(0, 3).map(c => `<span class="mini-chip">${c}</span>`).join("")}
+              </div>
+            </div>
+          </button>
+        `;
+      }
+
+      function renderFiltered() {
+        const q = state.query.trim().toLowerCase();
+        const pillar = DATA.pillars.find(p => p.id === state.pillarId);
+
+        if (!q && !pillar) {
+          el.filteredSection.style.display = "none";
+          return;
+        }
+
+        const results = DATA.items.filter(item => {
+          if (!state.showGaps && item.isGap) return false;
+          if (pillar && !item.chips.some(c => pillar.tagMatch.includes(c))) return false;
+          if (q) {
+            const hay = `${item.title} ${item.eyebrow} ${item.tagline} ${item.synopsis} ${item.chips.join(" ")}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const heading = pillar
+          ? `Channel: ${pillar.title} (${results.length})`
+          : `Search Results for "${state.query}" (${results.length})`;
+
+        el.filteredSection.style.display = "block";
+        el.filteredSection.innerHTML = `
+          <div class="section-head">
+            <div>
+              <h2>${heading}</h2>
+              <p>${pillar ? pillar.subtitle : "Matching titles across your full catalog"}</p>
+            </div>
+            <button id="clearEditorialFilter" class="btn btn--secondary" style="padding:7px 12px; font-size:12px;">Clear Filter ×</button>
+          </div>
+          <div class="row-track">
+            ${results.length
+              ? results.map(wideCardHTML).join("")
+              : `<p style="color:var(--text-3); padding:12px 0;">No matching items found.</p>`}
+          </div>
+        `;
+
+        document.getElementById("clearEditorialFilter").addEventListener("click", () => {
+          state.pillarId = null;
+          state.query = "";
+          el.searchInput.value = "";
+          renderPillars();
+          renderFiltered();
+        });
+
+        bindCardClicks(el.filteredSection);
+      }
+
+      function renderTop5() {
+        const prof = activeProfile();
+        el.top5Heading.textContent = `Top 5 for ${prof.label}`;
+        const ids = (top5ByProfile[state.profileId] || top5ByProfile.all)
+          .filter(id => byId[id] && (state.showGaps || !byId[id].isGap));
+
+        el.top5Track.innerHTML = ids.map((id, i) => {
+          const item = byId[id];
+          return `
+            <button class="ranked-card" data-item="${item.id}">
+              <span class="ranked-num" aria-hidden="true">${i + 1}</span>
+              <div class="ranked-inner" style="${item.isGap ? 'border:1.5px dashed var(--gap-border); background:var(--gap-bg);' : ''}">
+                <div class="ranked-inner__img">
+                  ${item.image
+                    ? `<img src="${item.image}" alt="${item.title}" loading="lazy" />`
+                    : `<div class="gap-fill"><strong>GAP #${i + 1}</strong><span>Click for brief</span></div>`}
+                </div>
+                <div class="ranked-inner__body">
+                  <p class="ranked-inner__title">${item.title}</p>
+                  <p class="ranked-inner__meta">${item.runtime}</p>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        bindCardClicks(el.top5Track);
+      }
+
+      function renderShelves() {
+        const shelves = (DATA.shelvesByProfile[state.profileId] || DATA.shelvesByProfile.all)
+          .filter(s => s.id !== "maker-journal");
+
+        el.shelvesContainer.innerHTML = shelves.map(shelf => {
+          const items = shelf.itemIds
+            .map(id => byId[id])
+            .filter(Boolean)
+            .filter(i => state.showGaps || !i.isGap);
+
+          if (!items.length) return "";
+          return `
+            <section class="section-block">
+              <div class="section-head">
+                <div>
+                  <h2>${shelf.title}</h2>
+                  <p>${shelf.subtitle}</p>
+                </div>
+                <div class="arrow-group">
+                  <button class="arrow-btn" data-scroll-target="b-track-${shelf.id}" data-dir="-1" aria-label="Scroll left">‹</button>
+                  <button class="arrow-btn" data-scroll-target="b-track-${shelf.id}" data-dir="1" aria-label="Scroll right">›</button>
+                </div>
+              </div>
+              <div class="row-track" id="b-track-${shelf.id}">
+                ${items.map(wideCardHTML).join("")}
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        bindCardClicks(el.shelvesContainer);
+        bindArrows();
+      }
+
+      function renderJournal() {
+        const items = journalIds
+          .map(id => byId[id])
+          .filter(Boolean)
+          .filter(i => state.showGaps || !i.isGap);
+
+        el.journalTrack.innerHTML = items.map(item => `
+          <button class="journal-card ${item.isGap ? 'journal-card--gap' : ''}" data-item="${item.id}">
+            <div class="journal-card__media">
+              ${item.image
+                ? `<img src="${item.image}" alt="${item.title}" loading="lazy" />`
+                : `<div class="gap-fill"><strong>Lab Note</strong><span>Quick-drop format</span></div>`}
+              <span class="tag-badge ${item.isGap ? 'tag-badge--gap' : ''}">${item.isGap ? 'Gap Idea' : item.runtime}</span>
+            </div>
+            <div class="journal-card__body">
+              <span class="card-eyebrow">${item.eyebrow}</span>
+              <h3 class="card-title" style="margin-top:4px; font-size:14.5px;">${item.title}</h3>
+            </div>
+          </button>
+        `).join("");
+
+        bindCardClicks(el.journalTrack);
+      }
+
+      function openDrawer(itemId) {
+        const item = byId[itemId];
+        if (!item) return;
+
+        el.drawerEyebrow.textContent = item.isGap ? "Content Gap Recommendation" : item.eyebrow;
+        el.drawerMedia.innerHTML = item.image
+          ? `<img src="${item.image}" alt="${item.title}" />`
+          : `<div class="gap-fill" style="height:100%;"><strong style="font-size:32px;">CONTENT GAP</strong><span>${item.eyebrow}</span></div>`;
+
+        el.drawerBody.innerHTML = `
+          <span class="wire-note">Slide-Over Detail Drawer · Keeps your place in the browse feed</span>
+          <h2 id="drawerTitle" class="drawer__title">${item.title}</h2>
+          <p style="margin:0; color:var(--text-2); font-size:14.5px;">${item.synopsis}</p>
+
+          <div class="drawer__meta-grid">
+            <div class="meta-box"><span>Role</span><strong>${item.role}</strong></div>
+            <div class="meta-box"><span>Scope / Timing</span><strong>${item.runtime}</strong></div>
+            <div class="meta-box" style="grid-column:1 / -1;"><span>Outcome / Proof</span><strong>${item.impact}</strong></div>
+          </div>
+
+          <div class="mini-chips" style="padding-top:0;">
+            ${item.chips.map(c => `<span class="mini-chip" style="font-size:11.5px; padding:4px 9px;">${c}</span>`).join("")}
+          </div>
+
+          ${item.isGap ? `
+            <div class="gap-callout">
+              <h4>Why Add This Title?</h4>
+              <p style="margin:0; color:var(--text-2);">${item.gapReason}</p>
+              <ul>${item.gapOutline.map(o => `<li>${o}</li>`).join("")}</ul>
+            </div>
+          ` : ""}
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+            ${item.url
+              ? `<a class="btn btn--primary" href="${item.url}" target="_blank" rel="noopener">Read Full Page →</a>`
+              : ""}
+            <a class="btn btn--secondary" href="mailto:${DATA.brand.email}?subject=${encodeURIComponent('About: ' + item.title)}">Talk to Hunter About This</a>
+          </div>
+        `;
+
+        el.drawerBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+        el.drawerClose.focus();
+      }
+
+      function closeDrawer() {
+        el.drawerBackdrop.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function bindCardClicks(container) {
+        container.querySelectorAll("[data-item]").forEach(node => {
+          node.addEventListener("click", () => openDrawer(node.dataset.item));
+        });
+      }
+
+      function bindArrows() {
+        document.querySelectorAll(".arrow-btn").forEach(btn => {
+          btn.onclick = () => {
+            const track = document.getElementById(btn.dataset.scrollTarget);
+            if (!track) return;
+            track.scrollBy({ left: Number(btn.dataset.dir) * 520, behavior: "smooth" });
+          };
+        });
+      }
+
+      function renderAll() {
+        renderRailProfiles();
+        renderHero();
+        renderPillars();
+        renderFiltered();
+        renderTop5();
+        renderShelves();
+        renderJournal();
+        bindArrows();
+      }
+
+      el.searchInput.addEventListener("input", (e) => {
+        state.query = e.target.value;
+        renderFiltered();
+      });
+
+      el.drawerClose.addEventListener("click", closeDrawer);
+      el.drawerBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.drawerBackdrop) closeDrawer();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && el.drawerBackdrop.classList.contains("open")) closeDrawer();
+      });
+
+      el.toggleGaps.addEventListener("click", () => {
+        state.showGaps = !state.showGaps;
+        el.toggleGaps.setAttribute("aria-pressed", String(state.showGaps));
+        el.toggleGaps.querySelector("span:last-child").textContent = state.showGaps ? "ON" : "OFF";
+        renderAll();
+      });
+
+      el.toggleBlueprint.addEventListener("click", () => {
+        state.blueprint = !state.blueprint;
+        document.body.classList.toggle("blueprint", state.blueprint);
+        el.toggleBlueprint.setAttribute("aria-pressed", String(state.blueprint));
+        el.toggleBlueprint.querySelector("span:last-child").textContent = state.blueprint ? "ON" : "OFF";
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

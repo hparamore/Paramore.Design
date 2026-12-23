@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paramore.Design — Netflix TV (2025 Redesign) Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       NETFLIX ON APPLE TV (2025/2026 REDESIGN) LANGUAGE
+       Pure borderless poster rows · Zero text below tiles · Top floating nav
+       Signature in-place expanding focus tile with inline synopsis reveal
+       ========================================================================= */
+    :root {
+      --bg: #0a0a0c;
+      --surface: #141418;
+      --text: #ffffff;
+      --text-2: rgba(255, 255, 255, 0.78);
+      --text-3: rgba(255, 255, 255, 0.5);
+      --accent: #ff6b00;
+      --gutter: clamp(24px, 5vw, 76px);
+      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-tv: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 4px;
+    }
+
+    /* =========================================================================
+       TOP-ALIGNED NETFLIX TV 2025 NAV (Clean, zero chrome clutter)
+       ========================================================================= */
+    .nf-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px var(--gutter);
+      background: linear-gradient(180deg, rgba(10, 10, 12, 0.85) 0%, rgba(10, 10, 12, 0) 100%);
+      transition: background 260ms ease;
+    }
+
+    .nf-nav.scrolled {
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .nf-logo {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nf-logo-mark {
+      color: var(--accent);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .nf-tabs {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nf-tab {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 6px 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.62);
+      cursor: pointer;
+      transition: color 180ms ease;
+    }
+
+    .nf-tab:hover { color: #ffffff; }
+
+    .nf-tab.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nf-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .nf-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nf-icon-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 160ms ease, color 160ms ease;
+    }
+    .nf-icon-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       FULL-BLEED HERO STAGE (76vh, clean negative space, zero box edges)
+       ========================================================================= */
+    .stage-hero {
+      position: relative;
+      height: clamp(500px, 76vh, 760px);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 var(--gutter) 44px;
+      overflow: hidden;
+    }
+
+    .stage-hero__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+      opacity: 0.78;
+      transition: opacity 420ms ease;
+    }
+
+    .stage-hero__fade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(10, 10, 12, 0.35) 0%, rgba(10, 10, 12, 0) 35%, rgba(10, 10, 12, 0.65) 75%, var(--bg) 100%),
+        linear-gradient(90deg, rgba(10, 10, 12, 0.88) 0%, rgba(10, 10, 12, 0.42) 45%, transparent 80%);
+    }
+
+    .stage-hero__body {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+
+    .nf-series-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 10px;
+    }
+
+    .nf-series-badge span {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      background: var(--accent);
+      color: #000000;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    .stage-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 5.6vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+      margin: 0 0 14px;
+    }
+
+    .stage-hero__line {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-2);
+      margin: 0 0 24px;
+      max-width: 48ch;
+    }
+
+    .stage-hero__btns {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 8px;
+      border: 0;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms var(--ease-tv), opacity 160ms ease, background 160ms ease;
+    }
+    .nf-btn:hover { transform: scale(1.03); }
+
+    .nf-btn--play {
+      background: #ffffff;
+      color: #0a0a0c;
+    }
+
+    .nf-btn--info {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      color: #ffffff;
+    }
+    .nf-btn--info:hover { background: rgba(255, 255, 255, 0.25); }
+
+    /* =========================================================================
+       WHO'S WATCHING + QUIET CREATOR INTRO LINE
+       ========================================================================= */
+    .who-bar {
+      padding: 6px var(--gutter) 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .who-bar__left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .who-bar__prompt {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-right: 4px;
+    }
+
+    .creator-whisper {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-3);
+    }
+
+    .creator-whisper strong {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+
+    .creator-whisper__link {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(255, 255, 255, 0.32);
+      transition: text-decoration-color 160ms ease, color 160ms ease;
+    }
+    .creator-whisper__link:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    /* =========================================================================
+       CREATOR SPOTLIGHT BAND (Netflix "Director / Behind the Work" Interstitial)
+       ========================================================================= */
+    .creator-band {
+      margin: 18px var(--gutter) 18px;
+      padding: clamp(32px, 4.5vw, 56px);
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(255, 107, 0, 0.14), transparent 48%),
+        linear-gradient(135deg, #15151a 0%, #0d0d11 100%);
+      display: grid;
+      grid-template-columns: minmax(200px, 260px) 1fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .creator-portrait {
+      position: relative;
+      aspect-ratio: 4 / 4.8;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 32%, rgba(255, 107, 0, 0.22), transparent 62%),
+        linear-gradient(160deg, #22222a 0%, #111116 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .creator-portrait__monogram {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .creator-portrait__hint {
+      font-size: 11.5px;
+      color: var(--text-3);
+      letter-spacing: 0.04em;
+    }
+
+    .creator-portrait__loc {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .creator-copy__kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .creator-copy__quote {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.1;
+      margin: 0 0 16px;
+      max-width: 24ch;
+    }
+
+    .creator-copy__bio {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-2);
+      margin: 0 0 24px;
+      max-width: 60ch;
+    }
+
+    .creator-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding: 18px 0 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 4px;
+    }
+
+    .creator-pillar strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 5px;
+    }
+
+    .creator-pillar span {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-3);
+      display: block;
+    }
+
+    .creator-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+
+    .creator-stats b {
+      color: #ffffff;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .brands-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.52);
+    }
+
+    .who-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px 7px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms var(--ease-tv);
+    }
+
+    .who-pill:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .who-pill[aria-pressed="true"] {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #0a0a0c;
+    }
+
+    .who-pill__dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       NETFLIX 2025 EXPANDING-TILE ROWS (Zero text outside the artwork!)
+       ========================================================================= */
+    .rows {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding-bottom: 110px;
+    }
+
+    .row__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--gutter);
+      margin-bottom: 14px;
+    }
+
+    .row__title {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 1.8vw, 23px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .row__nav {
+      display: flex;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+    .row:hover .row__nav,
+    .row:focus-within .row__nav { opacity: 1; }
+
+    .row-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .row-arrow:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .row__scroller {
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 12px var(--gutter) 16px;
+      margin: -12px 0 -16px;
+      scrollbar-width: none;
+    }
+    .row__scroller::-webkit-scrollbar { display: none; }
+
+    /* SIGNATURE EXPANDING POSTER TILE */
+    .nf-tile {
+      position: relative;
+      flex: 0 0 280px;
+      height: 172px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #17171c;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition:
+        flex-basis 380ms var(--ease-tv),
+        transform 340ms var(--ease-tv),
+        box-shadow 320ms ease;
+    }
+
+    /* On hover/focus, smoothly widens in place like Netflix's 2025 TV UI! */
+    .nf-tile:hover,
+    .nf-tile:focus-visible {
+      flex-basis: 430px;
+      transform: scale(1.03);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.85), 0 0 0 2px rgba(255, 255, 255, 0.88);
+      z-index: 5;
+    }
+
+    .nf-tile__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms var(--ease-tv), opacity 300ms ease;
+    }
+
+    .nf-tile:hover .nf-tile__img {
+      transform: scale(1.05);
+      opacity: 0.72;
+    }
+
+    .nf-tile__grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 10, 12, 0.08) 0%, rgba(10, 10, 12, 0.25) 45%, rgba(10, 10, 12, 0.92) 100%);
+    }
+
+    .nf-tile__overlay {
+      position: absolute;
+      inset: 0;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .nf-tile__badge {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: rgba(10, 10, 12, 0.65);
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .nf-tile__title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Hidden at rest; softly unfolds ONLY when the tile expands on focus/hover! */
+    .nf-tile__reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 320ms var(--ease-tv), opacity 240ms ease, margin-top 240ms ease;
+    }
+
+    .nf-tile:hover .nf-tile__reveal,
+    .nf-tile:focus-visible .nf-tile__reveal {
+      max-height: 82px;
+      opacity: 1;
+      margin-top: 7px;
+    }
+
+    .nf-tile__meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 4px;
+    }
+
+    .nf-tile__blurb {
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.84);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Tasteful Dark Slate background for "Coming Soon / Gap" tiles */
+    .nf-slate {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255, 107, 0, 0.18), transparent 55%),
+        linear-gradient(135deg, #1b1b22 0%, #0f0f13 100%);
+    }
+
+    /* =========================================================================
+       CINEMA PREVIEW MODAL
+       ========================================================================= */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 4vw, 44px);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(18px);
+      overflow-y: auto;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      position: relative;
+      width: min(860px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      background: #141418;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-x {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(10, 10, 12, 0.7);
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-x:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .modal-media {
+      position: relative;
+      aspect-ratio: 16 / 8.5;
+      background: #0d0d10;
+      overflow: hidden;
+    }
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-media__fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, #141418 100%);
+    }
+
+    .modal-inner {
+      position: relative;
+      z-index: 2;
+      margin-top: -54px;
+      padding: 0 clamp(22px, 4vw, 38px) 36px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.2vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+    }
+
+    .modal-sub {
+      font-size: 13.5px;
+      color: var(--text-3);
+      margin: 0 0 20px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 28px;
+      margin: 24px 0 18px;
+    }
+
+    .modal-desc {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--text-2);
+      margin: 0 0 16px;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .modal-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .modal-more {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .modal-more h4 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      margin: 0 0 12px;
+    }
+    .more-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .more-item {
+      position: relative;
+      aspect-ratio: 16 / 9.5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1c1c22;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .more-item img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.78; }
+    .more-item span {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .gap-block {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(255, 107, 0, 0.08);
+      border: 1px solid rgba(255, 107, 0, 0.28);
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+    .gap-block strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; }
+    .gap-block ul { margin: 8px 0 0; padding-left: 18px; }
+
+    /* Quiet bottom-right switcher */
+    .concept-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(20, 20, 24, 0.72);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11.5px;
+      opacity: 0.42;
+      transition: opacity 200ms ease;
+    }
+    .concept-dock:hover { opacity: 1; }
+    .concept-dock a,
+    .concept-dock button {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .concept-dock a.here { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+    @media (max-width: 820px) {
+      .nf-tabs { display: none; }
+      .nf-tile { flex: 0 0 240px; height: 150px; }
+      .nf-tile:hover { flex-basis: 280px; }
+      .modal-grid, .more-grid { grid-template-columns: 1fr; }
+      .creator-band { grid-template-columns: 1fr; }
+      .creator-portrait { aspect-ratio: 16 / 9; }
+      .creator-pillars { grid-template-columns: 1fr; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP-ALIGNED NETFLIX TV 2025 NAV -->
+  <header class="nf-nav" id="nfNav">
+    <a href="index.html" class="nf-logo">
+      <span class="nf-logo-mark">P</span> Paramore.Design
+    </a>
+
+    <nav class="nf-tabs" aria-label="Catalog views">
+      <button class="nf-tab active" data-tab="all">Home</button>
+      <button class="nf-tab" data-tab="employer">Hiring</button>
+      <button class="nf-tab" data-tab="client">Business &amp; AI</button>
+      <button class="nf-tab" data-tab="fun">Maker Lab</button>
+      <button class="nf-tab" id="aboutNavBtn">About</button>
+    </nav>
+
+    <div class="nf-right">
+      <a class="nf-icon-link" href="https://paramore.design/resume" target="_blank" rel="noopener">Résumé</a>
+      <a class="nf-icon-link" href="mailto:hparamore@gmail.com">Contact</a>
+    </div>
+  </header>
+
+  <!-- FULL-BLEED CINEMA HERO -->
+  <section class="stage-hero" aria-label="Featured">
+    <img class="stage-hero__img" id="heroImg" src="" alt="" />
+    <div class="stage-hero__fade"></div>
+    <div class="stage-hero__body">
+      <div class="nf-series-badge"><span>P</span> <div id="heroKicker">ORIGINAL</div></div>
+      <h1 class="stage-hero__title" id="heroTitle"></h1>
+      <p class="stage-hero__line" id="heroLine"></p>
+      <div class="stage-hero__btns">
+        <button class="nf-btn nf-btn--play" id="heroPlay">▶ Preview</button>
+        <a class="nf-btn nf-btn--info" id="heroSec" href="#">More Info</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEAN "WHO'S WATCHING?" PILL BAR + QUIET CREATOR INTRO -->
+  <section class="who-bar" aria-label="Who is watching">
+    <div class="who-bar__left">
+      <span class="who-bar__prompt">Who&rsquo;s watching?</span>
+      <div id="whoPills" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+    </div>
+    <div class="creator-whisper">
+      <span><strong>Hunter Paramore</strong> · Founding designer &amp; finish carpenter for apps &amp; AI</span>
+      <button class="creator-whisper__link" id="openAboutInline">About me</button>
+    </div>
+  </section>
+
+  <!-- PURE-ART EXPANDING-TILE ROWS -->
+  <main class="rows" id="rows"></main>
+
+  <!-- CINEMA MODAL -->
+  <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="modal-box">
+      <button class="modal-x" id="modalX" aria-label="Close">×</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-inner" id="modalInner"></div>
+    </article>
+  </div>
+
+  <!-- QUIET BOTTOM-RIGHT SWITCHER -->
+  <div class="concept-dock" aria-label="Prototype switcher">
+    <a href="concept-appletv.html">Apple TV</a>
+    <a href="concept-netflix-tv.html" class="here">Netflix TV</a>
+    <button id="toggleSlates">Slates: ON</button>
+    <a href="index.html">Hub</a>
+  </div>
+
+  <script src="catalog-data.js"></script>
+  <script>
+    (() => {
+      const DATA = window.PARAMORE_CATALOG;
+      const byId = Object.fromEntries(DATA.items.map(i => [i.id, i]));
+
+      const state = {
+        profileId: "all",
+        showGaps: true
+      };
+
+      const el = {
+        nav: document.getElementById("nfNav"),
+        heroImg: document.getElementById("heroImg"),
+        heroKicker: document.getElementById("heroKicker"),
+        heroTitle: document.getElementById("heroTitle"),
+        heroLine: document.getElementById("heroLine"),
+        heroPlay: document.getElementById("heroPlay"),
+        heroSec: document.getElementById("heroSec"),
+        whoPills: document.getElementById("whoPills"),
+        rows: document.getElementById("rows"),
+        modalBg: document.getElementById("modalBg"),
+        modalMedia: document.getElementById("modalMedia"),
+        modalInner: document.getElementById("modalInner"),
+        modalX: document.getElementById("modalX"),
+        toggleSlates: document.getElementById("toggleSlates")
+      };
+
+      function getProfile() {
+        return DATA.profiles.find(p => p.id === state.profileId) || DATA.profiles[0];
+      }
+
+      function renderHero() {
+        const prof = getProfile();
+        const item = byId[prof.heroId] || byId["mutual"];
+
+        el.heroKicker.textContent = `${prof.badgeText} · ${item.runtime}`;
+        el.heroTitle.textContent = item.title;
+        el.heroLine.textContent = item.tagline;
+        if (item.image) {
+          el.heroImg.src = item.image;
+          el.heroImg.alt = item.title;
+        }
+
+        el.heroPlay.onclick = () => openModal(item.id);
+        el.heroSec.textContent = prof.ctaSecondary.label;
+        if (prof.ctaSecondary.href) {
+          el.heroSec.href = prof.ctaSecondary.href;
+          el.heroSec.target = prof.ctaSecondary.href.startsWith("http") ? "_blank" : "_self";
+        } else {
+          el.heroSec.href = "#rows";
+          el.heroSec.target = "_self";
+        }
+
+        document.querySelectorAll(".nf-tab").forEach(t => {
+          t.classList.toggle("active", t.dataset.tab === state.profileId);
+        });
+      }
+
+      function renderWho() {
+        el.whoPills.innerHTML = DATA.profiles.map(p => `
+          <button class="who-pill" data-p="${p.id}" aria-pressed="${p.id === state.profileId}">
+            <span class="who-pill__dot" style="background:${p.avatarColor};">${p.avatar}</span>
+            ${p.label}
+          </button>
+        `).join("");
+
+        el.whoPills.querySelectorAll(".who-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.profileId = btn.dataset.p;
+            renderAll();
+          });
+        });
+      }
+
+      const aboutByProfile = {
+        all: {
+          kicker: "About Hunter · Designer, Builder & Finish Carpenter",
+          quote: "AI makes the work fast. Thirteen years of design is what keeps it usable.",
+          bio: "I’m Hunter Paramore. I design and build websites, apps, brands, and design systems — and I teach AI to follow real craft instead of shipping generic defaults. For ten years I was the founding and sole designer at Mutual (40,000+ marriages) and Ark Dating; today I help teams and businesses ship software that actually feels finished."
+        },
+        employer: {
+          kicker: "About Hunter · Staff / Director Product Designer",
+          quote: "Ten years as solo founding designer — now building AI-ready design systems.",
+          bio: "I’ve spent 13 years where design meets product meets engineering. I scaled Mutual from zero to the #1 LDS dating app, launched Ark off a shared dual-brand design system, and shipped systems for Nu Skin and Angel Studios. Open to Staff/Director roles, full-time or fractional, especially with teams taking AI craft seriously."
+        },
+        client: {
+          kicker: "About Hunter · Your Business’s AI & Tech Guy",
+          quote: "You work with me directly — from the first call to the finished tool.",
+          bio: "No agency layers or bloated retainers. I look at what’s slowing your business down, strip out tangled spreadsheets and overlapping SaaS subscriptions, and design and build clean websites, custom apps, and practical AI automations in weeks instead of quarters."
+        },
+        fun: {
+          kicker: "About Hunter · Tinkerer & Maker",
+          quote: "If an idea won’t leave me alone, I usually end up building it.",
+          bio: "Outside client work and founding roles, I make puzzle games (Hex Quest), weird multiplayer whiteboard toys (Kill The Fish), Figma UI kits for games I love (300k+ views), and a suite of small personal apps. This site doubles as a living catalog of everything I’ve shipped."
+        }
+      };
+
+      function creatorSpotlightHTML() {
+        const copy = aboutByProfile[state.profileId] || aboutByProfile.all;
+        return `
+          <section class="creator-band" id="aboutSection" aria-labelledby="creatorHeading">
+            <div class="creator-portrait">
+              <div class="creator-portrait__monogram">HP</div>
+              <div class="creator-portrait__hint">Headshot slot<br>(/assets/images/headshot.jpg)</div>
+              <div class="creator-portrait__loc">Utah · 13 Years Shipping</div>
+            </div>
+
+            <div>
+              <div class="creator-copy__kicker">${copy.kicker}</div>
+              <h2 id="creatorHeading" class="creator-copy__quote">${copy.quote}</h2>
+              <p class="creator-copy__bio">${copy.bio}</p>
+
+              <div class="creator-pillars">
+                <div class="creator-pillar">
+                  <strong>Design &amp; Craft</strong>
+                  <span>Product UX, brand identity, interaction polish &amp; WCAG accessibility</span>
+                </div>
+                <div class="creator-pillar">
+                  <strong>Systems &amp; AI</strong>
+                  <span>Multi-brand token systems structured so engineers &amp; AI agents stay on-brand</span>
+                </div>
+                <div class="creator-pillar">
+                  <strong>0→1 Build</strong>
+                  <span>SwiftUI, Kotlin, React, Supabase &amp; custom AI tools shipped end to end</span>
+                </div>
+              </div>
+
+              <div class="stage-hero__btns">
+                <button class="nf-btn nf-btn--play" id="openFullAboutBtn">▶ Full Story &amp; Background</button>
+                <a class="nf-btn nf-btn--info" href="mailto:${DATA.brand.email}">Say Hello</a>
+                <a class="nf-btn nf-btn--info" href="${DATA.brand.resumeUrl}" target="_blank" rel="noopener">Résumé</a>
+              </div>
+
+              <div class="creator-stats">
+                ${DATA.brand.stats.map(s => `<span><b>${s.value}</b>${s.label}</span>`).join("")}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function openAboutModal() {
+        el.modalMedia.innerHTML = `
+          <div class="nf-slate" style="display:flex; align-items:flex-end; padding:32px clamp(22px, 4vw, 38px) 64px; background: radial-gradient(circle at 82% 22%, rgba(255, 107, 0, 0.24), transparent 52%), linear-gradient(135deg, #1b1b22 0%, #0d0d11 100%);">
+            <div style="font-size:11.5px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent);">Creator Profile · Paramore.Design</div>
+          </div>
+          <div class="modal-media__fade"></div>
+        `;
+
+        el.modalInner.innerHTML = `
+          <h2 id="modalTitle" class="modal-title">Hunter Paramore</h2>
+          <p class="modal-sub">Product Designer · Design Systems Architect · Finish Carpenter for Apps &amp; AI · Utah</p>
+
+          <div class="stage-hero__btns">
+            <a class="nf-btn nf-btn--play" href="mailto:${DATA.brand.email}">Email Hunter</a>
+            <a class="nf-btn nf-btn--info" href="${DATA.brand.resumeUrl}" target="_blank" rel="noopener">View Résumé (PDF) →</a>
+            <a class="nf-btn nf-btn--info" href="https://paramore.design/about" target="_blank" rel="noopener">Current About Page</a>
+          </div>
+
+          <div class="modal-grid">
+            <div>
+              <p class="modal-desc">I’m a product designer with 13 years of experience — ten of them as the founding and sole designer at <strong>Mutual</strong>, growing it from an idea to the #1 LDS dating app responsible for 40,000+ marriages, and launching <strong>Ark Dating</strong> off a shared dual-brand design system.</p>
+              <p class="modal-desc">Design systems are the craft I keep returning to. I build token architectures with live WCAG contrast checks so both engineers and AI agents produce accessible, on-brand UI from one source. Think of it as finish carpentry for software: AI makes the build fast; 13 years of design is what makes it feel effortless.</p>
+              <p class="modal-desc">Outside client work and product leadership, I lecture at BYU and UVU, mentor capstone students, build indie games and mini-apps, and share UI kits on Figma Community (300k+ views, 17k+ downloads).</p>
+            </div>
+            <div style="font-size:13.5px; display:flex; flex-direction:column; gap:14px; color:var(--text-2);">
+              <div>
+                <span style="color:var(--text-3); display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Design</span>
+                Product &amp; UX Strategy · Design Systems &amp; Tokens · Brand &amp; Identity · User Research · Motion (Rive) · WCAG Accessibility
+              </div>
+              <div>
+                <span style="color:var(--text-3); display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">AI &amp; Engineering</span>
+                Claude Code &amp; Agent Workflows · Swift / SwiftUI · Kotlin / Compose · React / Next.js · Supabase · Firebase · Unity
+              </div>
+              <div>
+                <span style="color:var(--text-3); display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Available For</span>
+                Staff / Director Product Design roles · Fractional Design &amp; AI advisory · Custom small-business tools &amp; websites
+              </div>
+            </div>
+          </div>
+
+          <div class="brands-line" aria-label="Brands worked with">
+            <span>Mutual</span>
+            <span>Ark Dating</span>
+            <span>Nu Skin</span>
+            <span>Angel Studios</span>
+            <span>Tech 9</span>
+            <span>Stotion</span>
+            <span>Paramore Real Estate</span>
+          </div>
+        `;
+
+        el.modalBg.classList.add("open");
+        document.body.style.overflow = "hidden";
+        el.modalX.focus();
+      }
+
+      function renderRows() {
+        const shelves = DATA.shelvesByProfile[state.profileId] || DATA.shelvesByProfile.all;
+        const shelfHTML = shelves.map(shelf => {
+          const items = shelf.itemIds
+            .map(id => byId[id])
+            .filter(Boolean)
+            .filter(i => state.showGaps || !i.isGap);
+          if (!items.length) return "";
+          return `
+            <section class="row" aria-label="${shelf.title}">
+              <div class="row__head">
+                <h2 class="row__title">${shelf.title}</h2>
+                <div class="row__nav">
+                  <button class="row-arrow" data-track="nf-${shelf.id}" data-dir="-1" aria-label="Scroll left">‹</button>
+                  <button class="row-arrow" data-track="nf-${shelf.id}" data-dir="1" aria-label="Scroll right">›</button>
+                </div>
+              </div>
+              <div class="row__scroller" id="nf-${shelf.id}">
+                ${items.map(item => `
+                  <button class="nf-tile" data-open="${item.id}">
+                    ${item.image
+                      ? `<img class="nf-tile__img" src="${item.image}" alt="${item.title}" loading="lazy" />`
+                      : `<div class="nf-slate"></div>`}
+                    <div class="nf-tile__grad"></div>
+                    <div class="nf-tile__overlay">
+                      ${item.isGap ? `<span class="nf-tile__badge">Coming Soon</span>` : ""}
+                      <h3 class="nf-tile__title">${item.title}</h3>
+                      <div class="nf-tile__reveal">
+                        <p class="nf-tile__meta">${item.year} · ${item.runtime}</p>
+                        <p class="nf-tile__blurb">${item.tagline}</p>
+                      </div>
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+          `;
+        }).filter(Boolean);
+
+        // Insert the Netflix-style Creator Spotlight interstitial cleanly after the 2nd row (or 1st if fewer)
+        const insertAt = Math.min(2, shelfHTML.length);
+        shelfHTML.splice(insertAt, 0, creatorSpotlightHTML());
+        el.rows.innerHTML = shelfHTML.join("");
+
+        el.rows.querySelectorAll("[data-open]").forEach(btn => {
+          btn.addEventListener("click", () => openModal(btn.dataset.open));
+        });
+
+        el.rows.querySelectorAll(".row-arrow").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const sc = document.getElementById(btn.dataset.track);
+            if (sc) sc.scrollBy({ left: Number(btn.dataset.dir) * 620, behavior: "smooth" });
+          });
+        });
+
+        const fullAboutBtn = document.getElementById("openFullAboutBtn");
+        if (fullAboutBtn) fullAboutBtn.addEventListener("click", openAboutModal);
+      }
+
+      function openModal(id) {
+        const item = byId[id];
+        if (!item) return;
+
+        const more = DATA.items
+          .filter(x => x.id !== item.id && (state.showGaps || !x.isGap) && x.chips.some(c => item.chips.includes(c)))
+          .slice(0, 3);
+
+        el.modalMedia.innerHTML = `
+          ${item.image ? `<img src="${item.image}" alt="${item.title}" />` : `<div class="nf-slate"></div>`}
+          <div class="modal-media__fade"></div>
+        `;
+
+        el.modalInner.innerHTML = `
+          <h2 id="modalTitle" class="modal-title">${item.title}</h2>
+          <p class="modal-sub">${item.eyebrow}  ·  ${item.year}  ·  ${item.runtime}</p>
+          <div class="stage-hero__btns">
+            ${item.url
+              ? `<a class="nf-btn nf-btn--play" href="${item.url}" target="_blank" rel="noopener">Read Full Story →</a>`
+              : `<a class="nf-btn nf-btn--play" href="mailto:${DATA.brand.email}?subject=${encodeURIComponent('Building: ' + item.title)}">Build This Next</a>`}
+            <a class="nf-btn nf-btn--info" href="mailto:${DATA.brand.email}?subject=${encodeURIComponent('About: ' + item.title)}">Message Hunter</a>
+          </div>
+
+          <div class="modal-grid">
+            <div>
+              <p class="modal-desc">${item.synopsis}</p>
+              <div class="modal-tags">${item.chips.map(c => `<span class="modal-tag">${c}</span>`).join("")}</div>
+            </div>
+            <div style="font-size:13.5px; display:flex; flex-direction:column; gap:12px; color:var(--text-2);">
+              <div><span style="color:var(--text-3); display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.06em;">Role</span>${item.role}</div>
+              <div><span style="color:var(--text-3); display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.06em;">Outcome</span>${item.impact}</div>
+            </div>
+          </div>
+
+          ${item.isGap ? `
+            <div class="gap-block">
+              <strong>Recommended Addition</strong>
+              ${item.gapReason}
+              <ul>${item.gapOutline.map(o => `<li>${o}</li>`).join("")}</ul>
+            </div>
+          ` : ""}
+
+          ${more.length ? `
+            <div class="modal-more">
+              <h4>More Like This</h4>
+              <div class="more-grid">
+                ${more.map(m => `
+                  <button class="more-item" data-rel="${m.id}">
+                    ${m.image ? `<img src="${m.image}" alt="${m.title}" />` : `<div class="nf-slate"></div>`}
+                    <span>${m.title}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        `;
+
+        el.modalInner.querySelectorAll("[data-rel]").forEach(b => {
+          b.addEventListener("click", () => openModal(b.dataset.rel));
+        });
+
+        el.modalBg.classList.add("open");
+        document.body.style.overflow = "hidden";
+        el.modalX.focus();
+      }
+
+      function closeModal() {
+        el.modalBg.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function renderAll() {
+        renderHero();
+        renderWho();
+        renderRows();
+      }
+
+      document.querySelectorAll(".nf-tab[data-tab]").forEach(t => {
+        t.addEventListener("click", () => {
+          state.profileId = t.dataset.tab;
+          renderAll();
+        });
+      });
+
+      document.getElementById("aboutNavBtn").addEventListener("click", () => {
+        const sec = document.getElementById("aboutSection");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      document.getElementById("openAboutInline").addEventListener("click", openAboutModal);
+
+      window.addEventListener("scroll", () => {
+        el.nav.classList.toggle("scrolled", window.scrollY > 40);
+      }, { passive: true });
+
+      el.modalX.addEventListener("click", closeModal);
+      el.modalBg.addEventListener("click", (e) => { if (e.target === el.modalBg) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+      el.toggleSlates.addEventListener("click", () => {
+        state.showGaps = !state.showGaps;
+        el.toggleSlates.textContent = `Slates: ${state.showGaps ? "ON" : "OFF"}`;
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,3 +1,300 @@
+## 2026-12-23 (later still) — Site-wide rewording + the streaming theme goes live
+
+**Rewording (Hunter: "yes to rewording things across my site").** "Mine / owned / my own / every pixel" lines now say
+what Hunter did and what it led to:
+- Streaming About ("Proven at Scale"), the "9 apps" stat (About both themes, classic home), classic home "You'll work
+  with me" ("I design and build the work, so the person you talk to is the person doing it"), streaming Mutual title
+  page (episode 1 and synopsis), `src/lib/brands.ts` (Mutual, Checkin, Paramore Design blurbs), classic Mutual case
+  study (paragraph and stat), Build page Mutual card, and `public/streaming/catalog-data.js` (Mutual tagline and
+  caption, Checkin tagline and synopsis, Hex Quest synopsis; bumped to `?v=3`).
+- Left alone: "Solo designer / Solo, Design & Build" role labels (facts, not ownership claims), first-person
+  narrative in blog posts, and the passthrough job pitches `public/clozd.html` ("I've owned every step of the loop")
+  and `public/veras.html` ("I own outcomes"), which are one-off application artifacts.
+
+**Going live (Hunter: "yes to pushing the Netflix version of my site to production").**
+- `.github/workflows/deploy.yml` now runs `npm run build:streaming`. To go back: change it to `npm run build`. The
+  last classic deploy was main at commit 5cbe08f.
+- In the streaming build `/` now renders the streaming browse page itself (`index.astro` imports
+  `streaming.astro` with `live`), instead of redirecting to `/streaming`. With `live` it gets a real title,
+  description and canonical, no noindex, and the prototype dock is hidden. The nav's Home tab and logo point to `/`.
+- Known gap (from the Mac thread): Golden Tavern, Fresh Start Sourdough and Paramore Art Works aren't in Brands &
+  Logos yet, because there are no logo files.
+
+## 2026-12-23 (later) — Résumé wording: "I designed…" instead of "mine"
+
+Hunter doesn't like the "mine mine mine" framing; lines should say what he did and what it led to. Changed in
+`src/lib/resume.ts` (streaming /resume + PDF) and mirrored in `public/resume.html`; PDF rebuilt:
+- Summary: "so every screen people spent their time in was mine: …" → "I designed the screens people spent their time
+  in: …"; "design and build my own consumer apps" → "design and build consumer apps".
+- Sign-up: "I sat with members…, drew two competing flows and tested them" → "I researched it by sitting with members…,
+  then prototyped two competing flows and tested them head to head" (outcome kept: 97% / ~80%).
+- Ark: "I owned the research, the brand and the end-to-end product design" → "I researched the audience, designed the
+  brand and the product end to end". No outcome beyond "top 5 Christian dating app" exists in his material.
+- Checkin: "Designed, written… and shipped to both stores on my own" → "I designed it, wrote it… and shipped it to both
+  stores". No usage numbers in his material.
+- Paramore.Design role: "own consumer apps" → "consumer apps".
+- Not changed (About page, flagged to Hunter): AboutTitle "Proven at Scale" still says "every screen … was mine"; the
+  "9 apps of my own" stat on both About versions.
+
+## 2026-12-23 — Résumé as a streaming page + plain printable PDF
+
+Hunter: see the Netflix look on the résumé, and make the printable version "tasteful yet boring": nice type and
+spacing, very accessible, easy for AI readers.
+- **One source for the wording:** `src/lib/resume.ts` (the December 2026 résumé, wording unchanged).
+  `public/resume.html` (passthrough, dark) still carries its own copy of the same text; change both.
+- **Streaming `/resume`:** `src/components/streaming/titles/ResumeTitle.astro` + `src/styles/resume/resume-streaming.css`
+  (`rs-`, reuses the About hero from `about-streaming.css`): headshot billboard, headline, summary, Download PDF /
+  Email / Call, ratings bar, Experience as episodes, "Things I Made Because I Wanted To", Skills, Education, Up Next.
+- **Route:** the `/resume` redirect moved from `astro.config.mjs` to `src/pages/resume/index.astro`, which emits the
+  same redirect page in the classic build and the title page in the streaming build.
+- **Printable PDF:** `src/pages/resume/print.astro` (unlisted, noindex): one column, black on white, Space Grotesk,
+  real h1/h2/h3/lists in reading order, dates as text, orange only as a rule. `public/assets/Hunter-Paramore-Resume.pdf`
+  is now printed from it as a **tagged** PDF with an outline and title/author set (2 pages). `build-resume.sh` now
+  builds the site and prints this page with Chrome's `--export-tagged-pdf --generate-pdf-document-outline`.
+  Adds a "Summary" heading the original didn't have; no wording changed.
+- **Hunter's original PDF** is in git history (commit 45fc1d6) and in project files at
+  `resume/Hunter-Paramore-Resume-original-Dec-2026.pdf`.
+
+## 2026-12-21 (later still) — New December 2026 résumé on /resume, reused on About
+
+Hunter uploaded a new résumé ("Founding Product Designer · Consumer Mobile & Social · AI-Native Prototyping").
+- `public/assets/Hunter-Paramore-Resume.pdf` replaced with his PDF as-is (light layout, 2 pages).
+- `public/resume.html` (passthrough, same dark styling and structure) now carries the same text: new headline,
+  summary, Mutual & Ark / Paramore.Design / Earlier, "Things I Made Because I Wanted To", four skill groups,
+  Education & Teaching, links (LinkedIn dropped to match the PDF). Added `.job__bullets strong`. Footer: December 2026.
+  **Dropped because the new résumé drops them:** Tree Service, Utah Valley Bride, GolfSheds, brand work, Angel
+  Studios, Tech 9, Paramore Platform, the separate Ark/Nu Skin/Stotion entries.
+- About (streaming `AboutTitle.astro`): "Why Me" is now five episodes. Added the sign-up stats (97% / ~80%), a
+  "Design That Earns Trust" episode (Boost story), Checkin and Hex Quest (1,500+ playtests) in the AI episode,
+  "Lehi, Utah", and Details rebuilt from the résumé's skill groups plus Education and Teaching. Classic About's
+  last story paragraph now names the BFA and teaching.
+- CLAUDE.md's résumé note updated to the new date.
+
+## 2026-12-21 (later) — About page in the streaming (Netflix-style) theme
+
+Hunter: the About page "goes back to the original" look; match the Netflix-style pages. Branch
+`claude/project-thread-kam0nl` now builds on `theme/streaming` (the earlier classic rewrite is carried over).
+- New `src/components/streaming/titles/AboutTitle.astro`, rendered by `src/pages/about.astro` when `STREAMING`,
+  built like the Mutual/Hex Quest title pages: billboard with the headshot (left edge feathered with a mask;
+  portrait on top on phones), badge "About the Creator", name, title-meta ("Available now · 13 years · Design +
+  Code · Utah"), orange tagline "I design it. Then I build it.", the pitch, Email Me / Call buttons (number on
+  desktop, "Call Me" on phones), one `//` line each for business owners and hiring teams; tabs; ratings bar;
+  "Why Me" as four episodes; Details (skills); "Watch the Work" row; an "Up Next" closing card.
+- New `src/styles/about/about-streaming.css` (prefix `ab-`/`abs-`). Reuses site.css classes; no new shared component.
+- Classic `/about` keeps the earlier rewrite and now shows the headshot instead of the empty placeholder.
+- Preview: `npm run dev:streaming`, then /about.
+
+## 2026-12-21 — About page: five-second pitch (proposal on branch, not merged)
+
+Hunter: people glance at About, so within ~5 seconds they should know why to reach out and click contact.
+- `src/pages/about.astro`: the first screen is now the label, the headline "I design it. Then I build it.", a
+  three-sentence lede, **Email me** (primary, mailto with subject) and **Call 541.589.0294** (tel, the number already
+  on `/resume`), one `//` line per audience (business owners / hiring teams, with the résumé link), and a 4-number
+  proof strip (13 yrs, 40k+, 300k+ Figma views, 9 apps). Then "What you get when you call." (3 reasons), the old
+  story paragraphs as "How I got here." (lightly tightened, no facts changed; photo placeholder moved here), skills
+  unchanged, closing with a Call Me button.
+- Fixed: the closing LinkedIn button pointed at bare linkedin.com; now Hunter's profile URL (from the résumé).
+- New `src/styles/about/about.css` (prefix `ab-`), imported in the page. `styles.css` untouched, so no `?v=` bump.
+  The stat strip copies the homepage `.home-stat` look; it could become a shared class/component if Hunter wants.
+- Decision: the page speaks to both audiences (small-business clients and hiring teams) instead of only hiring.
+## 2026-12-21 (round 8): logo cards behave like art
+
+- Hunter: logo cards shouldn't act like the poster tiles (widen, move the title up, show text, zoom the art off-center). The logo is the art and should stay centered.
+- `StreamRow.astro`: tiles with `logo` get `.nf-tile--logo`, no gradient, no text overlay; the brand name is the link's `aria-label`.
+- `site.css` (now `?v=6`): logo tiles keep their size and place on hover/focus. The logo eases up 6% inside the frame (420ms) and the frame gets the same white ring as other tiles plus a soft white glow. Logo padding is now even (18%) since there's no title. Reduced motion turns the zoom off.
+
+---
+
+## 2026-12-19 (round 7): Brands & Logos, Hunter's full list
+
+- Hunter's list, in order: Mutual, Ark, Airsoft Allstars, Paramore Real Estate, Golden Tavern, The Tree Service (confirmed his), Harney County, Paramore Design, Fresh Start Sourdough, Paramore Art Works, Tain, Checkin. `ORDER` in `src/lib/brands.ts` follows it.
+- Added: Airsoft Allstars (`Documents/Hunter/Work/Airsoft Allstars/4x`), Paramore Real Estate (`Claude/Projects/Paramore Real Estate/Logos`), Harney County (Google Drive `2. Work/Freelance (Admire GD)/Harney County/…Final Copies`, its business-card template is the first "In the Wild" mockup), Tain (`Paramore Design/Website/TainIconSq.png`).
+- Not found anywhere on the Mac or Drive: Golden Tavern (only a someday note in ~/Brain), Fresh Start Sourdough, Paramore Art Works. Asked Hunter where they are.
+
+---
+
+## 2026-12-19 (round 6): home spacing, footer, phone buttons, mockup slots
+
+- **Home row order and spacing.** Brands & Logos was rendered after the client-built rows, so it had the rows' big bottom padding above it. It now sits inside the row stack (the rows script in `src/pages/streaming.astro` moves the build-time row in after each render), so its gap matches the others, and it goes just above the last journal row so the journal sits at the bottom.
+- **Footer.** `/streaming` doesn't use Base, so it had no footer. It now has the same footer as every other page. Footers get bottom room for the preview dock.
+- **Even tiles.** Tile titles stop at two lines (three on poster tiles) so a long title can't spill over the art.
+- **Phone buttons.** At ≤820px any group of `.btn`s fills its container: one runs full width, two split evenly, three or more put the first full width and pair the rest. Ghost text links are left alone (`site.css`, now `?v=5`).
+- **Brand mockups.** Brand pages read `public/assets/brands/<slug>/mockups/` at build time and show any images there in an "In the Wild" grid, sorted by file name (`02-hat.jpg` → "Hat"). Empty folders show nothing. Hunter is making the mockups himself.
+
+---
+
+## 2026-12-19 (round 5): Brands & Logos section
+
+**Summary.** Hunter asked for a section showing the logos he's made, each with a preview card and a page of images plus a couple of sentences. Streaming theme only; the classic build is unchanged apart from the new image files under `public/assets/brands/`.
+
+**Added**
+- `src/lib/brands.ts`: one entry per brand (Mutual, Ark, Checkin, Paramore Design, The Tree Service) with meta, blurb, short copy, cover logo + tile color, and the logo set. Add or edit brands here.
+- `src/pages/brands/[slug].astro`: the logo page (logo hero, copy, optional link, logo grid, "More Brands & Logos" row). `getStaticPaths` returns nothing in the classic build.
+- `public/assets/brands/<slug>/`: logo files copied from Hunter's folders (Mutual/Brand & Logos/Brand Update 2024, Mutual/Ark/Ark Logos, Documents/ParamoreDesign*Logo*.png, Checkin/Art Assets, Brandon Tree Project/TreeServiceLogo.svg). SVGs checked for scripts.
+- `StreamRow` items take an optional `logo: {src, bg}` so a tile can show a whole logo on a solid color instead of cover art.
+- "Brands & Logos" row on the streaming home page (built at build time, under the client-rendered rows) and on /work (`/work#brands`).
+
+**Decisions / open**
+- Copy uses only facts already on the site. Asked Hunter whether there are more logos (e.g. a "Sports Transport" logo in the Jim Charter folder) and whether The Tree Service logo is his.
+- Hunter asked whether Checkin is on the site: it's a card in Work, For Business and four home rows, all linking to checkinapp.app, with no case-study page. Offered to build one.
+
+---
+
+## 2026-12-19 (round 4): "finish carpentry" as an analogy + phone fix for Who's watching
+
+- **Copy.** Hunter isn't a carpenter; "finish carpentry" is his analogy for the final polish step of app and site design, especially making AI-generated work feel unique and human. Every place it read like a job title now says "final polish", and the two places that keep the word frame it as an analogy (the About modal and the Fable post synopsis). Files: `src/pages/streaming.astro`, `public/streaming/catalog-data.js` (now `?v=2`). Internal ids like `gap-ai-finish-carpentry` were left as is.
+- **Phone layout.** On the home page the four "Who's watching?" pills were clipped and the byline wrapped around "About me". At ≤820px the pills are now an even two-column grid whose labels can wrap, and the byline stacks with About me under it (`public/streaming/site.css`, now `?v=3`). Checked at 393px: everything fits.
+- **Coming Soon badges.** When a tile opens on hover or a press, its title moves up into the badge's corner, so the badge covered it. The badge now fades out while a tile is hovered, pressed, focused or held (`site.css`, now `?v=4`).
+- **Rule for future copy:** never describe Hunter as a finish carpenter; use the carpentry idea only as an explicit comparison.
+
+---
+
+## 2026-12-18 (round 3): streaming theme, one type system + Mutual and Hex Quest title pages
+
+**Summary.** Hunter said the sub pages still had the old Bebas section headings and orange section text, and asked to move everything to the new style and rewrite the Mutual and Hex Quest copy. Everything is still behind the build-time switch (`PUBLIC_SITE_THEME=streaming`); the classic build was rebuilt and diffed against `origin/main` and matches (same known differences as round 2: `/streaming`, `headshot.jpg`, comments in `/work` and `/blog/`).
+
+**Changed**
+- `public/streaming/site.css` (now `?v=2`): a "one type system" layer.
+  - Bebas only for title art: billboard and page titles (h1), tile titles, modal title, logo.
+  - Every section heading (h2/h3/h4, `.section-title`, row titles, page-specific heading classes on Tree Service, Super Com, UVU, Build, Game UI, Hex Quest) is Space Grotesk 600, sentence case, white.
+  - Orange is kept for actions and signals only (buttons, P badge, active tab, progress, inline links). Labels, kickers, `.accent` words in headings, stat numbers and numbered lists are white or muted white.
+  - Uses `!important` on purpose: each classic page sets its own heading font in a page-scoped style, and this file only loads in the streaming build.
+  - New title-page styles: `.title-hero`, `.title-tabs`, `.title-stats`, `.episodes`, `.wall`, `.details`, `.title-strip`.
+- `src/pages/projects/mutual.astro` and `hex-quest.astro`: `{STREAMING ? <XTitle/> : (<Base>classic</Base>)}`. Classic markup untouched.
+
+**New components / files**
+- `src/components/streaming/titles/MutualTitle.astro`: billboard, Episodes / The Wall / Details tabs, ratings bar, four episodes (The Only Designer, Giving People an Exit, One System Two Apps, Concept to Ship), the 68-image wall as a captioned grid with the lightbox, details panel.
+- `src/components/streaming/titles/HexQuestTitle.astro`: billboard with App Store CTA, Modes (the six gameplay loops as episodes), Every World screenshot shelf, Soundtrack (the live mixer), Behind the Scenes (the five rotation attempts), App Store shelf, Credits.
+- `src/components/HexQuestMixer.astro`: the mixer markup, pulled out of the classic page so both versions share it. The page script still drives it through `data-mixer`.
+- `src/lib/mutual-gallery.ts`: the wall's file list (was inline in the classic page's script) plus a title helper. Both versions import it; edit the list there.
+
+**Decisions**
+- Copy was rewritten only from facts already on the classic pages and /about (nothing new claimed). Mutual's design-system and Ark lines come from /about.
+- The dot-grid stays hidden in the streaming theme (pinboard question closed; Hunter asked to move everything to the new style).
+- On phones the in-page tabs scroll with the page instead of sticking, because the phone top bar is two rows tall.
+
+**Checked**
+- A script sweep of 19 streaming pages for any visible Bebas text or orange text outside links/buttons. What remains is intentional title art (h1 page titles, tile titles, logo).
+- Mutual and Hex Quest at desktop and 375px; wall lightbox opens and closes; Hex Quest loops and mixer still run (no console errors).
+
+**Open**
+- Hunter to review on the phone preview. Other case studies (Tree Service, Keeper, etc.) still use the shared case layout with the new type; they could get title pages too if he likes these.
+
+---
+
+## 2026-12-18 (round 2) — Streaming theme across the whole site + mobile title fix
+
+**Hunter's feedback after viewing on his phone:** liked it; one shelf title wrapped to two lines on
+mobile on one of the personas; asked for the aesthetic on the sub pages, blog, etc.
+
+**Mobile title fix.** On phones the hidden-until-hover arrow pair still took 72px beside each shelf
+title, and the long persona titles (e.g. "Custom AI & Software That Pays for Itself", 335px at 24px)
+didn't fit. Under 820px the arrows are now gone (rows swipe) and titles drop to `--text-lg`.
+Verified at 375px: no title wraps on any of the four personas.
+
+**How the theme now works: a build-time switch, not a fork.**
+- `src/lib/theme.ts` exports `STREAMING`, true only when `PUBLIC_SITE_THEME=streaming`.
+- `npm run dev` / `npm run build` = classic theme (unchanged). `npm run dev:streaming` /
+  `npm run build:streaming` = streaming theme everywhere. So even if this branch were merged, the
+  live site would stay classic until the deploy build opts in.
+- Verified: the classic build of this branch matches the `main` build page for page. The only
+  differences are the new `/streaming` page, the headshot file, and some invisible HTML comments
+  that now render in `/work` and `/blog/` source.
+
+**New (streaming-only) components** — the same tile/row/nav from the approved home, extracted so sub
+pages share them:
+- `src/components/streaming/StreamNav.astro` — top bar on every page: Home (`/streaming`), Work,
+  Journal, About, For Business tabs + Résumé/Contact pills. On phones the tabs become a swipeable
+  second line. The home page's old persona tabs were dropped: they duplicated the "Who's watching?"
+  pills, and one nav across all pages matters more.
+- `src/components/streaming/StreamRow.astro` — a shelf of `.nf-tile` links, rendered at build time
+  (no JS needed). `poster` variant for 4:5 journal covers.
+- `src/lib/streaming-content.ts` — projects straight from the `projects` collection (new YAMLs show
+  up automatically) + a hand-kept list of journal posts (keep it in step with `blog/index.astro`).
+
+**Per page in the streaming theme**
+- `/` redirects to `/streaming`.
+- `/work`: Hex Quest billboard + four shelves (Paramore Originals, Client & Founder Work, Games &
+  Game UI, Personal Builds & Tools), grouped by each project's `label`.
+- `/blog/`: latest-post billboard (cover blurred, because its own typography fought the title) +
+  poster shelf.
+- Every project page (CaseLayout ones and the bespoke Mutual / Tree Service / Hex Quest / Game UI /
+  UVU / Super.com pages): the project's card art becomes a faded cinematic backdrop behind the hero
+  (Base.astro sets `--stream-backdrop` from the collection image), bigger Bebas title, "P" badge
+  label, pill back-link, borderless gallery with white hover ring, and a "More to Watch" shelf.
+- Journal posts: bigger title, "More From the Journal" + "Browse the Work" shelves at the end.
+- `/about`: the real headshot (theme-only) and soft surface cards for skills.
+- All of that styling is `public/streaming/site.css`, scoped under `body.stream-site`. The orange
+  dot-grid canvas is hidden in this theme (flat black lets the artwork lead). Inline links in body
+  copy keep the accent orange.
+
+**Edited shared files (all changes are no-ops unless STREAMING):** `src/layouts/Base.astro`,
+`src/pages/index.astro`, `work.astro`, `blog/index.astro`, `about.astro`, `package.json` (scripts).
+
+**Not themed:** `lehichiropractic/*` (standalone client mock) and the passthrough HTML pages
+(`resume.html`, `mutual-design-system.html`, etc.), which CLAUDE.md says must stay byte-identical.
+
+**Preview:** `npm run dev:streaming -- --host --port 4330`, then the Mac or a phone on the same Wi-Fi.
+
+**Open questions**
+- Should the dot grid come back in some form?
+- Rows repeat flagship projects (Hex Quest/Mutual appear in two shelves), which is Netflix-like;
+  say if it reads as padding.
+
+## 2026-12-18 — Streaming (Netflix-style) theme, preview build on `theme/streaming`
+
+**What this is.** Antigravity (Google's agent IDE) spent 2026-12-16 designing a streaming-platform
+version of the portfolio: a Netflix-style browse page with a "Who's watching?" audience switcher.
+Hunter picked its round-3 concept, `concept-netflix-tv.html`. This session moved that work into the
+repo and rebuilt it as a separate preview page on the site's own design system. **Nothing on the live
+site changed.** All of it is on branch `theme/streaming`; `main` and the deployed site are untouched
+(deploy.yml only runs on pushes to `main`).
+
+**Where the Antigravity files came from.** `~/.gemini/antigravity/scratch/paramore-streaming-wireframes/`.
+Copied verbatim to `docs/streaming-concept/` (Antigravity's own log is renamed
+`ANTIGRAVITY_WORK_STATUS.md` there so it is not confused with this file) and to
+`~/Documents/Claude/Projects/Paramore Design/Antigravity Streaming Concept/`.
+
+**Added**
+- `src/pages/streaming.astro` → `/streaming`. Standalone page: no `Base.astro`, because the streaming
+  chrome (top tabs, billboard, rows) replaces the shared nav and footer. `noindex, nofollow`, linked
+  from nowhere.
+- `public/streaming/streaming.css` — the concept's CSS, ported. Loads after `/css/styles.css`.
+- `public/streaming/catalog-data.js` — Antigravity's content file (14 real projects/posts plus 8
+  "Coming soon" idea slates), with every `https://paramore.design/...` URL rewritten to a local path.
+  All 14 images already exist in `public/assets/`.
+
+**Design-system decisions (the main change from Antigravity's version)**
+- Antigravity used Outfit + Inter and its own palette. Swapped to the site's tokens: Bebas Neue for
+  display (weight 400, `letter-spacing: 0`, per DESIGN.md), Space Grotesk for body, `--color-*`
+  surfaces and accent, `--radius-*`, `--ease-out`. Display sizes were bumped because Bebas is condensed.
+- Antigravity's `.nf-btn` buttons were dropped. CTAs use the site's `.btn--primary` (orange) and
+  `.btn--secondary`. The one adaptation is a theme-scoped override that gives `.btn--secondary` a
+  translucent dark fill so it reads on top of artwork.
+- Small meta text uses 56% white instead of `--color-text-tertiary` (#666), which fails AA here.
+- Added `prefers-reduced-motion` handling. No shared component or token was created or changed; every
+  new class is stream-only (`nf-*`, `row*`, `creator-*`, `modal-*`, `who-*`) or scoped under
+  `body.stream`. Checked for collisions with `styles.css`: none.
+- The bottom-right dock keeps an "Idea slates" toggle so the Coming Soon cards can be hidden, and a
+  link back to the live site.
+
+**Connections.** The page reads `catalog-data.js`, not the `projects` content collection, so a new
+project YAML will NOT show up here yet. If this theme goes forward, wiring the rows to the collection
+is the first refactor.
+
+**How to preview**
+```
+cd ~/Documents/ParamoreDesign-streaming   # the branch's worktree
+npm run dev                                # then open http://localhost:4321/streaming
+```
+
+**Open questions / next steps**
+- Hunter's review of the preview, then a list of changes.
+- Headshot added (same day): `~/Desktop/HunterAvatar.png` resized to 800px JPEG at `public/assets/images/headshot.jpg`, the path `about.astro`'s placeholder comment already names, so the live About page can use it later too.
+- The 8 idea slates (GolfSheds, Utah Valley Bride, Ark Dating, etc.) are Antigravity's content
+  suggestions, not real pages. Decide which to write and which to drop before anything ships.
+- Decide whether this becomes the homepage, an alternate route, or stays a concept.
+
 ## 2026-11-24 — Hex Quest buttons link straight to the App Store
 
 Hunter tapped "Get it on the App Store" and landed on TestFlight. The buttons went through

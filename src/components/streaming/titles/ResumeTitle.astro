@@ -1,0 +1,118 @@
+---
+/**
+ * The résumé as a streaming "title page" (streaming theme only).
+ * Billboard → ratings bar → Experience (episodes) → Made for Fun → Skills &
+ * Education → Up Next. Wording comes from src/lib/resume.ts, unchanged.
+ */
+import Base from '../../../layouts/Base.astro';
+import { resume as r } from '../../../lib/resume';
+import '../../../styles/about/about-streaming.css';
+import '../../../styles/resume/resume-streaming.css';
+
+const pdf = '/assets/Hunter-Paramore-Resume.pdf';
+const mailto = `mailto:${r.email}?subject=Your%20r%C3%A9sum%C3%A9`;
+---
+<Base
+  title={"Résumé · Hunter Paramore · Paramore.Design"}
+  description={`${r.name}, ${r.headline}. ${r.summary.split('. ')[0]}.`}
+>
+  <section class="title-hero ab-title-hero" aria-labelledby="titleName">
+    <img class="title-hero__img ab-title-hero__img" src="/assets/images/headshot.jpg" alt="" fetchpriority="high" />
+    <div class="title-hero__fade ab-title-hero__fade"></div>
+    <div class="title-hero__body">
+      <div class="nf-series-badge"><span>P</span> Résumé · Updated {r.updated}</div>
+      <h1 class="title-hero__name" id="titleName">{r.name}</h1>
+      <p class="title-meta">
+        <span class="title-meta__match">Available now</span>
+        <span>Lehi, UT</span><span>US remote, Pacific hours</span>
+      </p>
+      <p class="rs-headline">{r.headline}</p>
+      <p class="title-hero__synopsis">{r.summary}</p>
+      <div class="stage-hero__btns">
+        <a class="btn btn--primary" href={pdf} download>&#8595; Download PDF</a>
+        <a class="btn btn--secondary" href={mailto}>Email Me</a>
+        <a class="btn btn--secondary" href={r.phone.href}><span class="ab-call__long">Call {r.phone.label}</span><span class="ab-call__short">Call Me</span></a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="title-tabs" aria-label="On this page">
+    <a href="#experience">Experience</a>
+    <a href="#made">Made for Fun</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+  </nav>
+
+  <section class="title-stats" aria-label="By the numbers">
+    <div><b>10 yrs</b><span>as Mutual's only designer</span></div>
+    <div><b>40k+</b><span>marriages from Mutual</span></div>
+    <div><b>97%</b><span>reached a complete profile after the sign-up rebuild</span></div>
+    <div><b>300k+</b><span>views of the Zelda UI kit on Figma</span></div>
+  </section>
+
+  <section class="title-section" id="experience" aria-labelledby="expHead">
+    <h2 class="title-section__head" id="expHead">Experience</h2>
+    <ol class="episodes">
+      {r.experience.map((job, i) => (
+        <li class="episode">
+          <span class="episode__n">{i + 1}</span>
+          <div class="episode__thumb">
+            {job.image ? <img src={job.image} alt="" loading="lazy" /> : <div class="rs-slate" aria-hidden="true">{job.org}</div>}
+          </div>
+          <div class="episode__text">
+            <div class="episode__top">
+              <h3 class="episode__title">{job.org}</h3>
+              <span class="episode__meta">{job.dates}</span>
+            </div>
+            <p class="rs-role">{job.title}</p>
+            <ul class="rs-bullets">
+              {job.bullets.map((b) => <li>{b.lead && <strong>{b.lead} </strong>}{b.text}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="title-section" id="made" aria-labelledby="madeHead">
+    <h2 class="title-section__head" id="madeHead">Things I Made Because I Wanted To</h2>
+    <ol class="episodes episodes--short">
+      {r.madeForFun.map((p, i) => (
+        <li class="episode">
+          <span class="episode__n">{i + 1}</span>
+          <div class="episode__thumb"><img src={p.image} alt="" loading="lazy" /></div>
+          <div class="episode__text">
+            <div class="episode__top"><h3 class="episode__title">{p.name}</h3></div>
+            <p class="episode__body">{p.text}</p>
+            <a class="episode__link" href={p.href}>See it &rarr;</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="title-section" id="skills" aria-labelledby="skillsHead">
+    <h2 class="title-section__head" id="skillsHead">Skills</h2>
+    <dl class="details details--credits">
+      {r.skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="title-section title-details" id="education" aria-labelledby="eduHead">
+    <h2 class="title-section__head" id="eduHead">Education &amp; Teaching</h2>
+    <p class="rs-edu">{r.education}</p>
+  </section>
+
+  <section class="ab-closing" id="contact" aria-labelledby="contactHead">
+    <div class="nf-series-badge"><span>P</span> Up Next</div>
+    <h2 class="ab-closing__title" id="contactHead">Let's talk.</h2>
+    <p class="ab-closing__line">
+      {r.email} · {r.phone.label} · {r.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}
+    </p>
+    <div class="stage-hero__btns">
+      <a class="btn btn--primary" href={mailto}>Email Me</a>
+      <a class="btn btn--secondary" href={pdf} download>Download PDF</a>
+      <a class="btn btn--secondary" href="/work">See the Work</a>
+    </div>
+  </section>
+</Base>

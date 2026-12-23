@@ -3,6 +3,11 @@ import { getCollection } from 'astro:content';
 import ProjectCard from '../components/ProjectCard.astro';
 import HeroFlow from '../components/HeroFlow.astro';
 import Base from '../layouts/Base.astro';
+import { STREAMING } from '../lib/theme';
+import StreamingHome from './streaming.astro';
+
+// Streaming theme: the homepage IS the streaming browse page, rendered here (not a
+// redirect) so / stays the indexable home page in production.
 
 // Usual order, except the small-business client work sits as its own row right after
 // Mutual Design System (Hunter, 2026-11-24: lower down than leading the grid, as it did
@@ -20,6 +25,7 @@ const projects = [
 ];
 ---
 
+{STREAMING ? <StreamingHome live /> : (
 <Base
   title={"Hunter Paramore · AI & Tech Help for Utah Small Businesses · Paramore.Design"}
   description={"Hunter Paramore is the AI and tech guy for Utah small businesses: websites, custom apps, and AI tools that save time and bring in customers. 13 years designing and building apps."}
@@ -52,7 +58,7 @@ const projects = [
         </div>
         <div class="home-stat">
           <div class="home-stat__value">9</div>
-          <div class="home-stat__label">Apps of my own that I designed, built and launched myself.</div>
+          <div class="home-stat__label">Apps I designed, built and launched.</div>
         </div>
       </div>
       <!-- Availability: a business owner&apos;s first question is &quot;are you taking clients?&quot; (job search lives on /resume) -->
@@ -143,8 +149,7 @@ const projects = [
       <span class="section-label">About</span>
       <h2 id="about-heading" style="margin-bottom: var(--space-lg);" class="section-title">You&rsquo;ll work with me.</h2>
       <p class="home-about__text">
-        I design and build everything myself, so the person you talk to is the person doing the
-        work. I start by looking at your business the way a customer would, and I fix whatever
+        I design and build the work, so the person you talk to is the person doing it. I start by looking at your business the way a customer would, and I fix whatever
         gets in their way first. A local shop gets the same care I&rsquo;ve put into apps used by
         thousands of people.
       </p>
@@ -193,6 +198,7 @@ const projects = [
 
   <!-- Footer -->
 </Base>
+)}
 
 <style is:global>
     /* ---------- Hero: hard-left, wide headline, momentum into work ---------- */

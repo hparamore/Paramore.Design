@@ -18,6 +18,11 @@ interface Props {
 
 const { title, description, activePath, footerMargin = false } = Astro.props;
 
+import { STREAMING } from '../lib/theme';
+import StreamNav from '../components/streaming/StreamNav.astro';
+import StreamRow from '../components/streaming/StreamRow.astro';
+import { projectItems, journalPosts } from '../lib/streaming-content';
+
 const links = [
   { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
@@ -30,6 +35,15 @@ const links = [
 const trim = (p: string) => (p.length > 1 ? p.replace(/\/$/, '') : p);
 const current = trim(activePath ?? Astro.url.pathname);
 const isActive = (href: string) => trim(href) === current;
+
+// Streaming theme only: project pages get their card art as a cinematic
+// backdrop behind the hero, and every detail page ends with a browse row.
+const path = trim(Astro.url.pathname);
+const allProjects = STREAMING ? await projectItems() : [];
+const thisProject = allProjects.find((p) => trim(p.href) === path || trim(p.href) === `${path}.html`);
+const isProjectPage = path.startsWith('/projects/') || path === '/uvu' || path === '/super-com';
+const isPostPage = path.startsWith('/blog/posts/');
+const moreProjects = allProjects.filter((p) => p !== thisProject);
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -43,8 +57,14 @@ const isActive = (href: string) => trim(href) === current;
   <!-- GoatCounter analytics; off until the code is set in public/js/analytics.js -->
   <script is:inline src="/js/analytics.js" defer></script>
   <slot name="head" />
+  {STREAMING && <link rel="stylesheet" href="/streaming/streaming.css?v=2">}
+  {STREAMING && <link rel="stylesheet" href="/streaming/site.css?v=6">}
 </head>
-<body>
+<body
+  class:list={[{ stream: STREAMING, 'stream-site': STREAMING, 'has-backdrop': STREAMING && thisProject?.image }]}
+  style={STREAMING && thisProject?.image ? `--stream-backdrop: url('${thisProject.image}');` : undefined}
+>
+  {STREAMING ? <StreamNav active={activePath} /> : (
   <nav class="nav" id="nav" aria-label="Main navigation">
     <div class="nav__inner">
       <a href="/" class="nav__logo">Paramore<span class="dot">.</span>Design</a>
@@ -65,8 +85,19 @@ const isActive = (href: string) => trim(href) === current;
     </div>
     <div class="nav__overlay" id="navOverlay"></div>
   </nav>
+  )}
 
   <slot />
+
+  {STREAMING && (isProjectPage || isPostPage) && (
+    <div class="rows rows--more">
+      {isPostPage && (
+        <StreamRow id="more-journal" title="More From the Journal" variant="poster"
+          items={journalPosts.filter((p) => trim(p.href) !== path)} />
+      )}
+      <StreamRow id="more-work" title={isPostPage ? 'Browse the Work' : 'More to Watch'} items={moreProjects} />
+    </div>
+  )}
 
   <footer class="footer" style={footerMargin ? 'margin-top: var(--space-4xl);' : undefined}>
     <div class="container">
