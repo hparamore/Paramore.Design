@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
-# Regenerate assets/Hunter-Paramore-Resume.pdf from resume.html
+# Regenerate public/assets/Hunter-Paramore-Resume.pdf from the printable résumé page
+# (src/pages/resume/print.astro, wording in src/lib/resume.ts). Builds the site first.
 # Usage: ./build-resume.sh
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-HTML="$ROOT/public/resume.html"
+HTML="$ROOT/dist/resume/print/index.html"
+(cd "$ROOT" && npm run build >/dev/null)
 PDF="$ROOT/public/assets/Hunter-Paramore-Resume.pdf"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 if [[ ! -f "$HTML" ]]; then
-  echo "❌ resume.html not found at $HTML"
+  echo "❌ printable résumé not built at $HTML"
   exit 1
 fi
 
@@ -26,6 +28,8 @@ echo "📄 Building resume PDF..."
   --headless=new \
   --disable-gpu \
   --no-pdf-header-footer \
+  --export-tagged-pdf \
+  --generate-pdf-document-outline \
   --print-to-pdf="$PDF" \
   --print-to-pdf-no-header \
   "file://$HTML" 2>&1 | tail -1
@@ -35,7 +39,7 @@ if [[ -f "$PDF" ]]; then
   echo "✅ Done — $PDF ($SIZE)"
   echo ""
   echo "Next: commit and push"
-  echo "  git add public/resume.html public/assets/Hunter-Paramore-Resume.pdf"
+  echo "  git add src/lib/resume.ts public/resume.html public/assets/Hunter-Paramore-Resume.pdf"
   echo "  git commit -m \"chore: update resume content\""
   echo "  git push origin main"
 else

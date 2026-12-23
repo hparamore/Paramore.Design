@@ -1,3 +1,60 @@
+## 2026-12-23 (later still) — Site-wide rewording + the streaming theme goes live
+
+**Rewording (Hunter: "yes to rewording things across my site").** "Mine / owned / my own / every pixel" lines now say
+what Hunter did and what it led to:
+- Streaming About ("Proven at Scale"), the "9 apps" stat (About both themes, classic home), classic home "You'll work
+  with me" ("I design and build the work, so the person you talk to is the person doing it"), streaming Mutual title
+  page (episode 1 and synopsis), `src/lib/brands.ts` (Mutual, Checkin, Paramore Design blurbs), classic Mutual case
+  study (paragraph and stat), Build page Mutual card, and `public/streaming/catalog-data.js` (Mutual tagline and
+  caption, Checkin tagline and synopsis, Hex Quest synopsis; bumped to `?v=3`).
+- Left alone: "Solo designer / Solo, Design & Build" role labels (facts, not ownership claims), first-person
+  narrative in blog posts, and the passthrough job pitches `public/clozd.html` ("I've owned every step of the loop")
+  and `public/veras.html` ("I own outcomes"), which are one-off application artifacts.
+
+**Going live (Hunter: "yes to pushing the Netflix version of my site to production").**
+- `.github/workflows/deploy.yml` now runs `npm run build:streaming`. To go back: change it to `npm run build`. The
+  last classic deploy was main at commit 5cbe08f.
+- In the streaming build `/` now renders the streaming browse page itself (`index.astro` imports
+  `streaming.astro` with `live`), instead of redirecting to `/streaming`. With `live` it gets a real title,
+  description and canonical, no noindex, and the prototype dock is hidden. The nav's Home tab and logo point to `/`.
+- Known gap (from the Mac thread): Golden Tavern, Fresh Start Sourdough and Paramore Art Works aren't in Brands &
+  Logos yet, because there are no logo files.
+
+## 2026-12-23 (later) — Résumé wording: "I designed…" instead of "mine"
+
+Hunter doesn't like the "mine mine mine" framing; lines should say what he did and what it led to. Changed in
+`src/lib/resume.ts` (streaming /resume + PDF) and mirrored in `public/resume.html`; PDF rebuilt:
+- Summary: "so every screen people spent their time in was mine: …" → "I designed the screens people spent their time
+  in: …"; "design and build my own consumer apps" → "design and build consumer apps".
+- Sign-up: "I sat with members…, drew two competing flows and tested them" → "I researched it by sitting with members…,
+  then prototyped two competing flows and tested them head to head" (outcome kept: 97% / ~80%).
+- Ark: "I owned the research, the brand and the end-to-end product design" → "I researched the audience, designed the
+  brand and the product end to end". No outcome beyond "top 5 Christian dating app" exists in his material.
+- Checkin: "Designed, written… and shipped to both stores on my own" → "I designed it, wrote it… and shipped it to both
+  stores". No usage numbers in his material.
+- Paramore.Design role: "own consumer apps" → "consumer apps".
+- Not changed (About page, flagged to Hunter): AboutTitle "Proven at Scale" still says "every screen … was mine"; the
+  "9 apps of my own" stat on both About versions.
+
+## 2026-12-23 — Résumé as a streaming page + plain printable PDF
+
+Hunter: see the Netflix look on the résumé, and make the printable version "tasteful yet boring": nice type and
+spacing, very accessible, easy for AI readers.
+- **One source for the wording:** `src/lib/resume.ts` (the December 2026 résumé, wording unchanged).
+  `public/resume.html` (passthrough, dark) still carries its own copy of the same text; change both.
+- **Streaming `/resume`:** `src/components/streaming/titles/ResumeTitle.astro` + `src/styles/resume/resume-streaming.css`
+  (`rs-`, reuses the About hero from `about-streaming.css`): headshot billboard, headline, summary, Download PDF /
+  Email / Call, ratings bar, Experience as episodes, "Things I Made Because I Wanted To", Skills, Education, Up Next.
+- **Route:** the `/resume` redirect moved from `astro.config.mjs` to `src/pages/resume/index.astro`, which emits the
+  same redirect page in the classic build and the title page in the streaming build.
+- **Printable PDF:** `src/pages/resume/print.astro` (unlisted, noindex): one column, black on white, Space Grotesk,
+  real h1/h2/h3/lists in reading order, dates as text, orange only as a rule. `public/assets/Hunter-Paramore-Resume.pdf`
+  is now printed from it as a **tagged** PDF with an outline and title/author set (2 pages). `build-resume.sh` now
+  builds the site and prints this page with Chrome's `--export-tagged-pdf --generate-pdf-document-outline`.
+  Adds a "Summary" heading the original didn't have; no wording changed.
+- **Hunter's original PDF** is in git history (commit 45fc1d6) and in project files at
+  `resume/Hunter-Paramore-Resume-original-Dec-2026.pdf`.
+
 ## 2026-12-21 (later still) — New December 2026 résumé on /resume, reused on About
 
 Hunter uploaded a new résumé ("Founding Product Designer · Consumer Mobile & Social · AI-Native Prototyping").

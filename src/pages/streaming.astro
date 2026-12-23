@@ -16,14 +16,28 @@
 import StreamNav from '../components/streaming/StreamNav.astro';
 import StreamRow from '../components/streaming/StreamRow.astro';
 import { brandItems } from '../lib/brands';
+
+// live: rendered as the real homepage by src/pages/index.astro in the streaming build.
+// Then it is indexable, has the site's real title, and drops the prototype dock.
+const live = Astro.props.live === true;
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Paramore.Design · Streaming theme (preview)</title>
+  {live ? (
+    <>
+      <title>Hunter Paramore · Product Designer &amp; Builder · Paramore.Design</title>
+      <meta name="description" content="Hunter Paramore designs and builds apps, games, brands and tools. Ten years as the only designer behind Mutual, the #1 LDS dating app. Browse the work like a streaming catalog." />
+      <link rel="canonical" href="https://paramore.design/" />
+    </>
+  ) : (
+    <>
+      <meta name="robots" content="noindex, nofollow">
+      <title>Paramore.Design · Streaming theme (preview)</title>
+    </>
+  )}
   <link rel="stylesheet" href="/css/styles.css?v=9">
   <link rel="stylesheet" href="/streaming/streaming.css?v=2">
   <link rel="stylesheet" href="/streaming/site.css?v=6">
@@ -32,7 +46,7 @@ import { brandItems } from '../lib/brands';
 <body class="stream stream-site">
 
   <!-- Same top bar as every page in the streaming theme -->
-  <StreamNav active="/streaming" />
+  <StreamNav active={live ? "/" : "/streaming"} />
 
   <!-- FULL-BLEED CINEMA HERO -->
   <section class="stage-hero" aria-label="Featured">
@@ -92,13 +106,13 @@ import { brandItems } from '../lib/brands';
   </div>
 
   <!-- QUIET BOTTOM-RIGHT SWITCHER -->
-  <div class="concept-dock" aria-label="Prototype switcher">
+  <div class="concept-dock" aria-label="Prototype switcher" hidden={live} style={live ? "display:none" : undefined}>
     <span class="here">Streaming theme · preview</span>
     <button id="toggleSlates">Idea slates: ON</button>
     <a href="/">Live site</a>
   </div>
 
-  <script is:inline src="/streaming/catalog-data.js?v=2"></script>
+  <script is:inline src="/streaming/catalog-data.js?v=3"></script>
   <script is:inline>
     (() => {
       const DATA = window.PARAMORE_CATALOG;

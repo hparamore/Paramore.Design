@@ -1,0 +1,12 @@
+---
+/**
+ * /resume. Streaming build: the résumé as a title page. Classic build: the
+ * same redirect as before to the passthrough public/resume.html (it used to
+ * live in astro.config.mjs; it moved here so the streaming build can own the route).
+ */
+import { STREAMING } from '../../lib/theme';
+import ResumeTitle from '../../components/streaming/titles/ResumeTitle.astro';
+---
+{STREAMING ? <ResumeTitle /> : (
+  <Fragment set:html={`<!doctype html><title>Redirecting to: /resume.html</title><meta http-equiv="refresh" content="0;url=/resume.html"><meta name="robots" content="noindex"><link rel="canonical" href="https://paramore.design/resume.html"><body><a href="/resume.html">Redirecting from <code>/resume/</code> to <code>/resume.html</code></a></body>`} />
+)}
