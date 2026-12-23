@@ -123,7 +123,9 @@ const live = Astro.props.live === true;
       const state = {
         // Kept for the visit, so coming back from a page lands on the same shelves.
         profileId: PD.session.get("pd-profile") || "all",
-        showGaps: true
+        // Idea slates ("Coming Soon" tiles with planning notes) are for the preview
+        // page only. Hidden on the live site until the projects are real (Hunter, 2026-12-23).
+        showGaps: !document.querySelector(".concept-dock").hidden
       };
 
       const el = {

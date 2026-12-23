@@ -28,8 +28,9 @@ existing components.
   (`localStorage` key `pd-progress`). Opening one resumes the spot and offers "Start over".
 - **Artwork** fades in over the dark tile while it loads.
 
-**Known gap:** the live homepage's "Coming Soon" previews still show the prototype's internal notes ("Recommended Addition").
-Not changed; raised with Hunter.
+**"Coming Soon" tiles hidden (Hunter: "yes, and hide those").** The live homepage no longer shows the idea slates or their planning
+notes. They remain in `public/streaming/catalog-data.js` (`isGap: true`) and on the `/streaming` preview page. When a project becomes
+real, set `isGap: false` and give it an image, a `url` and visitor-facing copy.
 
 ## 2026-12-23 — Interaction polish review (recommendations only, nothing built)
 
