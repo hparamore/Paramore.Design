@@ -13,7 +13,7 @@ what Hunter did and what it led to:
 
 **Going live (Hunter: "yes to pushing the Netflix version of my site to production").**
 - `.github/workflows/deploy.yml` now runs `npm run build:streaming`. To go back: change it to `npm run build`. The
-  last classic deploy is tagged `classic-site-2026-12-23`.
+  last classic deploy was main at commit 5cbe08f.
 - In the streaming build `/` now renders the streaming browse page itself (`index.astro` imports
   `streaming.astro` with `live`), instead of redirecting to `/streaming`. With `live` it gets a real title,
   description and canonical, no noindex, and the prototype dock is hidden. The nav's Home tab and logo point to `/`.
