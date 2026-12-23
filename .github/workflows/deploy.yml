@@ -39,7 +39,7 @@ jobs:
       - run: npm ci
       # The live site uses the streaming (Netflix-style) theme since 2026-12-23 (Hunter).
       # To go back to the classic theme, change this to `npm run build`.
-      # The last classic deploy is tagged `classic-site-2026-12-23`.
+      # The last classic deploy was main at commit 5cbe08f.
       - run: npm run build:streaming
       - uses: actions/upload-pages-artifact@v3
         with:

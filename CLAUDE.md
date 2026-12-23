@@ -40,7 +40,7 @@ must NOT be converted to components or content collections:
 ## Live theme
 Since 2026-12-23 the live site is built with the **streaming (Netflix-style) theme**
 (`npm run build:streaming`, set in `.github/workflows/deploy.yml`). Preview it with `npm run dev:streaming`.
-`npm run dev` / `npm run build` still give the classic theme. Rollback: tag `classic-site-2026-12-23`.
+`npm run dev` / `npm run build` still give the classic theme. Rollback: switch that line back to `npm run build` (last classic deploy: main at 5cbe08f).
 
 ## Design System
 All in `css/styles.css`. Uses CSS custom properties (tokens):
