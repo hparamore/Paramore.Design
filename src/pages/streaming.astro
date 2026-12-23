@@ -40,7 +40,8 @@ const live = Astro.props.live === true;
   )}
   <link rel="stylesheet" href="/css/styles.css?v=9">
   <link rel="stylesheet" href="/streaming/streaming.css?v=2">
-  <link rel="stylesheet" href="/streaming/site.css?v=6">
+  <link rel="stylesheet" href="/streaming/site.css?v=7">
+  <link rel="stylesheet" href="/streaming/motion.css?v=1">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 </head>
 <body class="stream stream-site">
@@ -113,14 +114,18 @@ const live = Astro.props.live === true;
   </div>
 
   <script is:inline src="/streaming/catalog-data.js?v=3"></script>
+  <script is:inline src="/streaming/remote.js?v=1"></script>
   <script is:inline>
     (() => {
       const DATA = window.PARAMORE_CATALOG;
       const byId = Object.fromEntries(DATA.items.map(i => [i.id, i]));
 
       const state = {
-        profileId: "all",
-        showGaps: true
+        // Kept for the visit, so coming back from a page lands on the same shelves.
+        profileId: PD.session.get("pd-profile") || "all",
+        // Idea slates ("Coming Soon" tiles with planning notes) are for the preview
+        // page only. Hidden on the live site until the projects are real (Hunter, 2026-12-23).
+        showGaps: !document.querySelector(".concept-dock").hidden
       };
 
       const el = {
@@ -139,6 +144,10 @@ const live = Astro.props.live === true;
         modalX: document.getElementById("modalX"),
         toggleSlates: document.getElementById("toggleSlates")
       };
+
+      // The site's own pages open in this tab, so Escape (or Back) returns here.
+      // Other sites and the standalone .html pages, which have no nav, get a new one.
+      const sameTab = (url) => url.startsWith("/") && !url.endsWith(".html");
 
       function getProfile() {
         return DATA.profiles.find(p => p.id === state.profileId) || DATA.profiles[0];
@@ -169,6 +178,12 @@ const live = Astro.props.live === true;
       }
 
       function renderWho() {
+        // Built once, then updated in place, so the pressed pill keeps focus.
+        const built = [...el.whoPills.querySelectorAll(".who-pill")];
+        if (built.length) {
+          built.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === state.profileId)));
+          return;
+        }
         el.whoPills.innerHTML = DATA.profiles.map(p => `
           <button class="who-pill" data-p="${p.id}" aria-pressed="${p.id === state.profileId}">
             <span class="who-pill__dot" style="background:${p.avatarColor};">${p.avatar}</span>
@@ -177,11 +192,27 @@ const live = Astro.props.live === true;
         `).join("");
 
         el.whoPills.querySelectorAll(".who-pill").forEach(btn => {
-          btn.addEventListener("click", () => {
-            state.profileId = btn.dataset.p;
-            renderAll();
-          });
+          btn.addEventListener("click", () => switchProfile(btn.dataset.p));
         });
+      }
+
+      // Crossfade the hero and shelves. The new hero art is loaded first (for up
+      // to 400ms) so the fade never lands on an empty billboard.
+      let wanted = state.profileId;
+      async function switchProfile(id) {
+        if (id === wanted) return;
+        wanted = id;
+        PD.session.set("pd-profile", id);
+        const next = byId[(DATA.profiles.find(p => p.id === id) || {}).heroId];
+        if (next && next.image) {
+          const art = new Image();
+          art.src = next.image;
+          await Promise.race([art.decode().catch(() => {}), new Promise(r => setTimeout(r, 400))]);
+        }
+        if (wanted !== id) return; // another pill was pressed meanwhile
+        state.profileId = id;
+        if (document.startViewTransition) document.startViewTransition(renderAll);
+        else renderAll();
       }
 
       const aboutByProfile = {
@@ -265,7 +296,7 @@ const live = Astro.props.live === true;
           <div class="stage-hero__btns">
             <a class="btn btn--primary" href="mailto:${DATA.brand.email}">Email Hunter</a>
             <a class="btn btn--secondary" href="${DATA.brand.resumeUrl}" target="_blank" rel="noopener">View Résumé (PDF) →</a>
-            <a class="btn btn--secondary" href="/about" target="_blank" rel="noopener">Current About Page</a>
+            <a class="btn btn--secondary" href="/about">Current About Page</a>
           </div>
 
           <div class="modal-grid">
@@ -301,9 +332,7 @@ const live = Astro.props.live === true;
           </div>
         `;
 
-        el.modalBg.classList.add("open");
-        document.body.style.overflow = "hidden";
-        el.modalX.focus();
+        showModal(document.activeElement);
       }
 
       function renderRows() {
@@ -325,7 +354,7 @@ const live = Astro.props.live === true;
               </div>
               <div class="row__scroller" id="nf-${shelf.id}">
                 ${items.map(item => `
-                  <button class="nf-tile" data-open="${item.id}">
+                  <button class="nf-tile" data-open="${item.id}"${item.url ? ` data-href="${item.url}"` : ""}>
                     ${item.image
                       ? `<img class="nf-tile__img" src="${item.image}" alt="${item.title}" loading="lazy" />`
                       : `<div class="nf-slate"></div>`}
@@ -360,8 +389,9 @@ const live = Astro.props.live === true;
         }
 
         el.rows.querySelectorAll("[data-open]").forEach(btn => {
-          btn.addEventListener("click", () => openModal(btn.dataset.open));
+          btn.addEventListener("click", () => openModal(btn.dataset.open, btn));
         });
+        PD.decorate(el.rows);
 
         el.rows.querySelectorAll(".row-arrow").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -374,7 +404,7 @@ const live = Astro.props.live === true;
         if (fullAboutBtn) fullAboutBtn.addEventListener("click", openAboutModal);
       }
 
-      function openModal(id) {
+      function openModal(id, opener = document.activeElement) {
         const item = byId[id];
         if (!item) return;
 
@@ -392,7 +422,7 @@ const live = Astro.props.live === true;
           <p class="modal-sub">${item.eyebrow}  ·  ${item.year}  ·  ${item.runtime}</p>
           <div class="stage-hero__btns">
             ${item.url
-              ? `<a class="btn btn--primary" href="${item.url}" target="_blank" rel="noopener">Read Full Story →</a>`
+              ? `<a class="btn btn--primary" href="${item.url}"${sameTab(item.url) ? "" : ` target="_blank" rel="noopener"`}>Read Full Story →</a>`
               : `<a class="btn btn--primary" href="mailto:${DATA.brand.email}?subject=${encodeURIComponent('Building: ' + item.title)}">Build This Next</a>`}
             <a class="btn btn--secondary" href="mailto:${DATA.brand.email}?subject=${encodeURIComponent('About: ' + item.title)}">Message Hunter</a>
           </div>
@@ -435,15 +465,150 @@ const live = Astro.props.live === true;
           b.addEventListener("click", () => openModal(b.dataset.rel));
         });
 
+        showModal(opener);
+      }
+
+      /* ---------- Preview window: opening, closing, focus ----------
+         Opened from a tile, the window starts as that tile's artwork (same crop,
+         same place) and grows into the full window; closing runs it backwards.
+         Opened from a button, or with reduced motion, it simply fades. */
+      const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+      const box = el.modalBg.querySelector(".modal-box");
+      let source = null;     // what opened the window, gets focus back
+      let running = [];      // animations in flight
+      const isOpen = () => el.modalBg.classList.contains("open");
+      const setInert = (on) => {
+        [...document.body.children].forEach(n => {
+          if (n !== el.modalBg && !n.matches("script, .toast")) n.inert = on;
+        });
+      };
+
+      // Keyframe that squeezes the window onto a tile's artwork.
+      function asTile(tile) {
+        const t = tile.getBoundingClientRect();
+        const b = box.getBoundingClientRect();
+        const art = el.modalMedia.offsetHeight;
+        const s = Math.max(t.width / b.width, t.height / art);
+        const x = (b.width - t.width / s) / 2;
+        const top = (art - t.height / s) / 2;
+        const bottom = b.height - top - t.height / s;
+        const radius = parseFloat(getComputedStyle(tile).borderTopLeftRadius) || 0;
+        return {
+          transform: `translate(${t.left - b.left - x * s}px, ${t.top - b.top - top * s}px) scale(${s})`,
+          clipPath: `inset(${top}px ${x}px ${bottom}px ${x}px round ${radius / s}px)`,
+        };
+      }
+      const asWindow = () => ({
+        transform: "none",
+        clipPath: `inset(0px 0px 0px 0px round ${getComputedStyle(box).borderTopLeftRadius})`,
+      });
+      const onScreen = (n) => {
+        const r = n.getBoundingClientRect();
+        return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+      };
+      const fromTile = () => !PD.calm.matches && source && source.isConnected
+        && source.matches(".nf-tile") && source.querySelector("img") && onScreen(source);
+      const play = (node, frames, options) => {
+        const a = node.animate(frames, { easing: EASE, fill: "both", ...options });
+        running.push(a);
+        return a;
+      };
+      const settle = () => { running.forEach(a => a.cancel()); running = []; };
+
+      function showModal(opener) {
+        const first = () => el.modalInner.querySelector(".btn--primary") || el.modalX;
+        // "Continue" instead of "Read" when this story is part-read.
+        const cta = el.modalInner.querySelector("a.btn--primary");
+        const read = cta && PD.progress()[PD.hrefPath(cta.href)];
+        if (PD.partial(read) && !cta.target) cta.textContent = "Continue Reading →";
+
+        // "More Like This" swaps what is inside the window that's already open.
+        if (isOpen()) {
+          box.scrollTop = 0;
+          play(el.modalInner, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "none" });
+          play(el.modalMedia, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "none" });
+          first().focus({ preventScroll: true });
+          return;
+        }
+
+        settle();
+        if (source) source.classList.remove("is-source");
+        source = opener && opener !== document.body ? opener : null;
         el.modalBg.classList.add("open");
+        box.scrollTop = 0;
         document.body.style.overflow = "hidden";
-        el.modalX.focus();
+
+        const dim = getComputedStyle(el.modalBg);
+        play(el.modalBg,
+          [{ backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)" },
+           { backgroundColor: dim.backgroundColor, backdropFilter: dim.backdropFilter }],
+          { duration: 260 });
+        let main;
+        if (fromTile()) {
+          const start = asTile(source);
+          main = play(box, [start, asWindow()], { duration: 500 });
+          play(el.modalInner, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 90 });
+          play(el.modalX, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 160 });
+          source.classList.add("is-source");
+        } else {
+          main = play(box, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+        }
+        main.finished.then(settle, () => {});
+
+        setInert(true);
+        first().focus({ preventScroll: true });
       }
 
       function closeModal() {
+        if (!isOpen()) return;
+        settle();
+        const back = source;
+        const shrink = fromTile() && box.scrollTop < 40;
+        const to = shrink ? asTile(back) : null;
         el.modalBg.classList.remove("open");
+        el.modalBg.style.display = "flex"; // stays visible until it has left
+        el.modalBg.style.pointerEvents = "none";
         document.body.style.overflow = "";
+        setInert(false);
+        if (back && back.isConnected) back.focus({ preventScroll: true });
+
+        play(el.modalBg, [{}, { backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)" }], { duration: 220 });
+        let main;
+        if (shrink) {
+          play(el.modalInner, [{ opacity: 1 }, { opacity: 0 }], { duration: 120 });
+          play(el.modalX, [{ opacity: 1 }, { opacity: 0 }], { duration: 80 });
+          main = play(box, [asWindow(), to], { duration: 240 });
+        } else {
+          main = play(box, [{ opacity: 1 }, { opacity: 0 }], { duration: 140 });
+        }
+        const gone = () => {
+          el.modalBg.style.display = "";
+          el.modalBg.style.pointerEvents = "";
+          if (back) back.classList.remove("is-source");
+        };
+        main.finished.then(() => { gone(); settle(); }, gone);
       }
+
+      // Leaving for a full page: note the tile, so coming back lands on it.
+      el.modalInner.addEventListener("click", (e) => {
+        const link = e.target.closest("a.btn--primary");
+        if (link && !link.target && source) PD.remember(source);
+      });
+      addEventListener("pd:return", () => {
+        closeModal();
+        running.forEach(a => a.finish());
+      });
+
+      // Tab stays inside the open window.
+      el.modalBg.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab" || !isOpen()) return;
+        const stops = [...box.querySelectorAll("a[href], button")];
+        const edge = e.shiftKey ? stops[0] : stops[stops.length - 1];
+        if (document.activeElement === edge) {
+          e.preventDefault();
+          (e.shiftKey ? stops[stops.length - 1] : stops[0]).focus();
+        }
+      });
 
       function renderAll() {
         renderHero();
