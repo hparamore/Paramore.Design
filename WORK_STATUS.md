@@ -1,3 +1,22 @@
+## 2026-12-23 — Résumé as a streaming page + plain printable PDF
+
+Hunter: see the Netflix look on the résumé, and make the printable version "tasteful yet boring": nice type and
+spacing, very accessible, easy for AI readers.
+- **One source for the wording:** `src/lib/resume.ts` (the December 2026 résumé, wording unchanged).
+  `public/resume.html` (passthrough, dark) still carries its own copy of the same text; change both.
+- **Streaming `/resume`:** `src/components/streaming/titles/ResumeTitle.astro` + `src/styles/resume/resume-streaming.css`
+  (`rs-`, reuses the About hero from `about-streaming.css`): headshot billboard, headline, summary, Download PDF /
+  Email / Call, ratings bar, Experience as episodes, "Things I Made Because I Wanted To", Skills, Education, Up Next.
+- **Route:** the `/resume` redirect moved from `astro.config.mjs` to `src/pages/resume/index.astro`, which emits the
+  same redirect page in the classic build and the title page in the streaming build.
+- **Printable PDF:** `src/pages/resume/print.astro` (unlisted, noindex): one column, black on white, Space Grotesk,
+  real h1/h2/h3/lists in reading order, dates as text, orange only as a rule. `public/assets/Hunter-Paramore-Resume.pdf`
+  is now printed from it as a **tagged** PDF with an outline and title/author set (2 pages). `build-resume.sh` now
+  builds the site and prints this page with Chrome's `--export-tagged-pdf --generate-pdf-document-outline`.
+  Adds a "Summary" heading the original didn't have; no wording changed.
+- **Hunter's original PDF** is in git history (commit 45fc1d6) and in project files at
+  `resume/Hunter-Paramore-Resume-original-Dec-2026.pdf`.
+
 ## 2026-12-21 (later still) — New December 2026 résumé on /resume, reused on About
 
 Hunter uploaded a new résumé ("Founding Product Designer · Consumer Mobile & Social · AI-Native Prototyping").

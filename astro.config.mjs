@@ -19,7 +19,7 @@ export default defineConfig({
     '/projects/mutual.html': '/projects/mutual',
     '/projects/game-ui.html': '/projects/game-ui',
     '/projects/the-tree-service.html': '/projects/the-tree-service',
-    // The résumé is a public/ passthrough; this just gives it a tidy URL to link.
-    '/resume': '/resume.html',
+    // /resume is now src/pages/resume/index.astro: it redirects to the passthrough
+    // public/resume.html in the classic build and is a full page in the streaming build.
   },
 });
