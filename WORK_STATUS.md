@@ -1,3 +1,19 @@
+## 2026-12-23 (later) — Résumé wording: "I designed…" instead of "mine"
+
+Hunter doesn't like the "mine mine mine" framing; lines should say what he did and what it led to. Changed in
+`src/lib/resume.ts` (streaming /resume + PDF) and mirrored in `public/resume.html`; PDF rebuilt:
+- Summary: "so every screen people spent their time in was mine: …" → "I designed the screens people spent their time
+  in: …"; "design and build my own consumer apps" → "design and build consumer apps".
+- Sign-up: "I sat with members…, drew two competing flows and tested them" → "I researched it by sitting with members…,
+  then prototyped two competing flows and tested them head to head" (outcome kept: 97% / ~80%).
+- Ark: "I owned the research, the brand and the end-to-end product design" → "I researched the audience, designed the
+  brand and the product end to end". No outcome beyond "top 5 Christian dating app" exists in his material.
+- Checkin: "Designed, written… and shipped to both stores on my own" → "I designed it, wrote it… and shipped it to both
+  stores". No usage numbers in his material.
+- Paramore.Design role: "own consumer apps" → "consumer apps".
+- Not changed (About page, flagged to Hunter): AboutTitle "Proven at Scale" still says "every screen … was mine"; the
+  "9 apps of my own" stat on both About versions.
+
 ## 2026-12-23 — Résumé as a streaming page + plain printable PDF
 
 Hunter: see the Netflix look on the résumé, and make the printable version "tasteful yet boring": nice type and
