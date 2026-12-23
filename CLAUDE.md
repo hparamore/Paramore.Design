@@ -138,6 +138,7 @@ button on that page hands the reader a different document.
   - The proposal (`src/pages/<client>/pricing.astro`) uses Base, the shared section-header classes, and
     page CSS in `src/styles/...` (see the exception above).
 - Section headers: see DESIGN.md → "Section headers" (one big display line, scales down on phones).
+- **No viewport-height units (`vh`/`svh`/`dvh`) in phone heroes.** The URL bar hiding resizes them mid-scroll. Use `vw` (see the end of `public/streaming/site.css`).
 - Images use placeholder divs until real content is added
 - Nav, footer, and head live ONLY in `Base.astro` — never copy them into a page
 - Old `.html` URLs are kept alive by redirects in `astro.config.mjs`; they exist in the wild

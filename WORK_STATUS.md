@@ -22,6 +22,15 @@ Suggested, in order (house curve `--ease-out`, no bounce; reduced motion = fade 
 
 Not suggested: elastic overscroll (DESIGN.md says no elastic, and PR 4 is fixing phone hero movement), swipe actions,
 hold to confirm and multi-selection (nothing on the site to act on), particle feedback (off-brand).
+## 2026-12-23 (evening) — Phone heroes no longer resize with the URL bar
+
+Hunter: on mobile the homepage jumps and the hero photo grows/shrinks as the URL bar hides and shows.
+- **Cause:** streaming heroes were sized in `vh` (home 76vh), which some phone browsers recalculate as the URL bar moves.
+- **Fix:** at phone widths (820px and under) hero heights come from `vw` instead, in one block at the end of
+  `public/streaming/site.css`; sideways phones get fixed heights. Covers home, Work, Journal, title pages and project
+  heroes. The About/Résumé portrait changed the same way in `about-streaming.css`. `site.css` bumped to `?v=7`.
+- **Rule:** no viewport-height unit (`vh`, `svh`, `dvh`, `lvh`) in a phone hero.
+- Desktop heights unchanged. No new components.
 
 ## 2026-12-23 (later still) — Site-wide rewording + the streaming theme goes live
 
