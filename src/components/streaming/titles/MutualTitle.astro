@@ -156,37 +156,140 @@ const episodes = [
         const box = document.getElementById('lightbox');
         const img = document.getElementById('lightboxImg');
         const cap = document.getElementById('lightboxCaption');
-        let last = null;
         const cards = [...document.querySelectorAll('.wall__card')];
         const shut = document.getElementById('lightboxClose');
-        const show = (b) => {
+        const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        const isOpen = () => box.classList.contains('open');
+        let last = null;   // the card being viewed, gets focus back
+        let turn = 0;      // bumps on every action, so a slow picture can't act late
+        let running = [];
+
+        const play = (node, frames, options) => {
+          const a = node.animate(frames, { easing: EASE, fill: 'both', ...options });
+          running.push(a);
+          return a;
+        };
+        const settle = () => { running.forEach((a) => a.cancel()); running = []; };
+        const lift = (b) => cards.forEach((c) => c.classList.toggle('is-lifted', c === b));
+        const load = (b) => {
           last = b;
-          clearTimeout(clearing);
           img.src = b.dataset.src; img.alt = b.dataset.title; cap.textContent = b.dataset.title;
+          return img.decode().catch(() => {});
         };
-        let clearing;
-        const close = () => {
-          if (!box.classList.contains('open')) return;
-          box.classList.remove('open');
-          document.body.style.overflow = '';
-          clearing = setTimeout(() => { img.src = ''; }, 200);
-          if (last) last.focus();
+
+        // Keyframe that puts the full picture exactly over its card's crop
+        // (cards show the top of the picture, centered).
+        const flat = { translate: '0px 0px', scale: '1', clipPath: 'inset(0px 0px 0px 0px round 12px)' };
+        const asCard = (card) => {
+          const c = card.getBoundingClientRect();
+          const w = img.offsetWidth, h = img.offsetHeight;
+          const s = Math.max(c.width / w, c.height / h);
+          const x = c.left + c.width / 2 - (img.offsetLeft + w / 2);
+          const y = c.top + (h * s) / 2 - (img.offsetTop + h / 2);
+          const side = (w - c.width / s) / 2;
+          const radius = parseFloat(getComputedStyle(card).borderTopLeftRadius) / s;
+          return {
+            x, y,
+            frame: {
+              translate: `${x}px ${y}px`, scale: String(s),
+              clipPath: `inset(0px ${side}px ${h - c.height / s}px ${side}px round ${radius}px)`,
+            },
+          };
         };
-        cards.forEach((b) => b.addEventListener('click', () => {
-          show(b);
+
+        async function open(b) {
+          const mine = ++turn;
+          settle();
+          leave();
           box.classList.add('open');
           document.body.style.overflow = 'hidden';
-          shut.focus();
-        }));
+          shut.focus({ preventScroll: true });
+          img.style.opacity = 0;
+          const chrome = [{ opacity: 0 }, { opacity: 1 }];
+          play(box, [{ backgroundColor: 'rgba(0,0,0,0)' }, {}], { duration: 260 });
+          play(shut, chrome, { duration: 200, delay: 160 });
+          play(cap, chrome, { duration: 200, delay: 160 });
+          await load(b);
+          if (mine !== turn) return;
+          img.style.opacity = '';
+          if (calm.matches || !img.offsetWidth) { play(img, chrome, { duration: 160 }); return; }
+          const from = asCard(b);
+          lift(b);
+          play(img, [from.frame, flat], { duration: 520 });
+          // Leading edge tips away as it sets off, then it lies flat to land.
+          const far = Math.hypot(from.x, from.y) || 1;
+          const axis = `${(from.y / far).toFixed(3)} ${(-from.x / far).toFixed(3)} 0`;
+          const tilt = Math.min(16, far / 18);
+          play(img, [
+            { rotate: `${axis} 0deg`, easing: 'cubic-bezier(0.33, 1, 0.68, 1)' },
+            { rotate: `${axis} ${tilt}deg`, offset: 0.2, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+            { rotate: `${axis} 0deg` },
+          ], { duration: 520, easing: 'linear' });
+        }
+
+        // Previous / next: a short slide in the direction of travel.
+        async function step(b, dir) {
+          const mine = ++turn;
+          settle();
+          img.style.opacity = 0;
+          await load(b);
+          if (mine !== turn) return;
+          img.style.opacity = '';
+          lift(calm.matches ? null : b);
+          play(img, calm.matches
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [{ opacity: 0, translate: `${dir * 28}px 0px`, filter: 'blur(4px)' }, { opacity: 1, translate: '0px 0px', filter: 'blur(0px)' }],
+          { duration: 200 });
+        }
+
+        const leave = () => {
+          box.style.display = box.style.opacity = box.style.pointerEvents = img.style.opacity = '';
+          lift(null);
+        };
+        function close() {
+          if (!isOpen()) return;
+          const mine = ++turn;
+          // Leave from wherever it is, even halfway through opening.
+          const now = getComputedStyle(img);
+          const from = { translate: now.translate, scale: now.scale, rotate: now.rotate, opacity: now.opacity,
+            clipPath: now.clipPath === 'none' ? flat.clipPath : now.clipPath };
+          if (from.translate === 'none') from.translate = '0px 0px';
+          if (from.scale === 'none') from.scale = '1';
+          settle();
+          box.classList.remove('open');
+          box.style.display = 'flex'; // stays until the picture has landed
+          box.style.opacity = 1;
+          box.style.pointerEvents = 'none';
+          document.body.style.overflow = '';
+          last.focus({ preventScroll: true });
+          last.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+
+          const gone = [{ opacity: 1 }, { opacity: 0 }];
+          play(shut, gone, { duration: 80 });
+          play(cap, gone, { duration: 80 });
+          play(box, [{}, { backgroundColor: 'rgba(0,0,0,0)' }], { duration: 220 });
+          const main = calm.matches || !img.offsetWidth || img.style.opacity === '0'
+            ? play(img, [{ opacity: from.opacity }, { opacity: 0 }], { duration: 140 })
+            : play(img, [from, { ...asCard(last).frame, rotate: from.rotate === 'none' ? 'none' : from.rotate.replace(/\S+deg$/, '0deg'), opacity: 1 }], { duration: 240 });
+          main.finished.then(() => {
+            if (mine !== turn) return;
+            leave();
+            settle();
+            img.removeAttribute('src');
+          }, () => {});
+        }
+
+        cards.forEach((b) => b.addEventListener('click', () => open(b)));
         box.addEventListener('click', close);
         // Left and right go through the wall without leaving the viewer.
         document.addEventListener('keydown', (e) => {
-          if (!box.classList.contains('open')) return;
+          if (!isOpen()) return;
           if (e.key === 'Escape') close();
           if (e.key === 'Tab') e.preventDefault(); // Close is the only stop
-          const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-          const next = step && cards[cards.indexOf(last) + step];
-          if (next) { e.preventDefault(); show(next); }
+          const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+          const next = dir && cards[cards.indexOf(last) + dir];
+          if (next) { e.preventDefault(); step(next, dir); }
         });
       })();
     </script>

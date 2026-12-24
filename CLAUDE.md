@@ -142,6 +142,7 @@ button on that page hands the reader a different document.
 - **Streaming theme motion and keys:** styles in `public/streaming/motion.css`, behaviour in `public/streaming/remote.js` (TV-remote
   arrows/Space/Enter/Escape, toast, reading progress, tab underline). Bump their `?v=` in `Base.astro` AND `src/pages/streaming.astro`
   when they change. A page opts out of the remote keys with `data-remote="off"` on `<body>` or the `OFF` path in `remote.js`.
+  Page-to-page slides need `<PageSlide />` inline in `<head>` (already in both layouts); pages opt in through `motion.css`.
 - Images use placeholder divs until real content is added
 - Nav, footer, and head live ONLY in `Base.astro` — never copy them into a page
 - Old `.html` URLs are kept alive by redirects in `astro.config.mjs`; they exist in the wild

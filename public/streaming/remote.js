@@ -218,6 +218,89 @@
     update();
   }
 
+  /* ---------- "← All Work" slides the page back, not forward ---------- */
+  document.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+    if (e.target.closest && e.target.closest('a.title-back')) session.set('pd-slide', 'back');
+  });
+
+  /* ---------- Tooltip: names on logo tiles ----------
+     One label for the whole page. It waits before the first tile, glides
+     between tiles while it is showing, and leaves quickly. Screen readers
+     already get the name from the tile itself, so this is hidden from them. */
+  function tooltips() {
+    if (!$$('.nf-tile--logo').length) return;
+    const tip = document.createElement('div');
+    tip.className = 'tip';
+    tip.setAttribute('aria-hidden', 'true');
+    document.body.append(tip);
+    const nameOf = (el) => (el.getAttribute('aria-label') || '').trim();
+    let target = null;
+    let timer, frame, last;
+    let off = { x: 0, y: 0 }; // distance still to travel from the previous tile
+    let at = null;
+
+    const spot = () => {
+      const r = target.getBoundingClientRect();
+      const half = tip.offsetWidth / 2 + 12;
+      return {
+        x: Math.min(innerWidth - half, Math.max(half, r.left + r.width / 2)),
+        y: r.bottom + 12 + tip.offsetHeight > innerHeight ? r.top - 12 - tip.offsetHeight : r.bottom + 12,
+      };
+    };
+    // Rows slide under the pointer, so follow the tile for as long as it shows.
+    const follow = (now) => {
+      if (!target || !target.isConnected) { hide(); return; }
+      const left = Math.exp(-(now - last) / 55);
+      last = now;
+      off = { x: off.x * left, y: off.y * left };
+      const s = spot();
+      at = { x: s.x + off.x, y: s.y + off.y };
+      tip.style.translate = `calc(${at.x.toFixed(1)}px - 50%) ${at.y.toFixed(1)}px`;
+      frame = requestAnimationFrame(follow);
+    };
+    function show(el) {
+      const showing = tip.classList.contains('is-on');
+      target = el;
+      tip.textContent = nameOf(el);
+      const s = spot();
+      off = showing && at && !calm.matches ? { x: at.x - s.x, y: at.y - s.y } : { x: 0, y: 0 };
+      last = performance.now();
+      cancelAnimationFrame(frame);
+      follow(last);
+      tip.classList.add('is-on');
+    }
+    function hide() {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      target = null;
+      tip.classList.remove('is-on');
+    }
+    const enter = (el) => {
+      if (el === target) { clearTimeout(timer); return; }
+      clearTimeout(timer);
+      if (tip.classList.contains('is-on')) show(el);
+      else timer = setTimeout(show, 300, el);
+    };
+    // The gap between two tiles shouldn't count as leaving.
+    const leave = () => { clearTimeout(timer); timer = setTimeout(hide, 90); };
+    const logo = (e) => e.target.closest && e.target.closest('.nf-tile--logo');
+
+    document.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const el = logo(e);
+      if (el) enter(el); else if (target || timer) leave();
+    });
+    document.documentElement.addEventListener('pointerleave', leave);
+    document.addEventListener('focusin', (e) => {
+      const el = logo(e);
+      if (el && el.matches(':focus-visible')) enter(el); else leave();
+    });
+    document.addEventListener('focusout', (e) => { if (logo(e)) leave(); });
+    addEventListener('pointerdown', hide, true);
+    addEventListener('pagehide', hide);
+  }
+
   /* ---------- TV remote ---------- */
   const DIRS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
   const REMOTE = 'pd-remote';     // the visitor is steering with keys (this tab)
@@ -429,7 +512,7 @@
     // UP marks a page we climbed to from a direct visit: "back" from there would
     // return to the page just left, so keep climbing instead.
     if (internal && history.length > 1 && session.get(UP) !== path) history.back();
-    else { session.set(UP, trim(parent())); location.assign(parent()); }
+    else { session.set('pd-slide', 'back'); session.set(UP, trim(parent())); location.assign(parent()); }
   }
 
   function remember(control) {
@@ -506,6 +589,7 @@
   const boot = () => {
     decorate();
     sectionTabs();
+    tooltips();
     if (isReading) trackReading();
     resumeFocus();
   };

@@ -19,6 +19,7 @@ interface Props {
 const { title, description, activePath, footerMargin = false } = Astro.props;
 
 import { STREAMING } from '../lib/theme';
+import PageSlide from '../components/streaming/PageSlide.astro';
 import StreamNav from '../components/streaming/StreamNav.astro';
 import StreamRow from '../components/streaming/StreamRow.astro';
 import { projectItems, journalPosts } from '../lib/streaming-content';
@@ -52,14 +53,15 @@ const moreProjects = allProjects.filter((p) => p !== thisProject);
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
-  <link rel="stylesheet" href="/css/styles.css?v=9">
+  <link rel="stylesheet" href="/css/styles.css?v=10">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
   <!-- GoatCounter analytics; off until the code is set in public/js/analytics.js -->
   <script is:inline src="/js/analytics.js" defer></script>
   <slot name="head" />
   {STREAMING && <link rel="stylesheet" href="/streaming/streaming.css?v=2">}
   {STREAMING && <link rel="stylesheet" href="/streaming/site.css?v=7">}
-  {STREAMING && <link rel="stylesheet" href="/streaming/motion.css?v=1">}
+  {STREAMING && <link rel="stylesheet" href="/streaming/motion.css?v=2">}
+  {STREAMING && <PageSlide />}
 </head>
 <body
   class:list={[{ stream: STREAMING, 'stream-site': STREAMING, 'has-backdrop': STREAMING && thisProject?.image }]}
@@ -118,7 +120,7 @@ const moreProjects = allProjects.filter((p) => p !== thisProject);
        exactly where they sat in the hand-written pages. -->
   <slot name="after-footer" />
 
-  {STREAMING && <script src="/streaming/remote.js?v=1" is:inline></script>}
+  {STREAMING && <script src="/streaming/remote.js?v=2" is:inline></script>}
   <script src="/js/main.js?v=3" is:inline></script>
 </body>
 </html>

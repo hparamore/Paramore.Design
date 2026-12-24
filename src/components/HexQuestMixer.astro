@@ -1,4 +1,5 @@
 ---
+import DotLoader from './DotLoader.astro';
 /**
  * The Hex Quest music mixer (markup only). Its behaviour lives in the page
  * script in src/pages/projects/hex-quest.astro, which finds it by the
@@ -35,6 +36,7 @@ const worlds = [
     <button type="button" class="btn btn--primary hq-mixer__play" data-play data-state="paused" aria-label="Play the music">
       <svg class="hq-mixer__icon-play" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
       <svg class="hq-mixer__icon-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1" fill="currentColor"/></svg>
+      <DotLoader class="hq-mixer__dots" />
       <span data-play-text>Play</span>
     </button>
 

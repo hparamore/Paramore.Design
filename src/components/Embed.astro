@@ -1,4 +1,6 @@
 ---
+import DotLoader from './DotLoader.astro';
+
 /**
  * Click-to-load iframe for live embeds (prototypes, Whimsical boards).
  *
@@ -29,6 +31,7 @@ const { src, title, label, note, poster, aspect = '16 / 10', openHref, openLabel
       <span class="embed__play-label">{label}</span>
       {note && <span class="embed__play-note">{note}</span>}
     </button>
+    <div class="embed__loading" role="status"><DotLoader /><span data-embed-status></span></div>
   </div>
   {openHref && (
     <figcaption class="embed__caption">
@@ -68,6 +71,19 @@ const { src, title, label, note, poster, aspect = '16 / 10', openHref, openLabel
     letter-spacing: var(--tracking-display); text-transform: uppercase;
   }
   .embed__play-note { font-size: var(--text-sm); color: var(--color-text-tertiary); }
+  .embed__frame iframe { transition: opacity var(--duration-normal) var(--ease-out); }
+  .embed__frame.is-loading iframe { opacity: 0; }
+  .embed__loading {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: var(--space-md);
+    font-size: var(--text-sm); color: var(--color-text-secondary);
+    pointer-events: none; opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  /* Something that loads at once never flashes the loader. */
+  .embed__frame.is-loading .embed__loading { opacity: 1; transition-delay: 150ms; }
+  .embed__frame:not(.is-loading) .embed__loading i { animation-play-state: paused; }
   .embed__caption { margin-top: var(--space-sm); font-size: var(--text-sm); }
   .embed__caption a { color: var(--color-text-tertiary); }
   .embed__caption a:hover { color: var(--color-accent); }
@@ -80,9 +96,24 @@ const { src, title, label, note, poster, aspect = '16 / 10', openHref, openLabel
     btn.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.src = box.dataset.src;
-      f.setAttribute('loading', 'lazy');
       f.setAttribute('allowfullscreen', '');
-      box.innerHTML = '';
+      f.title = btn.getAttribute('aria-label').replace(/^Load /, '');
+      f.tabIndex = -1; // reachable once there is something to reach
+      var status = box.querySelector('[data-embed-status]');
+      var done = function () {
+        clearTimeout(slow);
+        box.classList.remove('is-loading');
+        f.removeAttribute('tabindex');
+        status.textContent = '';
+      };
+      // A page that never finishes loading is still better shown than hidden.
+      var slow = setTimeout(done, 15000);
+      f.addEventListener('load', done, { once: true });
+      box.classList.add('is-loading');
+      status.textContent = 'Loading…';
+      var poster = box.querySelector('.embed__poster');
+      if (poster) poster.remove();
+      btn.remove();
       box.appendChild(f);
     });
   });
