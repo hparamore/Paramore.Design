@@ -1,0 +1,10 @@
+---
+/**
+ * Dot-matrix loader: a 4 x 4 grid of dots with a wave running corner to corner.
+ * Decorative only, so pair it with real words ("Loading…") for screen readers.
+ * Styles are .dots in public/css/styles.css. Size it with --dot (default 5px).
+ */
+interface Props { class?: string }
+const { class: extra } = Astro.props;
+---
+<span class:list={['dots', extra]} aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i style={`--step:${(i % 4) + Math.floor(i / 4)}`}></i>)}</span>

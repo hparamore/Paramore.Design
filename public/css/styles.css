@@ -1401,3 +1401,29 @@ h1, h2, h3,
 .display-lg, .display-md {
   text-wrap: balance;
 }
+
+
+/* ---------- Dot-matrix loader (src/components/DotLoader.astro) ---------- */
+.dots {
+  --dot: 5px;
+  display: inline-grid;
+  grid-template-columns: repeat(4, var(--dot));
+  gap: calc(var(--dot) * 0.8);
+  color: var(--color-accent);
+}
+.dots i {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+  animation: dots-wave 1.1s var(--ease-in-out) infinite;
+  animation-delay: calc(var(--step) * 90ms);
+}
+@keyframes dots-wave {
+  0%, 60%, 100% { opacity: 0.18; }
+  25% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dots i { animation: none; opacity: 0.7; }
+}

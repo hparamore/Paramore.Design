@@ -244,6 +244,9 @@
 .hq-mixer__icon-pause { display: none; }
 .hq-mixer__play[data-state="playing"] .hq-mixer__icon-pause { display: block; }
 .hq-mixer__play[data-state="playing"] .hq-mixer__icon-play { display: none; }
+.hq-mixer__dots { --dot: 3px; display: none; color: currentColor; }
+.hq-mixer__play[data-loading] .hq-mixer__dots { display: inline-grid; }
+.hq-mixer__play[data-loading] svg { display: none !important; }
 .hq-mixer__play:focus-visible { outline: 2px solid var(--color-text-primary); outline-offset: 3px; }
 .hq-mixer__progress {
   height: 4px;

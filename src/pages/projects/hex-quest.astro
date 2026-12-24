@@ -444,6 +444,7 @@ import HexQuestTitle from '../../components/streaming/titles/HexQuestTitle.astro
     function render() {
       titleEl.textContent = songTitle();
       playButton.dataset.state = state.playing ? 'playing' : 'paused';
+      playButton.toggleAttribute('data-loading', state.loading);
       playButton.setAttribute('aria-label', state.playing ? 'Pause the music' : 'Play the music');
       playText.textContent = state.loading ? 'Loading' : state.playing ? 'Pause' : 'Play';
       statusEl.textContent = state.error ? state.error

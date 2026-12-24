@@ -47,6 +47,81 @@
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ---------- Page slide ----------
+   Pages in the streaming theme slide past each other: forward to the left,
+   back to the right. The direction comes from PageSlide.astro in <head>.
+   The top bar is lifted out so it holds still. */
+@view-transition { navigation: auto; }
+.nf-nav { view-transition-name: top-bar; }
+/* Under an open window the bar belongs to the page, not on top of it. */
+body:has(.modal-bg.open, .lightbox.open) .nf-nav { view-transition-name: none; }
+::view-transition { pointer-events: none; background: var(--color-bg); }
+
+:root:active-view-transition-type(page-forward, page-back) {
+  --slide: 28px;
+  &::view-transition-old(root) { animation: page-out 160ms var(--ease-in-out) both; }
+  &::view-transition-new(root) { animation: page-in 320ms 60ms var(--ease-out) both; }
+}
+:root:active-view-transition-type(page-back) { --slide: -28px; }
+@keyframes page-out {
+  to { opacity: 0; filter: blur(6px); transform: translateX(calc(var(--slide) * -1)); }
+}
+@keyframes page-in {
+  from { opacity: 0; filter: blur(6px); transform: translateX(var(--slide)); }
+}
+
+/* ---------- Rim glow on main buttons ----------
+   Light gathers along the inside edge and spills out as the accent glow. */
+.stream .btn--primary { position: relative; }
+.stream .btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 214, 0.55),
+    inset 0 0 14px rgba(255, 226, 190, 0.6),
+    0 0 28px 4px var(--color-accent-glow);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+@media (hover: hover) {
+  .stream .btn--primary:hover::after { opacity: 1; }
+}
+.stream .btn--primary:focus-visible::after { opacity: 1; }
+
+/* ---------- Rows settle on a tile when swiped ----------
+   Touch only: with a mouse the tiles grow under the pointer, and the remote
+   keys place the row themselves. */
+@media (hover: none) and (pointer: coarse) {
+  .row__scroller { scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+  .row__scroller > .nf-tile { scroll-snap-align: start; }
+}
+
+/* ---------- Tooltip: names on logo tiles ---------- */
+.tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  max-width: calc(100vw - 24px);
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 80ms linear;
+}
+.tip.is-on { opacity: 1; transition: opacity var(--duration-fast) var(--ease-out); }
+
 /* ---------- Section tabs: one underline that slides ---------- */
 .title-tabs__bar {
   position: absolute;
@@ -133,9 +208,16 @@
   background: none;
   pointer-events: auto;
 }
+/* Pictures lift off the wall, tilt as they travel, and land flat. The tilt
+   needs depth from the viewer; the script in MutualTitle.astro does the rest. */
+.stream .lightbox { perspective: 1200px; }
+.stream .lightbox:not(.open) { transition: none; }
+.wall__card { scroll-margin: 150px 0 24px; }
+.wall__card.is-lifted { opacity: 0; transition: none; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   .stream :is(.btn, .who-pill, .nf-icon-link, .title-back, .row-arrow, .modal-x, .toast__btn, .more-item):active {
     transform: none;
     filter: brightness(0.85);

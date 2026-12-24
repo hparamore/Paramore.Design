@@ -97,12 +97,16 @@ visual: the accent glow (`text-shadow` using `--color-accent-glow`). Every
 animation needs a `prefers-reduced-motion` fallback.
 
 Streaming theme: press states scale to 0.97; the preview window grows from its tile in 500ms and leaves in 240ms (exits are
-faster than entrances); view crossfades are 260ms. See `public/streaming/motion.css`.
+faster than entrances); view crossfades are 260ms. Pages slide 28px with a 6px blur (320ms), reversed for back. See `public/streaming/motion.css`.
 
 ## Components
 
 Streaming theme feedback components (`public/streaming/`): `.toast` (short message with at most one action), `.tile-progress`
-(reading bar on a tile), `.title-tabs__bar` (sliding underline).
+(reading bar on a tile), `.title-tabs__bar` (sliding underline). `.tip` (tooltip for controls that show no name: 300ms wait, glides between
+neighbors, quick out).
+
+Loader: `src/components/DotLoader.astro` (`.dots`, both themes). Size with `--dot`. Use it only while something is really loading,
+next to real words.
 
 Shared across all pages via `css/styles.css`: `.btn--primary`, `.project-card`,
 `.blog-post-link`, plus shared nav and footer. `js/main.js` handles nav scroll

@@ -1,3 +1,32 @@
+## 2026-12-24 — Second round of motion: "10 Premium UI Animations" (streaming theme)
+
+Hunter shared a second list of ten and asked to check them, add the ones that suit the site, and add all ten to the
+`interaction-polish` skill. Seven are in (one of them was already here), one was adapted, two were left out.
+
+**New components:** tooltip (`.tip`, in `remote.js` / `motion.css`) and dot loader (`src/components/DotLoader.astro`, `.dots` in
+`public/css/styles.css`, so both themes have it). New head script: `src/components/streaming/PageSlide.astro`.
+
+| Pattern | Result |
+|---|---|
+| Bending photo zoom | **Added** to the Mutual wall. A picture lifts from its card, tilts up to 16 degrees on the way and lands flat (520ms), then drops back flat (240ms). It is a 3D tilt, not a true warp of the image. Left/right now slide 28px. Script in `MutualTitle.astro`. |
+| Blurred page slide | **Added** between all streaming pages: forward slides left, back slides right, top bar holds still. CSS cross-page view transitions; browsers without them just change page. |
+| Rim glow button | **Added** to `.btn--primary` on hover and keyboard focus, using `--color-accent-glow`. |
+| Magnetic slider | **Adapted.** The site has no slider, so tile rows settle on the nearest tile when swiped. Touch only. |
+| Fast-exit modal | **Already here** (500ms in, 240ms out); the picture viewer now follows it. |
+| Staggered fade-in | **Added** inside the preview window: title, facts, buttons, then the rest as one block. |
+| Traveling tooltip | **Added** to Brands & Logos tiles, which show no name. Mouse and keyboard focus only. |
+| Dot matrix loader | **Added** where something really loads: Tava embeds and the Hex Quest music player. |
+| Gap-opening reorder | **Not added:** nothing on the site can be reordered. |
+| Gravity dissolve | **Not added:** nothing can be deleted, and it would be decoration. |
+
+**Worth knowing**
+- Page slide direction: browser history order, or the session key `pd-slide` when Escape or a "← All Work" link climbs a level.
+- Embeds hide the frame until it has loaded (15s at most), so there is no white flash.
+- Reduced motion: no page slide, no tilt or travel, static dots; short fades stay.
+- Tested in Chromium only (desktop, 390px, reduced motion). Safari, Firefox and real phones are untested.
+- `game-ui.astro` still has its old viewer; its galleries are empty, so nothing opens it. Reuse the Mutual one when art is added.
+- Versions bumped: `styles.css?v=10`, `motion.css?v=2`, `remote.js?v=2`.
+
 ## 2026-12-23 (night) — Interaction polish and TV-remote controls (streaming theme)
 
 Hunter approved all seven suggestions below, "especially preview window", and asked for the site to work "as if I was

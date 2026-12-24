@@ -13,6 +13,7 @@
  * (npm run dev:streaming) it is the homepage and the whole site shares its nav. Content comes from
  * /streaming/catalog-data.js (real projects + clearly marked idea slates).
  */
+import PageSlide from '../components/streaming/PageSlide.astro';
 import StreamNav from '../components/streaming/StreamNav.astro';
 import StreamRow from '../components/streaming/StreamRow.astro';
 import { brandItems } from '../lib/brands';
@@ -38,10 +39,11 @@ const live = Astro.props.live === true;
       <title>Paramore.Design · Streaming theme (preview)</title>
     </>
   )}
-  <link rel="stylesheet" href="/css/styles.css?v=9">
+  <link rel="stylesheet" href="/css/styles.css?v=10">
   <link rel="stylesheet" href="/streaming/streaming.css?v=2">
   <link rel="stylesheet" href="/streaming/site.css?v=7">
-  <link rel="stylesheet" href="/streaming/motion.css?v=1">
+  <link rel="stylesheet" href="/streaming/motion.css?v=2">
+  <PageSlide />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 </head>
 <body class="stream stream-site">
@@ -114,7 +116,7 @@ const live = Astro.props.live === true;
   </div>
 
   <script is:inline src="/streaming/catalog-data.js?v=3"></script>
-  <script is:inline src="/streaming/remote.js?v=1"></script>
+  <script is:inline src="/streaming/remote.js?v=2"></script>
   <script is:inline>
     (() => {
       const DATA = window.PARAMORE_CATALOG;
@@ -547,7 +549,14 @@ const live = Astro.props.live === true;
         if (fromTile()) {
           const start = asTile(source);
           main = play(box, [start, asWindow()], { duration: 500 });
-          play(el.modalInner, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 90 });
+          // Title, facts and buttons follow each other in; the reading matter
+          // under them arrives as one block, so the whole thing stays quick.
+          const delays = [90, 130, 170, 230];
+          [...el.modalInner.children].forEach((part, i) => {
+            play(part,
+              [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+              { duration: 260, delay: delays[Math.min(i, 3)] });
+          });
           play(el.modalX, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 160 });
           source.classList.add("is-source");
         } else {

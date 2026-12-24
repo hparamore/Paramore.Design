@@ -1,0 +1,25 @@
+---
+/**
+ * Tells the page-to-page slide which way to go. The slide itself is CSS
+ * (/streaming/motion.css, "Page slide"); browsers without cross-page view
+ * transitions simply change page as before.
+ *
+ * Must sit in <head>, inline: the browser fires "pagereveal" before the first
+ * paint, so a deferred script would miss it.
+ */
+---
+<script is:inline>
+  addEventListener('pagereveal', (e) => {
+    let back = false;
+    try {
+      // Set when Escape or a "← All Work" link climbs to the parent page.
+      back = sessionStorage.getItem('pd-slide') === '"back"';
+      sessionStorage.removeItem('pd-slide');
+    } catch { /* private mode */ }
+    if (!e.viewTransition) return;
+    const went = window.navigation && navigation.activation;
+    if (went && went.navigationType === 'traverse' && went.from) back = went.entry.index < went.from.index;
+    else if (!went) back = back || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    e.viewTransition.types?.add(back ? 'page-back' : 'page-forward');
+  });
+</script>
