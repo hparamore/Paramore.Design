@@ -66,6 +66,7 @@ featured: false                           # renders large/wide
 image: /assets/projects/<slug>/hero.jpg
 imageAlt: Describe the image
 aspect: "16 / 9"                          # optional CSS aspect-ratio
+tileImage: /assets/projects/<slug>/cover.jpg  # optional 16:10 art for streaming tiles, if `image` crops badly
 draft: false
 ```
 
@@ -90,6 +91,10 @@ local build that differs from Linux.
 
 For a full case study page, also add `src/pages/projects/<slug>.astro` using
 `Base.astro` and point `href` at it.
+
+**The streaming homepage is separate:** its shelves and their order are `shelvesByProfile` in
+`public/streaming/catalog-data.js` (bump its `?v=` in `streaming.astro`). `order` drives /work and "More to Watch".
+Tava Health leads both (Hunter, 2026-12-25: recruiters browse without picking a "Who's watching?" type).
 
 ### New blog post
 1. Duplicate an existing post in `src/pages/blog/posts/`

@@ -1,3 +1,17 @@
+## 2026-12-25 — Tava case study leads the work lists
+
+Hunter: recruiters look at About plus one or two projects, probably case studies, and usually don't pick a "Who's watching?" type.
+- **Homepage, All Work (the default) and Hiring:** Tava Health is the first tile of the first shelf. It left the Design Systems shelf
+  in All Work, so it isn't listed twice. Business and Maker Lab are unchanged. Order lives in `public/streaming/catalog-data.js` (`?v=4`).
+- **/work:** Tava is `order: 0` (Hex Quest 1, Mutual 2), so it leads Paramore Originals, the billboard ("Start with Tava Health") and
+  "More to Watch" on other pages. In Client & Founder Work it goes last, because it is a design exercise, not client work.
+- **Homepage billboard is still Mutual** (`heroId`), the strongest shipped result.
+- **Artwork:** the square `hero.jpg` lost its lettering in 16:10 tiles, so streaming uses the existing `cover.jpg` through a new optional
+  project field, `tileImage`. The /work billboard crops that cover's lettering off with `.stage-hero__img--lettered` (`site.css?v=8`).
+  Drop the class from `work.astro` if a project without top lettering leads.
+- **Classic theme (not live):** `.project-grid` uses `grid-auto-flow: dense` so the new order leaves no hole. `styles.css` is `?v=10`.
+- No new components.
+
 ## 2026-12-23 (night) — Interaction polish and TV-remote controls (streaming theme)
 
 Hunter approved all seven suggestions below, "especially preview window", and asked for the site to work "as if I was

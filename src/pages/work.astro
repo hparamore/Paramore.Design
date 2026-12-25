@@ -10,9 +10,10 @@ import { brandItems } from '../lib/brands';
 // Streaming theme: the same projects, shelved by the kind of work they are.
 const items = STREAMING ? await projectItems() : [];
 const is = (re: RegExp) => (i: { label: string }) => re.test(i.label);
+// Design exercises close the client shelf: they aren't client work, so they don't lead it.
 const shelves = [
   { id: 'originals', title: 'Paramore Originals', items: items.filter((i) => i.order <= 3) },
-  { id: 'client', title: 'Client & Founder Work', items: items.filter(is(/client|founder|family business|design system|exercise/i)) },
+  { id: 'client', title: 'Client & Founder Work', items: [...items.filter(is(/client|founder|family business|design system/i)), ...items.filter(is(/exercise/i))] },
   { id: 'games', title: 'Games & Game UI', items: items.filter(is(/game/i)) },
   { id: 'builds', title: 'Personal Builds & Tools', items: items.filter(is(/personal project|open source|personal work \/\/ design/i)) },
 ];
@@ -31,7 +32,7 @@ const projects = (await getCollection('projects'))
 {STREAMING ? (
   <>
     <section class="stage-hero stage-hero--page" aria-label="Featured work">
-      {billboard?.image && <img class="stage-hero__img" src={billboard.image} alt="" />}
+      {billboard?.image && <img class="stage-hero__img stage-hero__img--lettered" src={billboard.image} alt="" />}
       <div class="stage-hero__fade"></div>
       <div class="stage-hero__body">
         <div class="nf-series-badge"><span>P</span> Selected Work</div>

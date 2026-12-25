@@ -633,6 +633,7 @@ p {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: dense; /* a wide featured card never leaves a hole beside a single one */
   gap: var(--space-lg);
 }
 

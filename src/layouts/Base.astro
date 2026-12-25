@@ -52,13 +52,13 @@ const moreProjects = allProjects.filter((p) => p !== thisProject);
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
-  <link rel="stylesheet" href="/css/styles.css?v=9">
+  <link rel="stylesheet" href="/css/styles.css?v=10">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
   <!-- GoatCounter analytics; off until the code is set in public/js/analytics.js -->
   <script is:inline src="/js/analytics.js" defer></script>
   <slot name="head" />
   {STREAMING && <link rel="stylesheet" href="/streaming/streaming.css?v=2">}
-  {STREAMING && <link rel="stylesheet" href="/streaming/site.css?v=7">}
+  {STREAMING && <link rel="stylesheet" href="/streaming/site.css?v=8">}
   {STREAMING && <link rel="stylesheet" href="/streaming/motion.css?v=1">}
 </head>
 <body
