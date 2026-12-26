@@ -1,0 +1,71 @@
+---
+/**
+ * The Mutual design system's own components, laid out on a board for the
+ * homepage banner (HeroScene.astro). Sizes, radii, icons, fonts and theme
+ * tokens are copied from public/projects/mutual-design-system.html; if that
+ * page's tokens change, change the cb-* themes in /streaming/scenes.css too.
+ *
+ * streaming.astro walks the tiles through Mutual and Ark, light and dark, and
+ * stretches the .cb-flex tile between phone and tablet width. It's a picture
+ * of controls, not controls, so everything is a span: nothing takes focus.
+ */
+import manifest from '../../../public/assets/icons/mutual.icons.json';
+
+const icon = (name: string, px = 20) => {
+  const found = manifest.icons.find((i) => i.name === name);
+  if (!found) throw new Error(`Icon missing from mutual.icons.json: ${name}`);
+  return (px < 25 ? found.small : found.large)
+    .replace(/<svg\b([^>]*)>/, (_, a) => `<svg width="${px}" height="${px}"${a.replace(/\s(width|height)="[^"]*"/g, '')}>`);
+};
+const rows = [
+  { icon: 'Profile', label: 'My Profile' },
+  { icon: 'BubbleDual', label: 'Messages', badge: '5' },
+  { icon: 'Notice', label: 'What’s New', pill: 'New' },
+  { icon: 'BoostFill', label: 'Daily Boosts', stepper: '5' },
+  { icon: 'Notifications', label: 'Notifications' },
+  { icon: 'Settings', label: 'Settings' },
+];
+const START = 'mutual-light';
+---
+<div class="cb" id="componentBoard">
+  <div class="cb-tile cb-theme" data-theme={START}>
+    <div class="cb-chips"><span class="cb-chip cb-chip--mutual">Mutual</span><span class="cb-chip cb-chip--ark">Ark</span></div>
+    <div class="cb-row cb-row--bare"><span class="cb-label">Dark Mode</span><span class="cb-toggle"><i></i></span></div>
+  </div>
+
+  <div class="cb-tile cb-flex" data-theme={START}>
+    <div class="cb-flex__frame">
+      <span class="cb-flex__icon" set:html={icon('PremiumSparkle', 30)} />
+      <span class="cb-flex__text"><b class="cb-premium"></b><span>See everyone who likes you.</span></span>
+      <span class="cb-btn cb-btn--sm cb-btn--dark">Upgrade</span>
+    </div>
+  </div>
+
+  <div class="cb-tile cb-buttons" data-theme={START}>
+    <span class="cb-btn cb-btn--primary">Primary</span>
+    <span class="cb-btn cb-btn--secondary">Secondary</span>
+    <span class="cb-btn cb-btn--outline">Outline</span>
+    <div class="cb-chips"><span class="cb-chip cb-chip--accent">Hiking</span><span class="cb-chip cb-chip--light">Music</span><span class="cb-chip cb-chip--line">Food</span></div>
+    <div class="cb-swatches">{['brand', 'cta', 'second', 'gold', 'badge'].map((c) => <i style={`background:var(--cb-${c})`}></i>)}</div>
+  </div>
+
+  <div class="cb-tile cb-dialog" data-theme={START}>
+    <span class="cb-dialog__icon" set:html={icon('HeartFill', 26)} />
+    <b>It’s a match!</b>
+    <span class="cb-dialog__text">You both liked each other.</span>
+    <span class="cb-btn cb-btn--primary">Say hello</span>
+    <span class="cb-btn cb-btn--secondary">Keep swiping</span>
+  </div>
+
+  <div class="cb-tile cb-rows" data-theme={START}>
+    {rows.map((r) => (
+      <div class="cb-row">
+        <span class="cb-lead" set:html={icon(r.icon)} />
+        <span class="cb-label">{r.label}</span>
+        {r.badge && <span class="cb-badge">{r.badge}</span>}
+        {r.pill && <span class="cb-pill">{r.pill}</span>}
+        {r.stepper ? <span class="cb-stepper"><i>&minus;</i><i>{r.stepper}</i><i>+</i></span> : <span class="cb-chev">&rsaquo;</span>}
+      </div>
+    ))}
+  </div>
+</div>

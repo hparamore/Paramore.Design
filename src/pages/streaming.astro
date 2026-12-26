@@ -43,7 +43,7 @@ const live = Astro.props.live === true;
   <link rel="stylesheet" href="/streaming/streaming.css?v=3">
   <link rel="stylesheet" href="/streaming/site.css?v=8">
   <link rel="stylesheet" href="/streaming/motion.css?v=1">
-  <link rel="stylesheet" href="/streaming/scenes.css?v=1">
+  <link rel="stylesheet" href="/streaming/scenes.css?v=2">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 </head>
 <body class="stream stream-site">
@@ -167,7 +167,24 @@ const live = Astro.props.live === true;
         scene.querySelectorAll("video[data-poster]").forEach(v => { v.poster = v.dataset.poster; });
         const imgs = [...scene.querySelectorAll("img")];
         imgs.forEach(i => { i.loading = "eager"; });
+        if (scene.dataset.scene === "mutual-design-system") {
+          ["400 16px 'Goldman Sans'", "700 16px 'Goldman Sans'", "400 16px 'DM Sans'", "700 16px 'DM Sans'"]
+            .forEach(f => document.fonts.load(f).catch(() => {}));
+        }
         return imgs;
+      }
+
+      // The component board: every 2.2s it either changes theme, one tile after
+      // another, or stretches its banner between phone and tablet width.
+      const board = document.getElementById("componentBoard");
+      const boardThemes = ["mutual-light", "mutual-dark", "ark-dark", "ark-light"];
+      let boardStep = 0;
+      let boardTimer = 0;
+      function stepBoard() {
+        boardStep += 1;
+        if (boardStep % 2) { board.classList.toggle("is-narrow"); return; }
+        const theme = boardThemes[(boardStep / 2) % boardThemes.length];
+        [...board.children].forEach((tile, i) => setTimeout(() => { tile.dataset.theme = theme; }, i * 90));
       }
       // Clips run only while their scene is showing, on screen and not paused.
       function playScene() {
@@ -176,6 +193,8 @@ const live = Astro.props.live === true;
           if (still || !v.offsetParent) v.pause();
           else v.play().catch(() => {});
         });
+        clearInterval(boardTimer);
+        if (!still && board.offsetParent) boardTimer = setInterval(stepBoard, 2200);
       }
       function setPaused(on) {
         el.hero.classList.toggle("is-paused", on);

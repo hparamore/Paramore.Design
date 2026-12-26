@@ -10,6 +10,8 @@
  * data-scene matches the profile's heroId. Hidden scenes load and animate
  * nothing. Styles: /streaming/scenes.css. Decorative, so aria-hidden.
  */
+import ComponentBoard from './ComponentBoard.astro';
+
 const HQ = '/assets/projects/hex-quest/loops';
 const MU = '/assets/projects/mutual';
 
@@ -33,25 +35,6 @@ const columns = [
   ['20-Its Mutual Update - L.webp', '16-Interest Search - L.webp', '34-Chat Interactions  - L.webp'],
   ['41-New Note and Like View - L.webp', '40-Liked Context in Chat - L.webp', '14-Match Controls on Liked Profile - L.webp'],
 ];
-
-// Brand colors from the live design system: Mutual, Ark, ToNite (light themes).
-const swatches = [
-  ['#000080', '#394C9B', '#B07A18'],
-  ['#E9E4EE', '#C0DBF3', '#FFF8ED'],
-  ['#FEB95F', '#F8CF6E', '#D49520'],
-  ['#F60063', '#5B24C7', '#E53935'],
-  ['#3845E7', '#4A87C4', '#2563EB'],
-  ['#F8AFDC', '#F2B0E7', '#E68A00'],
-  ['#FF806D', '#E89A9A', '#059669'],
-  ['#C2185B', '#6B4D99', '#7C3AED'],
-];
-const COLS = 6;
-const tiles = Array.from({ length: COLS * 5 }, (_, i) => {
-  const col = i % COLS;
-  const row = Math.floor(i / COLS);
-  const [a, b, c] = swatches[(col + row * 3) % swatches.length];
-  return `--a:${a};--b:${b};--c:${c};animation-delay:${((col + row) * 0.12).toFixed(2)}s`;
-});
 ---
 <div class="scene scene--hex" data-scene="hex-quest" aria-hidden="true" hidden>
   <svg class="scene__hexes" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice">
@@ -75,8 +58,8 @@ const tiles = Array.from({ length: COLS * 5 }, (_, i) => {
   </div>
 </div>
 
-<div class="scene scene--tokens" data-scene="mutual-design-system" aria-hidden="true" hidden>
-  <div class="scene__tokens">{tiles.map((style) => <i style={style}></i>)}</div>
+<div class="scene scene--board" data-scene="mutual-design-system" aria-hidden="true" hidden>
+  <ComponentBoard />
 </div>
 
 <div class="scene scene--field" data-scene="the-tree-service" aria-hidden="true" hidden>
