@@ -17,6 +17,9 @@ export function getStaticPaths() {
 }
 const { brand } = Astro.props as { brand: Brand };
 const others = brandItems().filter((b) => b.href !== `/brands/${brand.slug}`);
+// Phones show squares in pairs; one left over stretches to fill its row.
+const squares = brand.shots.filter((s) => !s.wide && !s.full && !s.tall);
+const solo = squares.length % 2 ? squares[squares.length - 1] : undefined;
 const external = (href: string) => /^https?:\/\//.test(href);
 
 // Mockups are picked up automatically: drop images into
@@ -57,7 +60,7 @@ const mockups = fs.existsSync(mockDir)
     <div class="brand-grid">
       {brand.shots.map((shot) => (
         <figure class:list={['brand-shot', {
-          'brand-shot--wide': shot.wide, 'brand-shot--tall': shot.tall, 'is-fill': shot.fill, 'is-icon': shot.icon,
+          'brand-shot--full': shot.full, 'brand-shot--solo': shot === solo, 'brand-shot--wide': shot.wide, 'brand-shot--tall': shot.tall, 'is-fill': shot.fill, 'is-icon': shot.icon,
         }]} style={artStyle(shot)}>
           <img src={shot.src} alt={shot.alt} loading="lazy" />
         </figure>

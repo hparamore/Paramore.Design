@@ -11,8 +11,8 @@
  * bigger or smaller than its neighbors (1 is normal).
  */
 export interface LogoArt { src: string; bg: string; fill?: boolean; size?: number }
-/** `wide` spans two columns, `tall` two rows, `icon` rounds a square app icon. */
-export interface BrandShot extends LogoArt { alt: string; wide?: boolean; tall?: boolean; icon?: boolean }
+/** `full` spans the whole row, `wide` two columns, `tall` two rows, `icon` rounds a square app icon. */
+export interface BrandShot extends LogoArt { alt: string; full?: boolean; wide?: boolean; tall?: boolean; icon?: boolean }
 export interface Brand {
   slug: string;
   name: string;
@@ -50,7 +50,8 @@ export const brands: Brand[] = [
       { src: `${B}/mutual/heart-pink.png`, alt: 'Mutual heart icon, pink', bg: LIGHT },
       { src: `${B}/mutual/heart-blue.png`, alt: 'Mutual heart icon, blue', bg: LIGHT },
       { src: `${B}/mutual/heart-yellow.png`, alt: 'Mutual heart icon, yellow', bg: DARK },
-      { src: `${B}/mutual/social.png`, alt: 'Mutual social profile logo', bg: DARK, size: 0.85 },
+      { src: `${B}/mutual/social.png`, alt: 'Mutual mark on dark', bg: DARK, wide: true },
+      { src: `${B}/mutual/heart-black.png`, alt: 'Mutual heart icon, black', bg: LIGHT },
     ],
     link: { label: 'See the Mutual story', href: '/projects/mutual' },
   },
@@ -100,8 +101,8 @@ export const brands: Brand[] = [
     cover: { src: `${B}/paramore-design/wordmark.png`, bg: BLACK },
     shots: [
       { src: `${B}/paramore-design/wide.png`, alt: 'Paramore Design wide logo', bg: DARK, wide: true },
-      { src: `${B}/paramore-design/wide-solo.png`, alt: 'Paramore Design wordmark', bg: DARK, wide: true },
       { src: `${B}/paramore-design/mark.png`, alt: 'Paramore Design square logo', bg: BLACK, fill: true },
+      { src: `${B}/paramore-design/wide-solo.png`, alt: 'Paramore Design wordmark', bg: DARK, full: true },
     ],
   },
   {
@@ -144,10 +145,10 @@ export const brands: Brand[] = [
       'The old black and red vanished into the high-desert landscape. The orange that replaced it is visible from down the street, on signs, the website and everything in between.',
       'The set covers horizontal, stacked and mark-only lockups in color, black and white.',
     ],
-    cover: { src: `${B}/paramore-real-estate/horizontal-color.svg`, bg: LIGHT },
+    cover: { src: `${B}/paramore-real-estate/horizontal-white.svg`, bg: BLACK },
     shots: [
+      { src: `${B}/paramore-real-estate/horizontal-white.svg`, alt: 'Paramore Real Estate horizontal logo, orange and white on black', bg: BLACK, wide: true },
       { src: `${B}/paramore-real-estate/horizontal-color.svg`, alt: 'Paramore Real Estate horizontal logo in color', bg: LIGHT, wide: true },
-      { src: `${B}/paramore-real-estate/horizontal-white.svg`, alt: 'Paramore Real Estate horizontal logo on dark', bg: DARK, wide: true },
       { src: `${B}/paramore-real-estate/vertical-color.svg`, alt: 'Paramore Real Estate stacked logo', bg: LIGHT },
       { src: `${B}/paramore-real-estate/mark-color.svg`, alt: 'Paramore Real Estate mark', bg: '#FFFFFF', size: 0.85 },
     ],
@@ -165,7 +166,7 @@ export const brands: Brand[] = [
     shots: [
       { src: `${B}/harney-county/logo.png`, alt: 'Harney County logo in color', bg: LIGHT, wide: true, size: 1.2 },
       { src: `${B}/harney-county/logo-bw.png`, alt: 'Harney County logo in black and white', bg: '#FFFFFF' },
-      { src: `${B}/harney-county/icons.jpg`, alt: 'Harney County icon set: cattle, quail, trees, hawk and grass', bg: '#FFFFFF', wide: true, size: 1.2 },
+      { src: `${B}/harney-county/icons.jpg`, alt: 'Harney County icon set: cattle, quail, trees, hawk and grass', bg: '#FFFFFF', full: true, size: 1.3 },
     ],
   },
   {

@@ -29,6 +29,11 @@ logos with a background showed as a box inside a box (Airsoft Allstars, Paramore
   trees and hill, wider), `paramore-design/wordmark.png` (no outline box), `tain/wordmark.png`.
 - Removed the Paramore Real Estate social shot (the same mark on white is already there) and the second Tain icon.
 
+**Self-critique before publishing** (design-critique and accessibility-review skills)
+- Hunter: the Paramore Real Estate tile is on black, with the orange mark and white text.
+- Logo boxes have a hairline edge, because black tiles disappeared into the black page.
+- No holes in the brand page grids: shots can be `full`, and on phones a leftover square fills its row. Mutual gained the black heart.
+
 **Added** Fresh Start Sourdough (vector files) and Paramore Art Works (traced from a 499px stamp file; swap in the
 original vector if it turns up). Both came from logo files Hunter had emailed. Descriptions are Claude's draft.
 

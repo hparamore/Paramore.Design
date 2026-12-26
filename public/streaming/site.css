@@ -659,7 +659,11 @@ body.stream-site > canvas { display: none; }
   grid-template: 100% / 100%;
   place-items: center;
   overflow: hidden;
+  /* A hairline edge, so black tiles still read as tiles on the black page. */
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
 }
+.nf-tile__logo { border-radius: inherit; }
 .nf-tile__logo img,
 .brand-hero__art img,
 .brand-shot img {
@@ -725,6 +729,7 @@ body.stream-site > canvas { display: none; }
 }
 /* Two squares wide, or two squares tall, so rows always line up. */
 .brand-shot--wide { --logo-h: 52%; grid-column: span 2; aspect-ratio: 2.04; }
+.brand-shot--full { --logo-h: 52%; grid-column: 1 / -1; aspect-ratio: 3.08; }
 .brand-shot--tall { grid-row: span 2; aspect-ratio: auto; }
 .brand-shot--tall img { position: absolute; inset: 0; }
 
@@ -732,7 +737,8 @@ body.stream-site > canvas { display: none; }
   .brand-hero { grid-template-columns: 1fr; gap: 24px; padding-top: calc(var(--nf-nav-h, 72px) + 56px); }
   .brand-hero__art { order: 0; }
   .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .brand-shot--wide { grid-column: 1 / -1; }
+  .brand-shot--wide, .brand-shot--full, .brand-shot--solo { grid-column: 1 / -1; aspect-ratio: 2.04; }
+  .brand-shot--solo.is-fill img { object-fit: contain; }
 }
 
 /* ---------- Round 6 (2026-12-19) ---------- */
