@@ -7,7 +7,7 @@
 import Base from '../../layouts/Base.astro';
 import StreamRow from '../../components/streaming/StreamRow.astro';
 import { STREAMING } from '../../lib/theme';
-import { brands, brandItems, type Brand } from '../../lib/brands';
+import { brands, brandItems, artStyle, type Brand } from '../../lib/brands';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -17,6 +17,9 @@ export function getStaticPaths() {
 }
 const { brand } = Astro.props as { brand: Brand };
 const others = brandItems().filter((b) => b.href !== `/brands/${brand.slug}`);
+// Phones show squares in pairs; one left over stretches to fill its row.
+const squares = brand.shots.filter((s) => !s.wide && !s.full && !s.tall);
+const solo = squares.length % 2 ? squares[squares.length - 1] : undefined;
 const external = (href: string) => /^https?:\/\//.test(href);
 
 // Mockups are picked up automatically: drop images into
@@ -37,8 +40,8 @@ const mockups = fs.existsSync(mockDir)
   : [];
 ---
 <Base title={`${brand.name} · Brands & Logos · Paramore.Design`} description={brand.blurb}>
-  <section class="brand-hero" style={`--brand-bg:${brand.cover.bg}`}>
-    <div class="brand-hero__art"><img src={brand.cover.src} alt={`${brand.name} logo`} /></div>
+  <section class="brand-hero">
+    <div class:list={['brand-hero__art', { 'is-fill': brand.cover.fill }]} style={artStyle(brand.cover)}><img src={brand.cover.src} alt={`${brand.name} logo`} /></div>
     <div class="brand-hero__body">
       <a href="/work#brands" class="title-back">&larr; Brands &amp; Logos</a>
       <div class="nf-series-badge"><span>P</span> {brand.meta}</div>
@@ -56,7 +59,9 @@ const mockups = fs.existsSync(mockDir)
   <section class="title-section" aria-label={`${brand.name} logo set`}>
     <div class="brand-grid">
       {brand.shots.map((shot) => (
-        <figure class:list={['brand-shot', { 'brand-shot--wide': shot.wide }]} style={`background:${shot.bg}`}>
+        <figure class:list={['brand-shot', {
+          'brand-shot--full': shot.full, 'brand-shot--solo': shot === solo, 'brand-shot--wide': shot.wide, 'brand-shot--tall': shot.tall, 'is-fill': shot.fill, 'is-icon': shot.icon,
+        }]} style={artStyle(shot)}>
           <img src={shot.src} alt={shot.alt} loading="lazy" />
         </figure>
       ))}
