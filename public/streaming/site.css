@@ -647,20 +647,37 @@ body.stream-site > canvas { display: none; }
 @media (prefers-reduced-motion: reduce) { .nf-tile__badge { transition: none; } }
 
 /* ---------- Brands & Logos (round 5) ---------- */
-/* Logo tiles: the mark shown whole on its own color, like a title card. */
-.nf-tile__logo {
-  position: absolute;
-  inset: 0;
+/* One logo box, used by the tiles, the brand page's hero and its logo grid.
+   The logo is drawn whole and centered inside a share of the box, so nothing
+   is ever cropped whatever the logo's shape. --logo-size (from brands.ts)
+   evens out logos that look bigger or smaller than their neighbors.
+   .is-fill is for art that runs to the edges; .is-icon rounds an app icon. */
+.nf-tile__logo,
+.brand-hero__art,
+.brand-shot {
   display: grid;
+  grid-template: 100% / 100%;
   place-items: center;
-  padding: 18%;
+  overflow: hidden;
+  /* A hairline edge, so black tiles still read as tiles on the black page. */
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
 }
-.nf-tile__logo img {
-  max-width: 100%;
-  max-height: 100%;
+.nf-tile__logo { border-radius: inherit; }
+.nf-tile__logo img,
+.brand-hero__art img,
+.brand-shot img {
+  width: calc(var(--logo-w, 62%) * var(--logo-size, 1));
+  height: calc(var(--logo-h, 52%) * var(--logo-size, 1));
+  max-width: none;
   object-fit: contain;
-  transition: transform 420ms var(--ease-tv, ease);
 }
+:is(.nf-tile__logo, .brand-hero__art, .brand-shot).is-fill img { width: 100%; height: 100%; object-fit: cover; }
+.brand-shot.is-icon img { width: auto; height: 62%; aspect-ratio: 1; border-radius: 22%; }
+
+/* Logo tiles: the mark shown whole on its own color, like a title card. */
+.nf-tile__logo { position: absolute; inset: 0; }
+.nf-tile__logo img { transition: transform 420ms var(--ease-tv, ease); }
 /* Logo tiles are art, not posters (round 8): no text on the card, and on
    hover the card keeps its size and place. The logo eases up slightly inside
    the frame and the frame gets the same white ring as other tiles plus a
@@ -691,14 +708,9 @@ body.stream-site > canvas { display: none; }
 }
 .brand-hero__art {
   order: 2;
-  display: grid;
-  place-items: center;
   aspect-ratio: 4 / 3;
-  padding: 12%;
   border-radius: var(--radius-lg);
-  background: var(--brand-bg);
 }
-.brand-hero__art img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .brand-hero__about { font-size: 16.5px; line-height: 1.65; color: rgba(255,255,255,0.8); max-width: 56ch; margin: 0 0 16px; }
 .brand-hero .stage-hero__btns { margin-top: 24px; }
 
@@ -709,21 +721,24 @@ body.stream-site > canvas { display: none; }
   gap: 14px;
 }
 .brand-shot {
+  --logo-h: 62%;
   margin: 0;
-  display: grid;
-  place-items: center;
+  position: relative;
   aspect-ratio: 1;
-  padding: 16%;
   border-radius: var(--radius-md);
 }
-.brand-shot--wide { grid-column: span 2; aspect-ratio: auto; padding: 10% 12%; }
-.brand-shot img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* Two squares wide, or two squares tall, so rows always line up. */
+.brand-shot--wide { --logo-h: 52%; grid-column: span 2; aspect-ratio: 2.04; }
+.brand-shot--full { --logo-h: 52%; grid-column: 1 / -1; aspect-ratio: 3.08; }
+.brand-shot--tall { grid-row: span 2; aspect-ratio: auto; }
+.brand-shot--tall img { position: absolute; inset: 0; }
 
 @media (max-width: 820px) {
   .brand-hero { grid-template-columns: 1fr; gap: 24px; padding-top: calc(var(--nf-nav-h, 72px) + 56px); }
   .brand-hero__art { order: 0; }
   .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .brand-shot--wide { grid-column: 1 / -1; }
+  .brand-shot--wide, .brand-shot--full, .brand-shot--solo { grid-column: 1 / -1; aspect-ratio: 2.04; }
+  .brand-shot--solo.is-fill img { object-fit: contain; }
 }
 
 /* ---------- Round 6 (2026-12-19) ---------- */
@@ -769,7 +784,7 @@ body.stream > .footer,
 /* Brand mockups ("In the Wild"), dropped into public/assets/brands/<slug>/mockups/. */
 .brand-mockups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .brand-mockup { margin: 0; }
-.brand-mockup img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); display: block; background: rgba(255,255,255,0.04); }
+.brand-mockup img { width: 100%; height: auto; border-radius: var(--radius-md); display: block; background: rgba(255,255,255,0.04); }
 .brand-mockup figcaption { margin-top: 8px; font-size: 13.5px; color: rgba(255,255,255,0.64); }
 @media (max-width: 820px) { .brand-mockups { grid-template-columns: 1fr; } }
 

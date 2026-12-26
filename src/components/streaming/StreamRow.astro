@@ -6,6 +6,8 @@
  *
  * variant "poster" uses tall 4:5 tiles (journal covers); default is 16:10.
  */
+import { artStyle, type LogoArt } from '../../lib/brands';
+
 export interface StreamItem {
   title: string;
   href: string;
@@ -14,8 +16,8 @@ export interface StreamItem {
   meta?: string;
   blurb?: string;
   badge?: string;
-  /** A logo shown whole on a solid color instead of cover artwork. */
-  logo?: { src: string; bg: string };
+  /** A logo shown whole on its own color instead of cover artwork. */
+  logo?: LogoArt;
 }
 interface Props {
   title: string;
@@ -41,7 +43,7 @@ const external = (href: string) => /^https?:\/\//.test(href);
            {...item.logo ? { 'aria-label': item.title } : {}}
            {...external(item.href) ? { target: '_blank', rel: 'noopener' } : {}}>
           {item.logo
-            ? <div class="nf-tile__logo" style={`background:${item.logo.bg}`}><img src={item.logo.src} alt={item.imageAlt ?? ''} loading="lazy" /></div>
+            ? <div class:list={['nf-tile__logo', { 'is-fill': item.logo.fill }]} style={artStyle(item.logo)}><img src={item.logo.src} alt={item.imageAlt ?? ''} loading="lazy" /></div>
             : item.image
               ? <img class="nf-tile__img" src={item.image} alt={item.imageAlt ?? ''} loading="lazy" />
               : <div class="nf-slate"></div>}
