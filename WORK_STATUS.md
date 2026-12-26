@@ -1,3 +1,20 @@
+## 2026-12-26 — Moving homepage billboard, shorter headlines
+
+Hunter: the headline art at the top no longer fits, especially on phones; animate it "like the old hex quest one we had"; declutter
+headlines and section titles.
+- **Why it didn't fit:** the billboard used project covers with their own lettering, so two titles ran over each other.
+- **New component:** `src/components/streaming/HeroScene.astro` + `public/streaming/scenes.css`. One scene per profile, no headline in the art:
+  Mutual (screens drifting past), Mutual Design System (swatches changing between the real Mutual, Ark and ToNite colors),
+  The Tree Service (slow push in on the photo), Hex Quest (glowing hexes behind three gameplay clips). The hexes come from the
+  Antigravity concept, `docs/streaming-concept/concept-appletv.html`, the only animated Hex Quest header in the repo.
+- **Adding a scene:** add a `.scene` with `data-scene="<catalog id>"`. A `heroId` without one falls back to its cover image.
+- **Motion rules:** pause button (kept for the visit), clips stop off screen, still frame with reduced motion, hidden scenes load nothing.
+- **Billboard text:** the badge line is gone; `heroLine` in `catalog-data.js` (`?v=5`) is the short line. Shorter pills and second buttons.
+- **Shelf titles** are one to three words, on the homepage and `/work`. The Brands row looks for "journal" in a shelf title to place itself.
+- **About band:** shorter headline and bio per profile; kicker, three skill columns, photo caption and Résumé button removed (Résumé is in
+  the top bar). Two columns of stats on phones. "I design it. Then I build it." matches /about.
+- **Not changed:** the Mutual and Hex Quest pages still put a title over lettered covers; the scenes could be reused there.
+
 ## 2026-12-25 — Tava case study leads the work lists
 
 Hunter: recruiters look at About plus one or two projects, probably case studies, and usually don't pick a "Who's watching?" type.

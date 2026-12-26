@@ -1,0 +1,84 @@
+---
+/**
+ * Moving artwork for the homepage billboard, one scene per featured project.
+ *
+ * The covers used before had their own titles baked in, which ran behind the
+ * billboard's title. These scenes carry no headline. The Hex Quest one brings
+ * back the glowing hexes from docs/streaming-concept/concept-appletv.html.
+ *
+ * All scenes are in the page, hidden; streaming.astro shows the one whose
+ * data-scene matches the profile's heroId. Hidden scenes load and animate
+ * nothing. Styles: /streaming/scenes.css. Decorative, so aria-hidden.
+ */
+const HQ = '/assets/projects/hex-quest/loops';
+const MU = '/assets/projects/mutual';
+
+// Pointy-top hexes on a grid; a scattered third of them light up in turn.
+const R = 46;
+const W = Math.sqrt(3) * R;
+const hexes = Array.from({ length: 9 * 19 }, (_, i) => {
+  const row = Math.floor(i / 19);
+  const cx = (i % 19) * W + (row % 2 ? W / 2 : 0);
+  const cy = row * R * 1.5;
+  const points = Array.from({ length: 6 }, (_, k) => {
+    const a = (Math.PI / 3) * k - Math.PI / 2;
+    return `${(cx + (R - 3) * Math.cos(a)).toFixed(1)},${(cy + (R - 3) * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+  const n = (i * 37 + row * 11) % 101;
+  return { points, lit: n % 3 === 0, delay: -((n * 0.83) % 7).toFixed(2) };
+});
+
+const columns = [
+  ['11-NewLikedYou.webp', '29-Icebreakers - L.webp', '36-Prompts in Potentials - L.webp'],
+  ['20-Its Mutual Update - L.webp', '16-Interest Search - L.webp', '34-Chat Interactions  - L.webp'],
+  ['41-New Note and Like View - L.webp', '40-Liked Context in Chat - L.webp', '14-Match Controls on Liked Profile - L.webp'],
+];
+
+// Brand colors from the live design system: Mutual, Ark, ToNite (light themes).
+const swatches = [
+  ['#000080', '#394C9B', '#B07A18'],
+  ['#E9E4EE', '#C0DBF3', '#FFF8ED'],
+  ['#FEB95F', '#F8CF6E', '#D49520'],
+  ['#F60063', '#5B24C7', '#E53935'],
+  ['#3845E7', '#4A87C4', '#2563EB'],
+  ['#F8AFDC', '#F2B0E7', '#E68A00'],
+  ['#FF806D', '#E89A9A', '#059669'],
+  ['#C2185B', '#6B4D99', '#7C3AED'],
+];
+const COLS = 6;
+const tiles = Array.from({ length: COLS * 5 }, (_, i) => {
+  const col = i % COLS;
+  const row = Math.floor(i / COLS);
+  const [a, b, c] = swatches[(col + row * 3) % swatches.length];
+  return `--a:${a};--b:${b};--c:${c};animation-delay:${((col + row) * 0.12).toFixed(2)}s`;
+});
+---
+<div class="scene scene--hex" data-scene="hex-quest" aria-hidden="true" hidden>
+  <svg class="scene__hexes" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice">
+    {hexes.map((h) => <polygon points={h.points} class:list={{ 'is-lit': h.lit }} style={h.lit ? `animation-delay:${h.delay}s` : undefined} />)}
+  </svg>
+  <div class="scene__phones">
+    {['honey', 'chroma', 'volcano'].map((id) => (
+      <video class="scene__phone" muted loop playsinline preload="none" width="400" height="790" tabindex="-1"
+        data-poster={`${HQ}/play-${id}.jpg`} src={`${HQ}/play-${id}.mp4`}></video>
+    ))}
+  </div>
+</div>
+
+<div class="scene scene--wall" data-scene="mutual" aria-hidden="true" hidden>
+  <div class="scene__wall">
+    {columns.map((col) => (
+      <div class="scene__col">
+        {[...col, ...col].map((f) => <img src={`${MU}/${encodeURIComponent(f)}`} alt="" width="612" height="862" loading="lazy" />)}
+      </div>
+    ))}
+  </div>
+</div>
+
+<div class="scene scene--tokens" data-scene="mutual-design-system" aria-hidden="true" hidden>
+  <div class="scene__tokens">{tiles.map((style) => <i style={style}></i>)}</div>
+</div>
+
+<div class="scene scene--field" data-scene="the-tree-service" aria-hidden="true" hidden>
+  <div class="scene__photo"><img src="/assets/images/projects/TreeServiceIpad.webp" alt="" width="626" height="551" loading="lazy" /></div>
+</div>

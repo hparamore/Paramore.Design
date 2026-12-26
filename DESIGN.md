@@ -103,6 +103,7 @@ faster than entrances); view crossfades are 260ms. See `public/streaming/motion.
 
 Streaming theme feedback components (`public/streaming/`): `.toast` (short message with at most one action), `.tile-progress`
 (reading bar on a tile), `.title-tabs__bar` (sliding underline).
+Homepage billboard art: `.scene` (moving artwork without lettering) and `.scene-toggle` (its pause button), in `scenes.css`.
 
 Shared across all pages via `css/styles.css`: `.btn--primary`, `.project-card`,
 `.blog-post-link`, plus shared nav and footer. `js/main.js` handles nav scroll

@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Paramore.Design — Streaming theme, moving artwork for the homepage billboard
+   Markup: src/components/streaming/HeroScene.astro. Bump ?v= in streaming.astro.
+   Slow loops only, no bounce. Transforms and opacity, except the swatches,
+   which repaint only while they change color. The pause button sets .is-paused;
+   leaving the screen sets .is-away; reduced motion holds a still frame.
+   No viewport-height units: see the phone hero note at the end of site.css.
+   ========================================================================== */
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.scene[hidden], .stage-hero__img[hidden] { display: none; }
+
+/* The left side stays quiet for the title; the art lives on the right. */
+.stage-hero--scene .stage-hero__fade {
+  background:
+    linear-gradient(180deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.62) 11%, rgba(10, 10, 10, 0) 26%, rgba(10, 10, 10, 0) 66%, var(--bg) 100%),
+    linear-gradient(90deg, var(--bg) 0%, rgba(10, 10, 10, 0.82) 30%, rgba(10, 10, 10, 0) 62%);
+}
+
+.stage-hero--scene .stage-hero__line { text-wrap: balance; }
+
+/* ---------- Hex Quest: hexes light up behind real gameplay ---------- */
+.scene--hex { background: radial-gradient(circle at 72% 45%, #6b3f0c 0%, #2a1708 46%, var(--color-bg) 84%); }
+.scene__hexes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene__hexes polygon { fill: #ffb52e; fill-opacity: 0.05; stroke: #ffc452; stroke-opacity: 0.2; stroke-width: 1.5; }
+.scene__hexes .is-lit { fill-opacity: 0.5; stroke-opacity: 0.9; opacity: 0.12; animation: scene-hex 7s var(--ease-in-out) infinite; }
+@keyframes scene-hex { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.85; } }
+.scene__phones { position: absolute; right: 5%; top: 104px; display: flex; gap: 22px; }
+.scene__phone {
+  width: clamp(170px, 16vw, 250px);
+  height: auto;
+  border: 5px solid #17120d;
+  border-radius: 30px;
+  background: #17120d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.scene__phone:nth-child(2) { margin-top: 44px; }
+
+/* ---------- Mutual: ten years of screens drifting past ---------- */
+.scene--wall { background: radial-gradient(circle at 78% 40%, #2a1140 0%, #120a1e 45%, var(--color-bg) 82%); }
+.scene__wall {
+  position: absolute;
+  right: -2%;
+  top: -160px;
+  display: flex;
+  gap: 20px;
+  transform: rotate(7deg);
+}
+.scene__col { width: clamp(180px, 17vw, 260px); animation: scene-drift 70s linear infinite; }
+.scene__col:nth-child(2) { animation-direction: reverse; animation-duration: 84s; }
+.scene__col img { display: block; width: 100%; height: auto; margin-bottom: 20px; border-radius: 18px; filter: brightness(0.82); }
+@keyframes scene-drift { to { transform: translateY(-50%); } }
+
+/* ---------- Design system: one set of tokens, three brands ---------- */
+.scene--tokens { background: radial-gradient(circle at 76% 40%, #20202a 0%, #121217 48%, var(--color-bg) 82%); }
+.scene__tokens {
+  position: absolute;
+  right: -3%;
+  top: -30px;
+  width: 62%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  transform: rotate(7deg);
+}
+.scene__tokens i {
+  aspect-ratio: 1;
+  border-radius: 22%;
+  background: var(--a);
+  animation: scene-retheme 15s var(--ease-in-out) infinite;
+}
+@keyframes scene-retheme {
+  0%, 27% { background: var(--a); }
+  33%, 60% { background: var(--b); }
+  66%, 94% { background: var(--c); }
+  100% { background: var(--a); }
+}
+
+/* ---------- Tree Service: a slow push in on the photo ---------- */
+.scene__photo {
+  position: absolute;
+  inset: 0 0 0 32%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%);
+  mask-image: linear-gradient(90deg, transparent, #000 34%);
+}
+.scene__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(1.15);
+  animation: scene-push 22s var(--ease-in-out) infinite alternate;
+}
+@keyframes scene-push { from { transform: scale(1.02); } to { transform: scale(1.2) translateY(-2%); } }
+
+/* ---------- Pause button (anything moving over 5s needs one) ---------- */
+.scene-toggle {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  bottom: 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.6);
+  cursor: pointer;
+}
+.scene-toggle:hover { border-color: rgba(255, 255, 255, 0.6); }
+.scene-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+.scene-toggle .i-play, .is-paused .scene-toggle .i-pause { display: none; }
+.is-paused .scene-toggle .i-play { display: block; }
+.stage-hero:is(.is-paused, .is-away) .scene * { animation-play-state: paused; }
+
+/* ---------- Phones: art on top, words underneath ---------- */
+@media (max-width: 820px) {
+  .stage-hero--scene .stage-hero__fade {
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.5) 15%, rgba(10, 10, 10, 0) 26%, rgba(10, 10, 10, 0) 38%, rgba(10, 10, 10, 0.92) 62%, var(--bg) 76%);
+  }
+  .stage-hero--scene .stage-hero__title { font-size: clamp(44px, 14vw, 72px); margin-bottom: 10px; }
+  .stage-hero--scene .stage-hero__line { margin-bottom: 20px; }
+  .scene__phones { left: 0; right: 0; top: 112px; justify-content: center; gap: 14px; }
+  .scene__phone { width: clamp(128px, 36vw, 220px); border-width: 4px; border-radius: 22px; }
+  .scene__phone:nth-child(2) { margin-top: 24px; }
+  .scene__phone:nth-child(3) { display: none; }
+  .scene__wall { left: -8%; right: auto; width: 116%; top: -60px; gap: 12px; }
+  .scene__col { flex: 1; width: auto; }
+  .scene__col img { margin-bottom: 12px; border-radius: 12px; }
+  .scene__tokens { left: -6%; right: auto; width: 112%; top: 70px; gap: 10px; }
+  .scene__photo {
+    inset: 60px 0 32%;
+    -webkit-mask-image: linear-gradient(#000 70%, transparent);
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  /* 44px to tap, 32px to look at. */
+  .scene-toggle { right: 14px; bottom: auto; top: 104px; border: 6px solid transparent; background-clip: padding-box; }
+  .scene-toggle:hover { border-color: transparent; }
+  .scene-toggle svg { width: 12px; height: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none !important; }
+  .scene__hexes .is-lit:nth-child(even) { opacity: 0.6; }
+  .scene-toggle { display: none; }
+}

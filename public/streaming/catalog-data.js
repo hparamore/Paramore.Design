@@ -32,38 +32,38 @@ window.PARAMORE_CATALOG = {
     },
     {
       id: "employer",
-      label: "Hiring / Design Team",
+      label: "Hiring",
       shortLabel: "Hiring",
       avatar: "HD",
       avatarColor: "#2563EB",
       subtitle: "Staff & Director-level product design, AI-ready design systems, 0→1 leadership.",
       heroId: "mutual-design-system",
       ctaPrimary: { label: "Read Case Study", action: "openHero" },
-      ctaSecondary: { label: "View Résumé (PDF)", href: "/resume" },
+      ctaSecondary: { label: "Résumé", href: "/resume" },
       badgeText: "Top Pick for Hiring Teams"
     },
     {
       id: "client",
-      label: "Business / AI & Build",
+      label: "Business",
       shortLabel: "Business",
       avatar: "AI",
       avatarColor: "#10B981",
       subtitle: "Custom AI tools, workflow automation & apps that replace bloated SaaS stacks.",
       heroId: "the-tree-service",
       ctaPrimary: { label: "See How It Works", action: "openHero" },
-      ctaSecondary: { label: "What's Slowing You Down?", href: "mailto:hparamore@gmail.com?subject=Here's%20what's%20slowing%20us%20down" },
+      ctaSecondary: { label: "Get in Touch", href: "mailto:hparamore@gmail.com?subject=Here's%20what's%20slowing%20us%20down" },
       badgeText: "Client ROI Spotlight"
     },
     {
       id: "fun",
-      label: "Just Browsing / Lab",
+      label: "Just Browsing",
       shortLabel: "Maker Lab",
       avatar: "⚡",
       avatarColor: "#A855F7",
       subtitle: "Games, weekend builds, UI kits, and a running journal of things I make for fun.",
       heroId: "hex-quest",
       ctaPrimary: { label: "Preview Hex Quest", action: "openHero" },
-      ctaSecondary: { label: "Read the Journal", action: "scrollJournal" },
+      ctaSecondary: { label: "Journal", href: "/blog/" },
       badgeText: "Interactive Lab Pick"
     }
   ],
@@ -117,6 +117,7 @@ window.PARAMORE_CATALOG = {
         { label: "Game Modes & Logo", image: "/assets/projects/hex-quest/hero.jpg", caption: "Four live game modes with distinct world palettes and adaptive audio." },
         { label: "Animated Hex Board (Preview Concept)", type: "motion-hex", caption: "Tasteful ambient tile-pulse preview that plays gently on hover or in the modal." }
       ],
+      heroLine: "A hex puzzle game with nine modes. Out now on the App Store.",
       tagline: "A hex tile-matching game with nine modes, reactive soundtracks, and live leaderboards—designed and built solo.",
       synopsis: "Hex Quest started as an itch to ship a deeply tactile puzzle game with zero visual clutter. I designed the hex board physics, nine distinct game modes, a soundtrack that shifts with every world, and live leaderboards—then built it and shipped it to the App Store, with Android next.",
       role: "Solo Designer, Developer & Sound Director",
@@ -140,6 +141,7 @@ window.PARAMORE_CATALOG = {
         { label: "Flagship Overview", image: "/assets/projects/mutual/MutualHero-wide.jpg", caption: "Ten years as the only designer: product, brand, research and design systems." },
         { label: "Onboarding Redesign Metric", type: "metric-card", metric: "97%", metricLabel: "Full profile completion after stepped onboarding redesign (~80% verification rate)." }
       ],
+      heroLine: "The #1 LDS dating app. I co-founded it and designed it for ten years.",
       tagline: "Co-founded the #1 LDS dating app worldwide, and designed its product and brand and ran its research for a decade.",
       synopsis: "As co-founder and sole designer for ten years, I grew Mutual from an initial sketch into a multi-million-dollar consumer product responsible for over 40,000 marriages. Highlights include redesigning onboarding from a single form into a validated stepped flow (97% profile completion, ~80% verification) and setting design direction for a ~30-person company.",
       role: "Co-Founder · Director of UI/UX Design",
@@ -163,6 +165,7 @@ window.PARAMORE_CATALOG = {
         { label: "Live Token Explorer", image: "/assets/images/projects/MutualDesignSystemHero.jpg", caption: "Three brands, six themes, live WCAG contrast checks, and semantic token architecture." },
         { label: "AI-Ready Token Spec", type: "metric-card", metric: "3 × 6", metricLabel: "Brands × Themes structured so both engineers and AI agents generate compliant, on-brand UI." }
       ],
+      heroLine: "One design system for three brands, ready for engineers and AI agents.",
       tagline: "An interactive multi-brand design system with live WCAG contrast checks—built so both engineers and AI agents ship on-brand UI.",
       synopsis: "Most design systems break the moment you add a second brand or hand them to an AI coding agent. I structured Mutual's system around semantic tokens across 3 brands and 6 themes with live WCAG contrast validation—so switching themes re-skins entire surfaces cleanly and agents know the exact rules.",
       role: "Design Systems Architect",
@@ -186,6 +189,7 @@ window.PARAMORE_CATALOG = {
         { label: "iPad Crew Interface", image: "/assets/images/projects/TreeServiceIpad.webp", caption: "Built for gloved hands and bright sunlight—used daily in the cab for safety checklists, fuel, and receipts." },
         { label: "Business Impact", type: "metric-card", metric: "4 → 1", metricLabel: "Retired four separate monthly SaaS subscriptions in four weeks of solo design & build." }
       ],
+      heroLine: "One iPad app that replaced four subscriptions for a tree crew.",
       tagline: "Custom iPad field-ops app with AI receipt parsing, fleet logs, and crew safety checklists. Built solo in four weeks.",
       synopsis: "A local tree service was paying for four clunky SaaS tools that crews hated using in the field. I shadowed their workflow and built one tailored iPad tool covering pre-trip inspections, safety checklists, fuel logs, equipment maintenance, and snap-a-photo AI receipt parsing—shipped in four weeks.",
       role: "Product Designer & Full-Stack Builder",
@@ -585,25 +589,25 @@ window.PARAMORE_CATALOG = {
     all: [
       {
         id: "flagships",
-        title: "Flagship Originals",
+        title: "Featured",
         subtitle: "Career-defining products, systems, and solo builds",
         itemIds: ["tava", "mutual", "hex-quest", "mutual-design-system", "the-tree-service", "gap-ai-finish-carpentry"]
       },
       {
         id: "business-ai",
-        title: "AI, Automation & Client Systems",
+        title: "Client Work",
         subtitle: "Practical tools that save hours and replace bloated SaaS stacks",
         itemIds: ["the-tree-service", "gap-realestate-pipeline", "gap-golfsheds", "gap-utah-valley-bride", "paramore-real-estate", "gap-finish-carpenter-offer"]
       },
       {
         id: "systems-craft",
-        title: "Design Systems & Final Polish",
+        title: "Design Systems",
         subtitle: "Teaching teams and AI agents to ship accessible, on-brand UI",
         itemIds: ["mutual-design-system", "spnkr", "gap-ai-finish-carpentry", "gap-ark-dating", "gap-enterprise-systems", "game-ui-kits"]
       },
       {
         id: "maker-journal",
-        title: "Maker Lab & Journal",
+        title: "Side Projects & Journal",
         subtitle: "Games, weekend tools, essays, and things built for the joy of it",
         itemIds: ["hex-quest", "journal-tain", "journal-fable", "checkin", "kill-the-fish", "keeper", "screenshot-maker", "gap-motion-micro-lab"]
       }
@@ -611,19 +615,19 @@ window.PARAMORE_CATALOG = {
     employer: [
       {
         id: "hiring-top",
-        title: "Start Here · Staff & Director Proof",
+        title: "Start Here",
         subtitle: "0→1 leadership, multi-brand systems, and measurable outcomes",
         itemIds: ["tava", "mutual", "mutual-design-system", "gap-ai-finish-carpentry", "gap-ark-dating"]
       },
       {
         id: "systems-ai-craft",
-        title: "Design Systems & AI-Native Craft",
+        title: "Design Systems & AI",
         subtitle: "Semantic tokens, WCAG automation, and keeping AI on-brand",
         itemIds: ["mutual-design-system", "spnkr", "gap-enterprise-systems", "game-ui-kits", "journal-fable"]
       },
       {
         id: "designer-builder",
-        title: "End-to-End Designer Who Ships Code",
+        title: "Designed & Built",
         subtitle: "SwiftUI, Kotlin, React, Supabase — from Figma to App Store",
         itemIds: ["the-tree-service", "hex-quest", "checkin", "screenshot-maker", "journal-tain"]
       }
@@ -631,19 +635,19 @@ window.PARAMORE_CATALOG = {
     client: [
       {
         id: "client-roi",
-        title: "Custom AI & Software That Pays for Itself",
+        title: "Custom Tools",
         subtitle: "Built directly with me — faster and leaner than agencies or 5 SaaS tools",
         itemIds: ["the-tree-service", "gap-realestate-pipeline", "gap-golfsheds", "gap-utah-valley-bride", "gap-finish-carpenter-offer"]
       },
       {
         id: "brand-web",
-        title: "Brands, Websites & Consumer Proof",
+        title: "Brands & Products",
         subtitle: "The same product craft behind 40,000+ marriages, brought to your business",
         itemIds: ["paramore-real-estate", "mutual", "mutual-design-system", "journal-fable"]
       },
       {
         id: "how-i-build",
-        title: "Also Built Solo (Proof of Speed & Range)",
+        title: "Also Built",
         subtitle: "Mobile apps, games, and internal tools shipped end-to-end",
         itemIds: ["hex-quest", "spnkr", "screenshot-maker", "checkin"]
       }
@@ -651,19 +655,19 @@ window.PARAMORE_CATALOG = {
     fun: [
       {
         id: "playable-lab",
-        title: "Playable Games & Weekend Builds",
+        title: "Games & Apps",
         subtitle: "Apps, games, and weird experiments shipped for fun",
         itemIds: ["hex-quest", "kill-the-fish", "checkin", "keeper", "spnkr", "screenshot-maker"]
       },
       {
         id: "maker-journal",
-        title: "Journal, Notes & Craft Studies",
+        title: "Journal & UI Kits",
         subtitle: "Essays, design teardowns, and work-in-progress logs",
         itemIds: ["journal-tain", "journal-fable", "game-ui-kits", "gap-motion-micro-lab"]
       },
       {
         id: "serious-work",
-        title: "The Day-Job Flagships",
+        title: "Bigger Projects",
         subtitle: "When you're curious about the bigger client & founder work too",
         itemIds: ["mutual", "mutual-design-system", "the-tree-service", "paramore-real-estate"]
       }
