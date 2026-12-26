@@ -12,6 +12,32 @@ Hunter: recruiters look at About plus one or two projects, probably case studies
 - **Classic theme (not live):** `.project-grid` uses `grid-auto-flow: dense` so the new order leaves no hole. `styles.css` is `?v=10`.
 - No new components.
 
+## 2026-12-26: Brand logos fit their tiles
+
+Hunter: many logos sat in squares, cropped too tightly with white around them.
+
+**Cause.** Square logos were taller than the tile's padded area and got cut off (The Tree Service, Tain, Checkin), and
+logos with a background showed as a box inside a box (Airsoft Allstars, Paramore Design, Tain, Paramore Real Estate).
+
+**Changed**
+- `site.css` (now `?v=9`): the home/work tile, the brand page hero and the brand page grid share one logo box, so a logo is always
+  whole and centered. The grid is squares, 2-wide and 2-tall cells, so rows line up. Mockups show uncropped.
+- `src/lib/brands.ts`: a logo (`LogoArt`) can set `fill` (art runs to the edges) and `size` (1 is normal; evens out
+  heavy or light logos). Shots can be `wide`, `tall` or `icon` (rounded app icon). How to add one is in the file's header.
+- Logo files are cropped to their visible edges, so the tile sets the margin. Harney County icons went from CMYK to sRGB.
+- New cover art from the existing logos: `airsoft-allstars/cover.jpg` (banner, zoomed in), `tree-service/scene.svg` (same
+  trees and hill, wider), `paramore-design/wordmark.png` (no outline box), `tain/wordmark.png`.
+- Removed the Paramore Real Estate social shot (the same mark on white is already there) and the second Tain icon.
+
+**Added** Fresh Start Sourdough (vector files) and Paramore Art Works (traced from a 499px stamp file; swap in the
+original vector if it turns up). Both came from logo files Hunter had emailed. Descriptions are Claude's draft.
+
+**Still missing** Golden Tavern. The Figma connection can't search by file name, so it needs a link to the file.
+
+No new components: `StreamRow` and the brand page were extended.
+
+---
+
 ## 2026-12-23 (night) — Interaction polish and TV-remote controls (streaming theme)
 
 Hunter approved all seven suggestions below, "especially preview window", and asked for the site to work "as if I was
