@@ -379,15 +379,6 @@ body.stream {
   color: rgba(255, 255, 255, 0.65);
 }
 
-.creator-copy__kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 12px;
-}
-
 .creator-copy__quote {
   font-family: var(--font-display);
   font-size: clamp(34px, 3.8vw, var(--text-4xl));
@@ -404,32 +395,6 @@ body.stream {
   color: var(--text-2);
   margin: 0 0 24px;
   max-width: 60ch;
-}
-
-.creator-pillars {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  padding: 18px 0 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  margin-bottom: 4px;
-}
-
-.creator-pillar strong {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
-  margin-bottom: 5px;
-}
-
-.creator-pillar span {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--text-3);
-  display: block;
 }
 
 .creator-stats {
@@ -882,7 +847,8 @@ body.stream {
   .modal-grid, .more-grid { grid-template-columns: 1fr; }
   .creator-band { grid-template-columns: 1fr; }
   .creator-portrait { aspect-ratio: 16 / 9; }
-  .creator-pillars { grid-template-columns: 1fr; gap: 14px; }
+  .creator-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .creator-stats b { display: block; font-size: 16px; }
 }
   
 

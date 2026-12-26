@@ -15,6 +15,7 @@
  */
 import StreamNav from '../components/streaming/StreamNav.astro';
 import StreamRow from '../components/streaming/StreamRow.astro';
+import HeroScene from '../components/streaming/HeroScene.astro';
 import { brandItems } from '../lib/brands';
 
 // live: rendered as the real homepage by src/pages/index.astro in the streaming build.
@@ -39,9 +40,10 @@ const live = Astro.props.live === true;
     </>
   )}
   <link rel="stylesheet" href="/css/styles.css?v=10">
-  <link rel="stylesheet" href="/streaming/streaming.css?v=2">
+  <link rel="stylesheet" href="/streaming/streaming.css?v=3">
   <link rel="stylesheet" href="/streaming/site.css?v=9">
   <link rel="stylesheet" href="/streaming/motion.css?v=1">
+  <link rel="stylesheet" href="/streaming/scenes.css?v=2">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 </head>
 <body class="stream stream-site">
@@ -50,11 +52,11 @@ const live = Astro.props.live === true;
   <StreamNav active={live ? "/" : "/streaming"} />
 
   <!-- FULL-BLEED CINEMA HERO -->
-  <section class="stage-hero" aria-label="Featured">
-    <img class="stage-hero__img" id="heroImg" src="" alt="" />
+  <section class="stage-hero" id="hero" aria-label="Featured">
+    <img class="stage-hero__img" id="heroImg" alt="" hidden />
+    <HeroScene />
     <div class="stage-hero__fade"></div>
     <div class="stage-hero__body">
-      <div class="nf-series-badge"><span>P</span> <div id="heroKicker">ORIGINAL</div></div>
       <h1 class="stage-hero__title" id="heroTitle"></h1>
       <p class="stage-hero__line" id="heroLine"></p>
       <div class="stage-hero__btns">
@@ -62,6 +64,10 @@ const live = Astro.props.live === true;
         <a class="btn btn--secondary" id="heroSec" href="#">More Info</a>
       </div>
     </div>
+    <button class="scene-toggle" id="sceneToggle" aria-label="Pause background animation">
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /></svg>
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" /></svg>
+    </button>
   </section>
 
   <!-- CLEAN "WHO'S WATCHING?" PILL BAR + QUIET CREATOR INTRO -->
@@ -71,7 +77,7 @@ const live = Astro.props.live === true;
       <div id="whoPills" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
     </div>
     <div class="creator-whisper">
-      <span><strong>Hunter Paramore</strong> · Founding designer. I give apps and AI-built work the final polish that makes them feel human.</span>
+      <span><strong>Hunter Paramore</strong> designs and builds apps, brands, and tools.</span>
       <button class="creator-whisper__link" id="openAboutInline">About me</button>
     </div>
   </section>
@@ -113,7 +119,7 @@ const live = Astro.props.live === true;
     <a href="/">Live site</a>
   </div>
 
-  <script is:inline src="/streaming/catalog-data.js?v=4"></script>
+  <script is:inline src="/streaming/catalog-data.js?v=5"></script>
   <script is:inline src="/streaming/remote.js?v=1"></script>
   <script is:inline>
     (() => {
@@ -130,8 +136,9 @@ const live = Astro.props.live === true;
 
       const el = {
         nav: document.getElementById("nfNav"),
+        hero: document.getElementById("hero"),
         heroImg: document.getElementById("heroImg"),
-        heroKicker: document.getElementById("heroKicker"),
+        sceneToggle: document.getElementById("sceneToggle"),
         heroTitle: document.getElementById("heroTitle"),
         heroLine: document.getElementById("heroLine"),
         heroPlay: document.getElementById("heroPlay"),
@@ -153,17 +160,70 @@ const live = Astro.props.live === true;
         return DATA.profiles.find(p => p.id === state.profileId) || DATA.profiles[0];
       }
 
+      /* ---------- Billboard scenes (HeroScene.astro) ---------- */
+      const sceneFor = (id) => el.hero.querySelector(`.scene[data-scene="${id}"]`);
+      function loadScene(scene) {
+        if (!scene) return [];
+        scene.querySelectorAll("video[data-poster]").forEach(v => { v.poster = v.dataset.poster; });
+        const imgs = [...scene.querySelectorAll("img")];
+        imgs.forEach(i => { i.loading = "eager"; });
+        if (scene.dataset.scene === "mutual-design-system") {
+          ["400 16px 'Goldman Sans'", "700 16px 'Goldman Sans'", "400 16px 'DM Sans'", "700 16px 'DM Sans'"]
+            .forEach(f => document.fonts.load(f).catch(() => {}));
+        }
+        return imgs;
+      }
+
+      // The component board: every 2.2s it either changes theme, one tile after
+      // another, or stretches its banner between phone and tablet width.
+      const board = document.getElementById("componentBoard");
+      const boardThemes = ["mutual-light", "mutual-dark", "ark-dark", "ark-light"];
+      let boardStep = 0;
+      let boardTimer = 0;
+      function stepBoard() {
+        boardStep += 1;
+        if (boardStep % 2) { board.classList.toggle("is-narrow"); return; }
+        const theme = boardThemes[(boardStep / 2) % boardThemes.length];
+        [...board.children].forEach((tile, i) => setTimeout(() => { tile.dataset.theme = theme; }, i * 90));
+      }
+      // Clips run only while their scene is showing, on screen and not paused.
+      function playScene() {
+        const still = PD.calm.matches || el.hero.matches(".is-paused, .is-away");
+        el.hero.querySelectorAll(".scene video").forEach(v => {
+          if (still || !v.offsetParent) v.pause();
+          else v.play().catch(() => {});
+        });
+        clearInterval(boardTimer);
+        if (!still && board.offsetParent) boardTimer = setInterval(stepBoard, 2200);
+      }
+      function setPaused(on) {
+        el.hero.classList.toggle("is-paused", on);
+        el.sceneToggle.setAttribute("aria-label", `${on ? "Play" : "Pause"} background animation`);
+        PD.session.set("pd-hero-paused", on ? "1" : "");
+        playScene();
+      }
+      el.sceneToggle.addEventListener("click", () => setPaused(!el.hero.classList.contains("is-paused")));
+      PD.calm.addEventListener("change", playScene);
+      new IntersectionObserver(([e]) => {
+        el.hero.classList.toggle("is-away", !e.isIntersecting);
+        playScene();
+      }).observe(el.hero);
+
       function renderHero() {
         const prof = getProfile();
         const item = byId[prof.heroId] || byId["mutual"];
 
-        el.heroKicker.textContent = `${prof.badgeText} · ${item.runtime}`;
         el.heroTitle.textContent = item.title;
-        el.heroLine.textContent = item.tagline;
-        if (item.image) {
-          el.heroImg.src = item.image;
-          el.heroImg.alt = item.title;
-        }
+        el.heroLine.textContent = item.heroLine || item.tagline;
+        // Moving artwork where the project has a scene, its cover where it doesn't.
+        const scene = sceneFor(item.id);
+        el.hero.querySelectorAll(".scene").forEach(s => { s.hidden = s !== scene; });
+        el.hero.classList.toggle("stage-hero--scene", !!scene);
+        el.sceneToggle.hidden = !scene;
+        el.heroImg.hidden = !!scene || !item.image;
+        if (!scene && item.image) el.heroImg.src = item.image;
+        loadScene(scene);
+        playScene();
 
         el.heroPlay.onclick = () => openModal(item.id);
         el.heroSec.textContent = prof.ctaSecondary.label;
@@ -203,12 +263,9 @@ const live = Astro.props.live === true;
         if (id === wanted) return;
         wanted = id;
         PD.session.set("pd-profile", id);
-        const next = byId[(DATA.profiles.find(p => p.id === id) || {}).heroId];
-        if (next && next.image) {
-          const art = new Image();
-          art.src = next.image;
-          await Promise.race([art.decode().catch(() => {}), new Promise(r => setTimeout(r, 400))]);
-        }
+        const next = (DATA.profiles.find(p => p.id === id) || {}).heroId;
+        const art = loadScene(sceneFor(next)).map(i => i.decode().catch(() => {}));
+        await Promise.race([Promise.all(art), new Promise(r => setTimeout(r, 400))]);
         if (wanted !== id) return; // another pill was pressed meanwhile
         state.profileId = id;
         if (document.startViewTransition) document.startViewTransition(renderAll);
@@ -217,24 +274,20 @@ const live = Astro.props.live === true;
 
       const aboutByProfile = {
         all: {
-          kicker: "About Hunter · Designer & Builder",
-          quote: "AI makes the work fast. Thirteen years of design is what keeps it usable.",
-          bio: "I’m Hunter Paramore. I design and build websites, apps, brands, and design systems — and I teach AI to follow real craft instead of shipping generic defaults. For ten years I was the founding and sole designer at Mutual (40,000+ marriages) and Ark Dating; today I help teams and businesses ship software that actually feels finished."
+          quote: "I design it. Then I build it.",
+          bio: "I’m Hunter Paramore. I was the founding and only designer at Mutual for ten years. Now I help teams and businesses ship software that feels finished."
         },
         employer: {
-          kicker: "About Hunter · Staff / Director Product Designer",
-          quote: "Ten years as solo founding designer — now building AI-ready design systems.",
-          bio: "I’ve spent 13 years where design meets product meets engineering. I scaled Mutual from zero to the #1 LDS dating app, launched Ark off a shared dual-brand design system, and shipped systems for Nu Skin and Angel Studios. Open to Staff/Director roles, full-time or fractional, especially with teams taking AI craft seriously."
+          quote: "Ten years as Mutual’s only designer.",
+          bio: "I took Mutual from zero to the #1 LDS dating app, then launched Ark from the same design system. I’m open to Staff and Director roles, full-time or fractional."
         },
         client: {
-          kicker: "About Hunter · Your Business’s AI & Tech Guy",
-          quote: "You work with me directly — from the first call to the finished tool.",
-          bio: "No agency layers or bloated retainers. I look at what’s slowing your business down, strip out tangled spreadsheets and overlapping SaaS subscriptions, and design and build clean websites, custom apps, and practical AI automations in weeks instead of quarters."
+          quote: "You work with me directly.",
+          bio: "I look at what’s slowing your business down, then design and build the website, app, or automation that fixes it. It takes weeks, not quarters."
         },
         fun: {
-          kicker: "About Hunter · Tinkerer & Maker",
-          quote: "If an idea won’t leave me alone, I usually end up building it.",
-          bio: "Outside client work and founding roles, I make puzzle games (Hex Quest), weird multiplayer whiteboard toys (Kill The Fish), Figma UI kits for games I love (300k+ views), and a suite of small personal apps. This site doubles as a living catalog of everything I’ve shipped."
+          quote: "If an idea won’t leave me alone, I build it.",
+          bio: "I make puzzle games, odd multiplayer toys, Figma UI kits for games I love, and a suite of small personal apps."
         }
       };
 
@@ -244,33 +297,15 @@ const live = Astro.props.live === true;
           <section class="creator-band" id="aboutSection" aria-labelledby="creatorHeading">
             <div class="creator-portrait">
               <img class="creator-portrait__img" src="/assets/images/headshot.jpg" alt="Hunter Paramore" loading="lazy" />
-              <div class="creator-portrait__loc">Utah · 13 Years Shipping</div>
             </div>
 
             <div>
-              <div class="creator-copy__kicker">${copy.kicker}</div>
               <h2 id="creatorHeading" class="creator-copy__quote">${copy.quote}</h2>
               <p class="creator-copy__bio">${copy.bio}</p>
 
-              <div class="creator-pillars">
-                <div class="creator-pillar">
-                  <strong>Design &amp; Craft</strong>
-                  <span>Product UX, brand identity, interaction polish &amp; WCAG accessibility</span>
-                </div>
-                <div class="creator-pillar">
-                  <strong>Systems &amp; AI</strong>
-                  <span>Multi-brand token systems structured so engineers &amp; AI agents stay on-brand</span>
-                </div>
-                <div class="creator-pillar">
-                  <strong>0→1 Build</strong>
-                  <span>SwiftUI, Kotlin, React, Supabase &amp; custom AI tools shipped end to end</span>
-                </div>
-              </div>
-
               <div class="stage-hero__btns">
-                <button class="btn btn--primary" id="openFullAboutBtn">▶ Full Story &amp; Background</button>
+                <button class="btn btn--primary" id="openFullAboutBtn">About Me</button>
                 <a class="btn btn--secondary" href="mailto:${DATA.brand.email}">Say Hello</a>
-                <a class="btn btn--secondary" href="${DATA.brand.resumeUrl}" target="_blank" rel="noopener">Résumé</a>
               </div>
 
               <div class="creator-stats">
@@ -628,6 +663,7 @@ const live = Astro.props.live === true;
         renderAll();
       });
 
+      if (PD.session.get("pd-hero-paused")) setPaused(true);
       renderAll();
     })();
   </script>
