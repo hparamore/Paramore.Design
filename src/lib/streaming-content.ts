@@ -16,7 +16,7 @@ export async function projectItems(): Promise<(StreamItem & { label: string; ord
     .map((p) => ({
       title: p.data.title,
       href: p.data.href,
-      image: p.data.image,
+      image: p.data.tileImage || p.data.image,
       imageAlt: p.data.imageAlt || p.data.title,
       meta: p.data.label.replace(/\s*\/\/\s*/g, ' · '),
       blurb: p.data.description,

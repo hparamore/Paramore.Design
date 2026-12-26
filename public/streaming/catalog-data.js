@@ -223,9 +223,9 @@ window.PARAMORE_CATALOG = {
       runtime: "Design Exercise",
       audiences: ["all", "employer"],
       format: "standard",
-      image: "/assets/projects/tava/hero.jpg",
+      image: "/assets/projects/tava/cover.jpg",
       gallery: [
-        { label: "Post-Session Check-In Flow", image: "/assets/projects/tava/hero.jpg", caption: "A low-friction pulse check that surfaces quiet therapy drop-off before a client disappears." }
+        { label: "Post-Session Check-In Flow", image: "/assets/projects/tava/cover.jpg", caption: "A low-friction pulse check that surfaces quiet therapy drop-off before a client disappears." }
       ],
       tagline: "Catching quiet therapy churn before clients ghost—a gentle post-session check-in flow.",
       synopsis: "People rarely complain when therapy isn't clicking; they simply stop booking. This product design concept introduces a brief, emotionally safe post-session check-in that gives clients an easy way to flag fit issues or switch therapists without awkward confrontation.",
@@ -587,7 +587,7 @@ window.PARAMORE_CATALOG = {
         id: "flagships",
         title: "Flagship Originals",
         subtitle: "Career-defining products, systems, and solo builds",
-        itemIds: ["mutual", "hex-quest", "mutual-design-system", "the-tree-service", "gap-ai-finish-carpentry"]
+        itemIds: ["tava", "mutual", "hex-quest", "mutual-design-system", "the-tree-service", "gap-ai-finish-carpentry"]
       },
       {
         id: "business-ai",
@@ -599,7 +599,7 @@ window.PARAMORE_CATALOG = {
         id: "systems-craft",
         title: "Design Systems & Final Polish",
         subtitle: "Teaching teams and AI agents to ship accessible, on-brand UI",
-        itemIds: ["mutual-design-system", "spnkr", "gap-ai-finish-carpentry", "gap-ark-dating", "gap-enterprise-systems", "tava", "game-ui-kits"]
+        itemIds: ["mutual-design-system", "spnkr", "gap-ai-finish-carpentry", "gap-ark-dating", "gap-enterprise-systems", "game-ui-kits"]
       },
       {
         id: "maker-journal",
@@ -613,7 +613,7 @@ window.PARAMORE_CATALOG = {
         id: "hiring-top",
         title: "Start Here · Staff & Director Proof",
         subtitle: "0→1 leadership, multi-brand systems, and measurable outcomes",
-        itemIds: ["mutual", "mutual-design-system", "gap-ai-finish-carpentry", "gap-ark-dating", "tava"]
+        itemIds: ["tava", "mutual", "mutual-design-system", "gap-ai-finish-carpentry", "gap-ark-dating"]
       },
       {
         id: "systems-ai-craft",

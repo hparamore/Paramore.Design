@@ -26,6 +26,8 @@ const projects = defineCollection({
     /** Renders wide/large in the grid. */
     featured: z.boolean().default(false),
     image: z.string().optional(),
+    /** Optional 16:10 art for the streaming theme's tiles and billboard, when `image` crops badly there. */
+    tileImage: z.string().optional(),
     imageAlt: z.string().default(''),
     /** CSS aspect-ratio for the image frame, e.g. "939 / 827". */
     aspect: z.string().optional(),

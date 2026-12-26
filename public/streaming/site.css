@@ -47,6 +47,12 @@ body.stream-site > canvas { display: none; }
   filter: blur(14px) brightness(0.55) saturate(1.2);
   transform: scale(1.1);
 }
+/* A cover with lettering along its top edge: zoom from the bottom so the
+   lettering is cropped away instead of running behind the menu. */
+.stage-hero__img--lettered {
+  transform: scale(1.24);
+  transform-origin: center bottom;
+}
 .stage-hero__title--long {
   font-size: clamp(40px, 5vw, var(--text-5xl));
   line-height: 0.98;
