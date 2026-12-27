@@ -492,11 +492,8 @@ body.stream {
 .row__nav {
   display: flex;
   gap: 8px;
-  opacity: 0;
-  transition: opacity 200ms ease;
 }
-.row:hover .row__nav,
-.row:focus-within .row__nav { opacity: 1; }
+.row__nav[hidden] { display: none; }
 
 .row-arrow {
   width: 32px;
@@ -511,6 +508,8 @@ body.stream {
   font-size: 16px;
 }
 .row-arrow:hover { background: rgba(255, 255, 255, 0.24); }
+/* Nothing further this way. */
+.row-arrow[aria-disabled="true"] { opacity: 0.32; background: rgba(255, 255, 255, 0.12); cursor: default; }
 
 .row__scroller {
   display: flex;

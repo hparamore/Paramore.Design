@@ -25,7 +25,8 @@ window.PARAMORE_CATALOG = {
       avatar: "HP",
       avatarColor: "#FF6B00",
       subtitle: "The full catalog — flagship products, AI tools, design systems & experiments.",
-      heroId: "mutual",
+      // The billboard starts on the first and moves through the rest.
+      heroIds: ["mutual", "hex-quest", "mutual-design-system", "the-tree-service"],
       ctaPrimary: { label: "Explore Featured", action: "openHero" },
       ctaSecondary: { label: "Get in Touch", href: "mailto:hparamore@gmail.com" },
       badgeText: "Featured Original"
@@ -37,7 +38,7 @@ window.PARAMORE_CATALOG = {
       avatar: "HD",
       avatarColor: "#2563EB",
       subtitle: "Staff & Director-level product design, AI-ready design systems, 0→1 leadership.",
-      heroId: "mutual-design-system",
+      heroIds: ["mutual-design-system", "mutual", "hex-quest", "the-tree-service"],
       ctaPrimary: { label: "Read Case Study", action: "openHero" },
       ctaSecondary: { label: "Résumé", href: "/resume" },
       badgeText: "Top Pick for Hiring Teams"
@@ -49,7 +50,7 @@ window.PARAMORE_CATALOG = {
       avatar: "AI",
       avatarColor: "#10B981",
       subtitle: "Custom AI tools, workflow automation & apps that replace bloated SaaS stacks.",
-      heroId: "the-tree-service",
+      heroIds: ["the-tree-service", "mutual", "hex-quest", "mutual-design-system"],
       ctaPrimary: { label: "See How It Works", action: "openHero" },
       ctaSecondary: { label: "Get in Touch", href: "mailto:hparamore@gmail.com?subject=Here's%20what's%20slowing%20us%20down" },
       badgeText: "Client ROI Spotlight"
@@ -61,7 +62,7 @@ window.PARAMORE_CATALOG = {
       avatar: "⚡",
       avatarColor: "#A855F7",
       subtitle: "Games, weekend builds, UI kits, and a running journal of things I make for fun.",
-      heroId: "hex-quest",
+      heroIds: ["hex-quest", "mutual", "the-tree-service", "mutual-design-system"],
       ctaPrimary: { label: "Preview Hex Quest", action: "openHero" },
       ctaSecondary: { label: "Journal", href: "/blog/" },
       badgeText: "Interactive Lab Pick"

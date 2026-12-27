@@ -100,6 +100,7 @@
     } catch { return null; }
   }
   function decorate(root = document) {
+    shelfArrows(root);
     $$('.nf-tile img', root).forEach((img) => {
       if (img.complete) return;
       img.classList.add('is-loading');
@@ -122,6 +123,29 @@
       text.className = 'tile-progress__text sr-only';
       text.textContent = `, ${Math.round(p * 100)}% read`;
       (tile.querySelector('.nf-tile__title') || tile).append(text);
+    });
+  }
+
+  /** Shelf arrows: move by a screenful, dim at each end, gone when the shelf fits. */
+  function shelfArrows(root) {
+    $$('.row__nav:not([data-on])', root).forEach((nav) => {
+      const arrows = $$('.row-arrow', nav);
+      const shelf = document.getElementById(arrows[0]?.dataset.track);
+      if (!shelf) return;
+      nav.dataset.on = '';
+      const sync = () => {
+        const max = shelf.scrollWidth - shelf.clientWidth;
+        nav.hidden = max < 8;
+        // aria-disabled, not disabled: the arrow keeps keyboard focus at the end.
+        arrows.forEach((a) => a.setAttribute('aria-disabled',
+          String(a.dataset.dir < 0 ? shelf.scrollLeft < 8 : shelf.scrollLeft > max - 8)));
+      };
+      arrows.forEach((a) => a.addEventListener('click', () => {
+        if (a.getAttribute('aria-disabled') === 'true') return;
+        shelf.scrollBy({ left: a.dataset.dir * shelf.clientWidth * 0.8, behavior: calm.matches ? 'instant' : 'smooth' });
+      }));
+      shelf.addEventListener('scroll', sync, { passive: true });
+      new ResizeObserver(sync).observe(shelf);
     });
   }
 

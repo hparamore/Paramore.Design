@@ -1,3 +1,26 @@
+## 2026-12-27 — Ideas taken from the Jellyfin theme "Nebula"
+
+Hunter shared github.com/nemesbak/jellyfin-nebula: leave what is already similar, show what would be an improvement. On a PR for review.
+Ideas only; no code or styling was copied.
+
+**Taken**
+- **Billboard moves through the featured projects** (homepage). It starts on the project for the chosen "Who's watching?" type, then shows the
+  others, 10s each. Before, someone who never picked a type only saw Mutual. Order: `heroIds` in `catalog-data.js` (replaces `heroId`).
+  - **New component:** `.hero-dashes` / `.hero-dash` in `scenes.css`, one dash per project; the current one fills as its time runs out. The CSS
+    fill is the timer: `streaming.astro` moves on at `animationend`, so anything that pauses the fill holds the billboard.
+  - It waits while someone points at or focuses the words, opens a preview or scrolls away. The existing pause button stops it too. Picking a
+    dash or swiping stays on that project (Play starts it again). Reduced motion: it never moves by itself.
+- **Title art never repeats the title** (Mutual and Hex Quest pages). Nebula hides the written title when the art has a logo; here the lettered
+  covers were swapped for the homepage's moving scenes: `<HeroScene only="mutual" />` plus `.title-hero--scene`. Same pause button and choice.
+- **Shelf arrows** are always visible on desktop, dim when there is nothing further that way, move by most of a screenful, and are
+  gone when the shelf fits. One implementation, `shelfArrows()` in `remote.js` (was two copies).
+
+**Already the same, left alone:** glass top bar, dark rounded tiles, hover growth, progress bars on tiles, episode lists, keyboard focus, reduced motion.
+**Left out:** violet to cyan gradient and glow (DESIGN.md: one orange accent), diagonal shine on tiles, rating and genre chips on the billboard
+(Hunter just decluttered it), title text under tiles, a play button on episodes (most episodes don't open anything).
+
+Checked in Chromium at desktop and phone sizes, both themes build. Not tested in Safari or on a real phone.
+
 ## 2026-12-26 — Moving homepage billboard, shorter headlines
 
 Hunter: the headline art at the top no longer fits, especially on phones; animate it "like the old hex quest one we had"; declutter

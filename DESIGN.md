@@ -104,6 +104,8 @@ faster than entrances); view crossfades are 260ms. See `public/streaming/motion.
 Streaming theme feedback components (`public/streaming/`): `.toast` (short message with at most one action), `.tile-progress`
 (reading bar on a tile), `.title-tabs__bar` (sliding underline).
 Homepage billboard art: `.scene` (moving artwork without lettering) `.scene-toggle` (its pause button) and `.cb` (the Mutual component board), in `scenes.css`.
+`.hero-dashes` are the billboard's position dashes: 4px, white at 36%, the current one wider and filling with the accent. Title pages reuse a
+scene with `<HeroScene only="…" />` and `.title-hero--scene`; never put a title over art that has lettering in it.
 
 Shared across all pages via `css/styles.css`: `.btn--primary`, `.project-card`,
 `.blog-post-link`, plus shared nav and footer. `js/main.js` handles nav scroll

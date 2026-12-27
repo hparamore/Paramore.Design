@@ -7,6 +7,7 @@
  * classic page; no new claims were added.
  */
 import Base from '../../../layouts/Base.astro';
+import HeroScene from '../HeroScene.astro';
 import HexQuestMixer from '../../HexQuestMixer.astro';
 
 interface Loop { id: string; mode: string; caption: string }
@@ -41,8 +42,9 @@ const credits = [
   title={"Hex Quest · Paramore.Design"}
   description={"Hex Quest, a hex tile-matching adventure for iPhone, iPad and Android. Nine modes, a soundtrack that changes with every world, and live leaderboards, designed and built end to end by Hunter Paramore."}
 >
-  <section class="title-hero" aria-labelledby="titleName">
-    <img class="title-hero__img" src={`${A}/hero.jpg`} alt="" fetchpriority="high" />
+  <link slot="head" rel="stylesheet" href="/streaming/scenes.css?v=3" />
+  <section class="title-hero title-hero--scene" aria-labelledby="titleName">
+    <HeroScene only="hex-quest" />
     <div class="title-hero__fade"></div>
     <div class="title-hero__body">
       <a href="/work" class="title-back">&larr; All Work</a>

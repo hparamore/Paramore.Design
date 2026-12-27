@@ -95,7 +95,8 @@ For a full case study page, also add `src/pages/projects/<slug>.astro` using
 **The streaming homepage is separate:** its shelves and their order are `shelvesByProfile` in
 `public/streaming/catalog-data.js` (bump its `?v=` in `streaming.astro`). `order` drives /work and "More to Watch".
 Tava Health leads both (Hunter, 2026-12-25: recruiters browse without picking a "Who's watching?" type).
-The billboard art is `HeroScene.astro` + `public/streaming/scenes.css` (bump its `?v=` in `streaming.astro`), one moving scene per `heroId`; keep lettering out of it.
+The billboard art is `HeroScene.astro` + `public/streaming/scenes.css` (bump its `?v=` in `streaming.astro`), one moving scene per id in `heroIds` (the billboard's order per profile); keep lettering out of it.
+The Mutual and Hex Quest pages load `scenes.css` too: bump its `?v=` there as well.
 
 ### New blog post
 1. Duplicate an existing post in `src/pages/blog/posts/`

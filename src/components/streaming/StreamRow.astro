@@ -2,7 +2,8 @@
 /**
  * One streaming "shelf": a titled, horizontally scrolling row of artwork tiles.
  * Same tile as the streaming homepage (.nf-tile), but rendered at build time
- * and as real links, so sub pages need no JavaScript to browse.
+ * and as real links, so sub pages need no JavaScript to browse. The arrows are
+ * wired up by shelfArrows() in /streaming/remote.js.
  *
  * variant "poster" uses tall 4:5 tiles (journal covers); default is 16:10.
  */
@@ -63,12 +64,3 @@ const external = (href: string) => /^https?:\/\//.test(href);
     </div>
   </section>
 )}
-<script is:inline>
-  document.querySelectorAll('.row-arrow:not([data-bound])').forEach((btn) => {
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', () => {
-      const sc = document.getElementById(btn.dataset.track);
-      if (sc) sc.scrollBy({ left: Number(btn.dataset.dir) * 620, behavior: 'smooth' });
-    });
-  });
-</script>
