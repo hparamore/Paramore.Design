@@ -6,6 +6,7 @@
  * classic page and /about; no new claims were added.
  */
 import Base from '../../../layouts/Base.astro';
+import HeroScene from '../HeroScene.astro';
 import { mutualCards, mutualCardTitle } from '../../../lib/mutual-gallery';
 
 const M = '/assets/projects/mutual';
@@ -52,8 +53,9 @@ const episodes = [
   title={"Mutual · Paramore.Design"}
   description={"Ten years as the sole founding designer of Mutual, the #1 LDS dating app, responsible for 40,000+ marriages and counting."}
 >
-  <section class="title-hero" aria-labelledby="titleName">
-    <img class="title-hero__img" src={`${M}/MutualHero-wide.jpg`} alt="" fetchpriority="high" />
+  <link slot="head" rel="stylesheet" href="/streaming/scenes.css?v=3" />
+  <section class="title-hero title-hero--scene" aria-labelledby="titleName">
+    <HeroScene only="mutual" />
     <div class="title-hero__fade"></div>
     <div class="title-hero__body">
       <a href="/work" class="title-back">&larr; All Work</a>

@@ -57,7 +57,7 @@ const moreProjects = allProjects.filter((p) => p !== thisProject);
   <!-- GoatCounter analytics; off until the code is set in public/js/analytics.js -->
   <script is:inline src="/js/analytics.js" defer></script>
   <slot name="head" />
-  {STREAMING && <link rel="stylesheet" href="/streaming/streaming.css?v=2">}
+  {STREAMING && <link rel="stylesheet" href="/streaming/streaming.css?v=4">}
   {STREAMING && <link rel="stylesheet" href="/streaming/site.css?v=9">}
   {STREAMING && <link rel="stylesheet" href="/streaming/motion.css?v=1">}
 </head>
@@ -118,7 +118,7 @@ const moreProjects = allProjects.filter((p) => p !== thisProject);
        exactly where they sat in the hand-written pages. -->
   <slot name="after-footer" />
 
-  {STREAMING && <script src="/streaming/remote.js?v=1" is:inline></script>}
+  {STREAMING && <script src="/streaming/remote.js?v=3" is:inline></script>}
   <script src="/js/main.js?v=3" is:inline></script>
 </body>
 </html>

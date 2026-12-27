@@ -7,10 +7,18 @@
  * back the glowing hexes from docs/streaming-concept/concept-appletv.html.
  *
  * All scenes are in the page, hidden; streaming.astro shows the one whose
- * data-scene matches the profile's heroId. Hidden scenes load and animate
+ * data-scene matches the billboard's current project. Hidden scenes load and animate
  * nothing. Styles: /streaming/scenes.css. Decorative, so aria-hidden.
+ *
+ * Title pages (Mutual, Hex Quest) pass `only="<scene id>"` to get that one scene,
+ * showing, with its own pause button. The page also needs scenes.css in its head
+ * and .title-hero--scene on the hero.
  */
 import ComponentBoard from './ComponentBoard.astro';
+
+interface Props { only?: 'hex-quest' | 'mutual' }
+const { only } = Astro.props;
+const shows = (id: string) => !only || only === id;
 
 const HQ = '/assets/projects/hex-quest/loops';
 const MU = '/assets/projects/mutual';
@@ -36,7 +44,7 @@ const columns = [
   ['41-New Note and Like View - L.webp', '40-Liked Context in Chat - L.webp', '14-Match Controls on Liked Profile - L.webp'],
 ];
 ---
-<div class="scene scene--hex" data-scene="hex-quest" aria-hidden="true" hidden>
+{shows('hex-quest') && <div class="scene scene--hex" data-scene="hex-quest" aria-hidden="true" hidden={!only}>
   <svg class="scene__hexes" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice">
     {hexes.map((h) => <polygon points={h.points} class:list={{ 'is-lit': h.lit }} style={h.lit ? `animation-delay:${h.delay}s` : undefined} />)}
   </svg>
@@ -46,9 +54,9 @@ const columns = [
         data-poster={`${HQ}/play-${id}.jpg`} src={`${HQ}/play-${id}.mp4`}></video>
     ))}
   </div>
-</div>
+</div>}
 
-<div class="scene scene--wall" data-scene="mutual" aria-hidden="true" hidden>
+{shows('mutual') && <div class="scene scene--wall" data-scene="mutual" aria-hidden="true" hidden={!only}>
   <div class="scene__wall">
     {columns.map((col) => (
       <div class="scene__col">
@@ -56,12 +64,47 @@ const columns = [
       </div>
     ))}
   </div>
-</div>
+</div>}
 
-<div class="scene scene--board" data-scene="mutual-design-system" aria-hidden="true" hidden>
+{!only && <div class="scene scene--board" data-scene="mutual-design-system" aria-hidden="true" hidden>
   <ComponentBoard />
-</div>
+</div>}
 
-<div class="scene scene--field" data-scene="the-tree-service" aria-hidden="true" hidden>
+{!only && <div class="scene scene--field" data-scene="the-tree-service" aria-hidden="true" hidden>
   <div class="scene__photo"><img src="/assets/images/projects/TreeServiceIpad.webp" alt="" width="626" height="551" loading="lazy" /></div>
-</div>
+</div>}
+
+{only && (
+  <button class="scene-toggle" id="sceneToggle" aria-label="Pause background animation">
+    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /></svg>
+    <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" /></svg>
+  </button>
+  <script is:inline>
+    // One scene on a title page. The homepage runs its own (streaming.astro),
+    // and both share the visitor's pause choice.
+    (() => {
+      const btn = document.getElementById('sceneToggle');
+      const hero = btn.closest('.title-hero');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      const KEY = 'pd-hero-paused';
+      const clips = [...hero.querySelectorAll('.scene video')];
+      clips.forEach((v) => { v.poster = v.dataset.poster; });
+      const play = () => {
+        const still = calm.matches || hero.matches('.is-paused, .is-away');
+        clips.forEach((v) => { if (still || !v.offsetParent) v.pause(); else v.play().catch(() => {}); });
+      };
+      const pause = (on) => {
+        hero.classList.toggle('is-paused', on);
+        btn.setAttribute('aria-label', `${on ? 'Play' : 'Pause'} background animation`);
+        try { sessionStorage.setItem(KEY, JSON.stringify(on ? '1' : '')); } catch { /* private mode */ }
+        play();
+      };
+      btn.addEventListener('click', () => pause(!hero.classList.contains('is-paused')));
+      calm.addEventListener('change', play);
+      new IntersectionObserver(([e]) => { hero.classList.toggle('is-away', !e.isIntersecting); play(); }).observe(hero);
+      let saved = '';
+      try { saved = JSON.parse(sessionStorage.getItem(KEY)); } catch { /* private mode */ }
+      if (saved) pause(true);
+    })();
+  </script>
+)}

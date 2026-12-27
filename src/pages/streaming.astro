@@ -40,10 +40,10 @@ const live = Astro.props.live === true;
     </>
   )}
   <link rel="stylesheet" href="/css/styles.css?v=10">
-  <link rel="stylesheet" href="/streaming/streaming.css?v=3">
+  <link rel="stylesheet" href="/streaming/streaming.css?v=4">
   <link rel="stylesheet" href="/streaming/site.css?v=9">
   <link rel="stylesheet" href="/streaming/motion.css?v=1">
-  <link rel="stylesheet" href="/streaming/scenes.css?v=2">
+  <link rel="stylesheet" href="/streaming/scenes.css?v=3">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 </head>
 <body class="stream stream-site">
@@ -64,6 +64,7 @@ const live = Astro.props.live === true;
         <a class="btn btn--secondary" id="heroSec" href="#">More Info</a>
       </div>
     </div>
+    <div class="hero-dashes" id="heroDashes" role="group" aria-label="Featured projects"></div>
     <button class="scene-toggle" id="sceneToggle" aria-label="Pause background animation">
       <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /></svg>
       <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" /></svg>
@@ -119,8 +120,8 @@ const live = Astro.props.live === true;
     <a href="/">Live site</a>
   </div>
 
-  <script is:inline src="/streaming/catalog-data.js?v=5"></script>
-  <script is:inline src="/streaming/remote.js?v=1"></script>
+  <script is:inline src="/streaming/catalog-data.js?v=6"></script>
+  <script is:inline src="/streaming/remote.js?v=3"></script>
   <script is:inline>
     (() => {
       const DATA = window.PARAMORE_CATALOG;
@@ -138,6 +139,7 @@ const live = Astro.props.live === true;
         nav: document.getElementById("nfNav"),
         hero: document.getElementById("hero"),
         heroImg: document.getElementById("heroImg"),
+        heroDashes: document.getElementById("heroDashes"),
         sceneToggle: document.getElementById("sceneToggle"),
         heroTitle: document.getElementById("heroTitle"),
         heroLine: document.getElementById("heroLine"),
@@ -171,7 +173,13 @@ const live = Astro.props.live === true;
           ["400 16px 'Goldman Sans'", "700 16px 'Goldman Sans'", "400 16px 'DM Sans'", "700 16px 'DM Sans'"]
             .forEach(f => document.fonts.load(f).catch(() => {}));
         }
-        return imgs;
+        // Clip posters count as art to wait for, or the phones fade in empty.
+        const posters = [...scene.querySelectorAll("video[data-poster]")].map(v => {
+          const i = new Image();
+          i.src = v.dataset.poster;
+          return i;
+        });
+        return [...imgs, ...posters];
       }
 
       // The component board: every 2.2s it either changes theme, one tile after
@@ -200,6 +208,7 @@ const live = Astro.props.live === true;
         el.hero.classList.toggle("is-paused", on);
         el.sceneToggle.setAttribute("aria-label", `${on ? "Play" : "Pause"} background animation`);
         PD.session.set("pd-hero-paused", on ? "1" : "");
+        if (!on) el.hero.classList.remove("is-chosen"); // Play also starts the billboard moving on again
         playScene();
       }
       el.sceneToggle.addEventListener("click", () => setPaused(!el.hero.classList.contains("is-paused")));
@@ -209,9 +218,64 @@ const live = Astro.props.live === true;
         playScene();
       }).observe(el.hero);
 
+      /* ---------- Billboard: moving through the featured projects ----------
+         The current dash fills for 10s (scenes.css) and the billboard moves on when
+         it is full. CSS holds the fill while someone points at or focuses the words,
+         has a preview open, scrolled away or pressed pause. Picking a project stops
+         it there. Reduced motion: no timer, the dashes are plain buttons. */
+      let heroNow = getProfile().heroIds[0];
+      let heroNext = heroNow;
+      function renderDashes() {
+        const ids = getProfile().heroIds;
+        if (el.heroDashes.dataset.ids !== ids.join()) {
+          el.heroDashes.dataset.ids = ids.join();
+          el.heroDashes.innerHTML = ids.map(id =>
+            `<button class="hero-dash" data-hero="${id}" aria-label="${byId[id].title}"><span><i></i></span></button>`).join("");
+        }
+        [...el.heroDashes.children].forEach(b => {
+          if (b.dataset.hero === heroNow) b.setAttribute("aria-current", "true");
+          else b.removeAttribute("aria-current");
+        });
+      }
+      async function showHero(id) {
+        if (id === heroNext) return;
+        heroNext = id;
+        const art = loadScene(sceneFor(id)).map(i => i.decode().catch(() => {}));
+        await Promise.race([Promise.all(art), new Promise(r => setTimeout(r, 1500))]);
+        if (heroNext !== id) return;
+        el.hero.classList.add("is-changing");
+        await new Promise(r => setTimeout(r, PD.calm.matches ? 0 : 260));
+        if (heroNext !== id) return; // a newer change finishes the dip
+        heroNow = id;
+        renderHero();
+        void el.hero.offsetWidth; // the new scene starts dark, then fades up
+        el.hero.classList.remove("is-changing");
+      }
+      const stepHero = (by) => {
+        const ids = getProfile().heroIds;
+        showHero(ids[(ids.indexOf(heroNow) + by + ids.length) % ids.length]);
+      };
+      const pickHero = (change) => { el.hero.classList.add("is-chosen"); change(); };
+      el.heroDashes.addEventListener("animationend", () => stepHero(1));
+      el.heroDashes.addEventListener("click", (e) => {
+        const dash = e.target.closest(".hero-dash");
+        if (dash) pickHero(() => showHero(dash.dataset.hero));
+      });
+      // Phones: swipe the billboard sideways.
+      let touch = null;
+      el.hero.addEventListener("touchstart", (e) => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+      el.hero.addEventListener("touchend", (e) => {
+        if (!touch) return;
+        const dx = e.changedTouches[0].clientX - touch.clientX;
+        const dy = e.changedTouches[0].clientY - touch.clientY;
+        touch = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) pickHero(() => stepHero(dx < 0 ? 1 : -1));
+      }, { passive: true });
+
       function renderHero() {
         const prof = getProfile();
-        const item = byId[prof.heroId] || byId["mutual"];
+        const item = byId[heroNow] || byId["mutual"];
+        renderDashes();
 
         el.heroTitle.textContent = item.title;
         el.heroLine.textContent = item.heroLine || item.tagline;
@@ -263,11 +327,14 @@ const live = Astro.props.live === true;
         if (id === wanted) return;
         wanted = id;
         PD.session.set("pd-profile", id);
-        const next = (DATA.profiles.find(p => p.id === id) || {}).heroId;
+        const next = (DATA.profiles.find(p => p.id === id) || DATA.profiles[0]).heroIds[0];
+        heroNext = next;
         const art = loadScene(sceneFor(next)).map(i => i.decode().catch(() => {}));
         await Promise.race([Promise.all(art), new Promise(r => setTimeout(r, 400))]);
         if (wanted !== id) return; // another pill was pressed meanwhile
         state.profileId = id;
+        heroNow = next;
+        el.hero.classList.remove("is-chosen", "is-changing");
         if (document.startViewTransition) document.startViewTransition(renderAll);
         else renderAll();
       }
@@ -427,13 +494,6 @@ const live = Astro.props.live === true;
           btn.addEventListener("click", () => openModal(btn.dataset.open, btn));
         });
         PD.decorate(el.rows);
-
-        el.rows.querySelectorAll(".row-arrow").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const sc = document.getElementById(btn.dataset.track);
-            if (sc) sc.scrollBy({ left: Number(btn.dataset.dir) * 620, behavior: "smooth" });
-          });
-        });
 
         const fullAboutBtn = document.getElementById("openFullAboutBtn");
         if (fullAboutBtn) fullAboutBtn.addEventListener("click", openAboutModal);
