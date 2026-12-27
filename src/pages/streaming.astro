@@ -173,7 +173,13 @@ const live = Astro.props.live === true;
           ["400 16px 'Goldman Sans'", "700 16px 'Goldman Sans'", "400 16px 'DM Sans'", "700 16px 'DM Sans'"]
             .forEach(f => document.fonts.load(f).catch(() => {}));
         }
-        return imgs;
+        // Clip posters count as art to wait for, or the phones fade in empty.
+        const posters = [...scene.querySelectorAll("video[data-poster]")].map(v => {
+          const i = new Image();
+          i.src = v.dataset.poster;
+          return i;
+        });
+        return [...imgs, ...posters];
       }
 
       // The component board: every 2.2s it either changes theme, one tile after
