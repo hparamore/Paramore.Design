@@ -1,3 +1,18 @@
+## 2026-12-27 — Brands & Logos: new art, order and hover from Figma
+
+Hunter redrew the logo tiles in Figma ("Website Tiles" page of "Paramore.Design Site") and asked for them on the site now. Project tiles are
+still being edited there, so they are not part of this.
+- **Order** follows the artboards: Mutual, Ark, Airsoft Allstars, Paramore Real Estate, Checkin, Tain, The Tree Service, Fresh Start Sourdough,
+  Harney County, Paramore Art Works, Golden Tavern (new), Paramore Design.
+- **Hover is now per logo**, replacing the one shared 1.06 zoom. Logo and background grow together on Airsoft Allstars, The Tree Service and
+  Checkin; only the logo grows on the rest. Tain, The Tree Service, Fresh Start, Harney County and Golden Tavern also brighten. Ring and glow unchanged.
+- **How it works:** each brand in `src/lib/brands.ts` has a `tile`: layers with a Rest and a Hover box, copied from the 280 x 172 artboards.
+  `StreamRow.astro` draws them; `.nf-tile__logo` in `site.css` animates them. To change a tile, copy its new x, y, width and height from Figma.
+- **Colors:** the Figma file is Display P3, so tile colors go out as hex plus P3. New files are named `tile*` in `public/assets/brands/<slug>/`.
+- **Brand pages** keep their own artwork (`cover`). Golden Tavern got a new page, `/brands/golden-tavern`, with a short description of the logo only;
+  Hunter may want to add the story behind it.
+- Checked in Chrome: all 12 tiles at rest and hover against Figma, the homepage, Work, the Golden Tavern page, and a phone-size screen.
+
 ## 2026-12-27 — Ideas taken from the Jellyfin theme "Nebula"
 
 Hunter shared github.com/nemesbak/jellyfin-nebula: leave what is already similar, show what would be an improvement. On a PR for review.

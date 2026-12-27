@@ -647,24 +647,25 @@ body.stream-site > canvas { display: none; }
 @media (prefers-reduced-motion: reduce) { .nf-tile__badge { transition: none; } }
 
 /* ---------- Brands & Logos (round 5) ---------- */
-/* One logo box, used by the tiles, the brand page's hero and its logo grid.
+/* One logo box, used by the brand page's hero and its logo grid.
    The logo is drawn whole and centered inside a share of the box, so nothing
    is ever cropped whatever the logo's shape. --logo-size (from brands.ts)
    evens out logos that look bigger or smaller than their neighbors.
    .is-fill is for art that runs to the edges; .is-icon rounds an app icon. */
-.nf-tile__logo,
 .brand-hero__art,
 .brand-shot {
   display: grid;
   grid-template: 100% / 100%;
   place-items: center;
+}
+.nf-tile__logo,
+.brand-hero__art,
+.brand-shot {
   overflow: hidden;
   /* A hairline edge, so black tiles still read as tiles on the black page. */
   outline: 1px solid rgba(255, 255, 255, 0.1);
   outline-offset: -1px;
 }
-.nf-tile__logo { border-radius: inherit; }
-.nf-tile__logo img,
 .brand-hero__art img,
 .brand-shot img {
   width: calc(var(--logo-w, 62%) * var(--logo-size, 1));
@@ -672,15 +673,31 @@ body.stream-site > canvas { display: none; }
   max-width: none;
   object-fit: contain;
 }
-:is(.nf-tile__logo, .brand-hero__art, .brand-shot).is-fill img { width: 100%; height: 100%; object-fit: cover; }
+:is(.brand-hero__art, .brand-shot).is-fill img { width: 100%; height: 100%; object-fit: cover; }
 .brand-shot.is-icon img { width: auto; height: 62%; aspect-ratio: 1; border-radius: 22%; }
 
-/* Logo tiles: the mark shown whole on its own color, like a title card. */
-.nf-tile__logo { position: absolute; inset: 0; }
-.nf-tile__logo img { transition: transform 420ms var(--ease-tv, ease); }
+/* Logo tiles: layered art from the "Website Tiles" page in Figma. Each layer's
+   place and its hover move (--grow) come from brands.ts, so on some tiles only
+   the logo grows and on others the logo and background grow together. */
+.nf-tile__logo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tile-bg);
+  transition: background-color 420ms var(--ease-tv, ease);
+}
+.nf-tile__logo img {
+  position: absolute;
+  max-width: none;
+  object-fit: contain;
+  transform-origin: 0 0;
+  transition: transform 420ms var(--ease-tv, ease), opacity 420ms var(--ease-tv, ease);
+}
+.nf-tile__logo img.is-fill { object-fit: cover; }
+.nf-tile__logo img.is-hover-art { opacity: 0; }
 /* Logo tiles are art, not posters (round 8): no text on the card, and on
-   hover the card keeps its size and place. The logo eases up slightly inside
-   the frame and the frame gets the same white ring as other tiles plus a
+   hover the card keeps its size and place. The art grows inside the frame
+   and the frame gets the same white ring as other tiles plus a
    soft glow. The brand name is the link's accessible name. */
 .nf-tile--logo:hover,
 .nf-tile--logo:focus-visible,
@@ -689,14 +706,19 @@ body.stream-site > canvas { display: none; }
   transform: none;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.88), 0 0 32px 4px rgba(255, 255, 255, 0.16);
 }
-.nf-tile--logo:hover .nf-tile__logo img,
-.nf-tile--logo:focus-visible .nf-tile__logo img { transform: scale(1.06); }
+.nf-tile--logo:is(:hover, :focus-visible) .nf-tile__logo { background: var(--tile-bg-hover); }
+@supports (color: color(display-p3 1 1 1)) {
+  .nf-tile__logo { background: var(--tile-bg-p3); }
+  .nf-tile--logo:is(:hover, :focus-visible) .nf-tile__logo { background: var(--tile-bg-hover-p3); }
+}
+.nf-tile--logo:is(:hover, :focus-visible) .nf-tile__logo img { transform: var(--grow, none); }
+.nf-tile--logo:is(:hover, :focus-visible) .nf-tile__logo img.is-hover-art { opacity: 1; }
 @media (max-width: 820px) {
   .nf-tile--logo:hover, .nf-tile--logo:focus-visible { flex-basis: 240px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nf-tile__logo img { transition: none; }
-  .nf-tile--logo:hover .nf-tile__logo img { transform: none; }
+  .nf-tile__logo, .nf-tile__logo img { transition: none; }
+  .nf-tile--logo:is(:hover, :focus-visible) .nf-tile__logo img { transform: none; }
 }
 
 .brand-hero {

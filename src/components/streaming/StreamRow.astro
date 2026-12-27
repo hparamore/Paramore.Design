@@ -7,7 +7,7 @@
  *
  * variant "poster" uses tall 4:5 tiles (journal covers); default is 16:10.
  */
-import { artStyle, type LogoArt } from '../../lib/brands';
+import { layerStyle, tileStyle, type TileArt } from '../../lib/brands';
 
 export interface StreamItem {
   title: string;
@@ -17,8 +17,8 @@ export interface StreamItem {
   meta?: string;
   blurb?: string;
   badge?: string;
-  /** A logo shown whole on its own color instead of cover artwork. */
-  logo?: LogoArt;
+  /** Logo art in layers (see brands.ts) instead of cover artwork. */
+  tile?: TileArt;
 }
 interface Props {
   title: string;
@@ -40,16 +40,21 @@ const external = (href: string) => /^https?:\/\//.test(href);
     </div>
     <div class="row__scroller" id={`nf-${id}`}>
       {items.map((item) => (
-        <a class:list={['nf-tile', { 'nf-tile--logo': item.logo }]} href={item.href}
-           {...item.logo ? { 'aria-label': item.title } : {}}
+        <a class:list={['nf-tile', { 'nf-tile--logo': item.tile }]} href={item.href}
+           {...item.tile ? { 'aria-label': item.title } : {}}
            {...external(item.href) ? { target: '_blank', rel: 'noopener' } : {}}>
-          {item.logo
-            ? <div class:list={['nf-tile__logo', { 'is-fill': item.logo.fill }]} style={artStyle(item.logo)}><img src={item.logo.src} alt={item.imageAlt ?? ''} loading="lazy" /></div>
+          {item.tile
+            ? <div class="nf-tile__logo" style={tileStyle(item.tile)}>
+                {item.tile.layers.flatMap((layer) => [layer.src, layer.hoverSrc].filter(Boolean).map((src) => (
+                  <img class:list={{ 'is-fill': layer.fill, 'is-hover-art': src === layer.hoverSrc }}
+                       src={src} alt="" style={layerStyle(layer)} loading="lazy" />
+                )))}
+              </div>
             : item.image
               ? <img class="nf-tile__img" src={item.image} alt={item.imageAlt ?? ''} loading="lazy" />
               : <div class="nf-slate"></div>}
-          {!item.logo && <div class="nf-tile__grad"></div>}
-          {!item.logo && <div class="nf-tile__overlay">
+          {!item.tile && <div class="nf-tile__grad"></div>}
+          {!item.tile && <div class="nf-tile__overlay">
             {item.badge && <span class="nf-tile__badge">{item.badge}</span>}
             <h3 class="nf-tile__title">{item.title}</h3>
             {(item.meta || item.blurb) && (
