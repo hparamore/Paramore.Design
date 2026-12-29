@@ -1,3 +1,14 @@
+## 2026-12-29 — Shelf glow no longer cropped, real chevron icons
+
+Hunter: the hover glow and the shadow under tiles were cut off at the top and bottom of the shelves, and the text arrows didn't look right.
+- **Cause:** a sideways scroller (`.row__scroller`) also clips top and bottom, and it only had 12px / 16px of room.
+- **Fix:** `--spill-top` (44px) and `--spill-bottom` (64px) on `.row__scroller` in `streaming.css`, cancelled by equal negative margins, so
+  nothing on the page moved. Keep them larger than the biggest tile shadow. `.row__head` sits above that room so arrows stay clickable.
+- **Softer hover shadow** on project tiles (24px 52px at 85% is now 14px 40px at 70%). The logo glow itself is unchanged.
+- **Arrows:** the `‹` `›` characters are now one inline SVG chevron, mirrored for the back arrow (`StreamRow.astro`, `streaming.astro`). Same button, no new component.
+- **Brand pages:** the last shelf touched the footer; it now sits in `.rows` like other pages.
+- Checked in Chromium: home, Work, Journal, About, a brand page, phone-size home. Not tested in Safari or on a real phone.
+
 ## 2026-12-27 — Brands & Logos: new art, order and hover from Figma
 
 Hunter redrew the logo tiles in Figma ("Website Tiles" page of "Paramore.Design Site") and asked for them on the site now. Project tiles are
