@@ -34,8 +34,8 @@ const external = (href: string) => /^https?:\/\//.test(href);
     <div class="row__head">
       <h2 class="row__title">{title}</h2>
       <div class="row__nav">
-        <button class="row-arrow" data-track={`nf-${id}`} data-dir="-1" aria-label={`Scroll ${title} left`}>‹</button>
-        <button class="row-arrow" data-track={`nf-${id}`} data-dir="1" aria-label={`Scroll ${title} right`}>›</button>
+        <button class="row-arrow" data-track={`nf-${id}`} data-dir="-1" aria-label={`Scroll ${title} left`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        <button class="row-arrow" data-track={`nf-${id}`} data-dir="1" aria-label={`Scroll ${title} right`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
       </div>
     </div>
     <div class="row__scroller" id={`nf-${id}`}>

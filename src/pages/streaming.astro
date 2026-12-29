@@ -40,7 +40,7 @@ const live = Astro.props.live === true;
     </>
   )}
   <link rel="stylesheet" href="/css/styles.css?v=10">
-  <link rel="stylesheet" href="/streaming/streaming.css?v=4">
+  <link rel="stylesheet" href="/streaming/streaming.css?v=5">
   <link rel="stylesheet" href="/streaming/site.css?v=10">
   <link rel="stylesheet" href="/streaming/motion.css?v=1">
   <link rel="stylesheet" href="/streaming/scenes.css?v=3">
@@ -450,8 +450,8 @@ const live = Astro.props.live === true;
               <div class="row__head">
                 <h2 class="row__title">${shelf.title}</h2>
                 <div class="row__nav">
-                  <button class="row-arrow" data-track="nf-${shelf.id}" data-dir="-1" aria-label="Scroll left">‹</button>
-                  <button class="row-arrow" data-track="nf-${shelf.id}" data-dir="1" aria-label="Scroll right">›</button>
+                  <button class="row-arrow" data-track="nf-${shelf.id}" data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+                  <button class="row-arrow" data-track="nf-${shelf.id}" data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
                 </div>
               </div>
               <div class="row__scroller" id="nf-${shelf.id}">

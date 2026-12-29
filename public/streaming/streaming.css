@@ -478,6 +478,9 @@ body.stream {
   justify-content: space-between;
   padding: 0 var(--gutter);
   margin-bottom: 14px;
+  /* Above the shelf's spill room and a hovered tile's shadow. */
+  position: relative;
+  z-index: 6;
 }
 
 .row__title {
@@ -505,8 +508,19 @@ body.stream {
   cursor: pointer;
   display: grid;
   place-items: center;
-  font-size: 16px;
+  padding: 0;
 }
+/* One chevron drawing, pointing right; the back arrow mirrors it. */
+.row-arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.row-arrow[data-dir="-1"] svg { transform: scaleX(-1); }
 .row-arrow:hover { background: rgba(255, 255, 255, 0.24); }
 /* Nothing further this way. */
 .row-arrow[aria-disabled="true"] { opacity: 0.32; background: rgba(255, 255, 255, 0.12); cursor: default; }
@@ -515,9 +529,14 @@ body.stream {
   display: flex;
   align-items: stretch;
   gap: 14px;
+  /* A sideways scroller also clips top and bottom. The padding is room for the
+     hovered tile's glow and shadow, and the negative margin takes that room back
+     out of the layout. Keep it larger than the biggest tile shadow. */
+  --spill-top: 44px;
+  --spill-bottom: 64px;
   overflow-x: auto;
-  padding: 12px var(--gutter) 16px;
-  margin: -12px 0 -16px;
+  padding: var(--spill-top) var(--gutter) var(--spill-bottom);
+  margin: calc(-1 * var(--spill-top)) 0 calc(-1 * var(--spill-bottom));
   scrollbar-width: none;
 }
 .row__scroller::-webkit-scrollbar { display: none; }
@@ -546,7 +565,7 @@ body.stream {
 .nf-tile:focus-visible {
   flex-basis: 430px;
   transform: scale(1.03);
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.85), 0 0 0 2px rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255, 255, 255, 0.88);
   z-index: 5;
 }
 
